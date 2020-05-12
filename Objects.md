@@ -1,3 +1,83 @@
+* ID: The object ID
+* Name: The name in the object data
+* Modl: The model ID
+* Description: Some explanation
+
+Some objects have a prefix explaining where they're meant to be used or what they are:
+
+Prefix |Meaning
+-------|--------
+Anim   |cutscene
+AND    |Andross
+ARW    |Arwing
+BGS    |
+CC     |
+CF     |CloudRunner Fortress
+CFGC   |
+comm   |pause menu ("communicator")
+CNT    |
+CR     |
+DB     |
+DBSH   |
+DF     |
+DFSH   |
+DFP    |XXXX Force Point
+Die    |death cutscene
+DIM    |DarkIce Mines
+DIM2   |DarkIce Mines 2
+DR     |
+ECSH   |
+FE     |
+Front  |title screen
+GC     |
+GF     |Great Fox (title screen and cutscenes)
+GFRONT |title screen (unused?)
+GM     |Game Maze (cheat tokens)
+GPSH   |
+IM     |
+KP     |
+KT     |
+LGT    |lighting
+LINK*  |corridors between maps
+LF     |Lightfoot Village
+MC     |Magic Cave (where staff upgrades are found)
+MMSH   |
+MMP    |Moon Mountain Pass
+MS     |
+NW     |
+NWSH   |
+OFP    |Ocean Force Point
+SB     |Ship Battle (Krystal shooting down ship at start of game)
+SC     |
+SH     |ThornTail Hollow (internally called SwapHol)
+SKY    |sky decals (sun, moon...)
+SP     |Shop
+Trig   |trigger for events?
+VFP    |Volcano Force Point
+WB     |
+WC     |
+WM     |Krazoa Palace (internally "Warlock", unsure what M is)
+WORLD  |world map (in orbit)
+
+After the prefix, some names follow helpful patterns:
+
+Name     |Meaning
+---------|-------
+Badge    |icon above someone's head
+CAMERA   |camera control/viewpoint
+Cont     |control (sets parameters for area)
+Dummy    |unused placeholder
+Duster   |Bafomdad (1up)
+InfoText |sign explaining the area
+LevelCo  |truncation of "Level Control", see Cont
+levco    |see Cont
+pickobj  |
+Pilot    |characters on title screen
+Sabre    |Fox (was called Sabre in early development)
+Seq      |used in an animation sequence
+textblock|unused?
+
+
  ID |Name       |Modl|Description
 ----|-----------|----|-----------
 0000|DummyObject|0000|
@@ -583,7 +663,7 @@
 0244|WORLDanimcl|019D|
 0245|AnimFalco  |01C4|
 0246|Animpeppy  |01C1|
-0247|GF_PepperHe|01C9|GF = GameFront (title screen)
+0247|GF_PepperHe|01C9|
 0248|GF_planet  |01C5|
 0249|GF_LevelCon|01C2|slow fade in, starry sky
 024A|GF_sequence|0466|
@@ -655,7 +735,7 @@
 028C|NW_InfoText|0010|
 028D|NW_InfoText|0010|
 028E|WaterFlowWe|0101|
-028F|SH_YellowWh|00F1|SH = swaphol (ThornTail Hollow)
+028F|SH_YellowWh|00F1|
 0290|SH_BlueWhit|00F2|
 0291|SH_InfoPoin|0010|sign "this way to cape claw" (invisible)
 0292|SH_RedYello|00F3|
@@ -679,7 +759,7 @@
 02A4|SH_Beacon  |0144|
 02A5|SH_newseqob|0466|
 02A6|SH_BottomSe|0466|
-02A7|SH_krystalH|00F5|
+02A7|SH_krystalH|00F5|probably Krystal head when you pick up staff
 02A8|SH_LevelCon|0466|displays "ThornTail Hollow" on screen
 02A9|SH_staff   |007E|
 02AA|SH_staffHaz|004D|
@@ -757,7 +837,7 @@
 02F2|SC_throne  |013B|
 02F3|SC_BirchTre|014A|
 02F4|SC_Cloudrun|000E|
-02F5|SB_Galleon |0097|Ship Battle
+02F5|SB_Galleon |0097|
 02F6|SB_Key     |0098|
 02F7|SB_Wheel   |0099|
 02F8|SB_Spellsto|02F2|
