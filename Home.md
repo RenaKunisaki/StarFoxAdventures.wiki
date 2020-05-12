@@ -1,10 +1,12 @@
 # Game files/tables
 * [Animation](Animation) - Animation data format.
 * [Files](Files) - Overview of file structure.
+* [Formats](Formats) - Common file formats.
 * [Game Text](Gametext) - Game text files.
-* [Objects](Objects) - List of all object IDs.
 * [MAPINFO.bin](Mapinfo) - List of map names and parameters.
 * [Maps](Maps) - List of map directories.
+* [Objects](Objects) - List of all object IDs.
+* [Textures](Textures) - Texture and material files.
 * [WARPTAB.bin](Warptab) - Table of warp destinations.
 
 # Other notes

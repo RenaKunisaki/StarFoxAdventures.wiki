@@ -1,4 +1,17 @@
-In-game text is stored in `gametext/<MapName>/<Language>.bin`. These files contain two types of data:
+In-game text is stored in `gametext/<MapName>/<Language>.bin`. These files contain two types of data. The overall file structure is:
+
+```C
+u32 num_char_structs;
+characterStruct[num_char_structs];
+
+u16 numTexts;
+u16 unknown;
+gametextStruct[numTexts] texts;
+
+u32 numStrings;
+u32 strOffset[numStrings];
+char[] strings[numStrings];
+```
 
 # Character Data
 Defines some on-screen messages by specifying a location and size for each character.

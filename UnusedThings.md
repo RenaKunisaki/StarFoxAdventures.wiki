@@ -13,6 +13,11 @@
     - OK
     - Exit
     - TM &  2002 NINTENDO  GAME BY RARE [unused]
+- the FrontEnd gametext.bin contains unused strings:
+    - Xmas Mode
+    - Play full game
+    - GAME SELECT
+    - PREVIOUSLY ON
 
 - warping to map 0x5D gives us AnimTest which is an empty void where Krystal does an animation and then the map reloads
     - after reloading a few times it crashes

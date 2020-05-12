@@ -6,3 +6,5 @@ Ver |Barcode              |ID               |MD5
 
 1.00 = original
 1.01 = Player's Choice
+
+Most of this research is being done with version 1.00.
