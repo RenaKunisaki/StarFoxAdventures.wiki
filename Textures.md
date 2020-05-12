@@ -22,3 +22,35 @@ The ZLB archive contains a texture which has an 0x60-byte header, followed by pi
 
 # Materials
 models refer to material IDs which refer to texture IDs
+
+Offset|Type            |Name     |Description
+------|----------------|---------|-----------
+000000|MaterialColor[3]|colors   |array, size defined by field 0x41
+000018|pointer         |texture18|
+00001c|int		       |?        |-1 -> 0, -2 -> 0, else -> 1
+000020|pointer         |?        |		
+000024|pointer[3]      |textures |one per color
+000030|pointer         |?        |		
+000034|pointer         |texture34|
+000038|pointer         |texture38|
+00003c|pointer         |?        |an offset? reduce by 0x100 -> some artifacts
+000040|MaterialFlags40 |flags_40 |01, FF = crash
+000041|u8              |nTextures|
+000042|u8              |?        |padding?
+000043|u8		       |?        |
+
+## MaterialColor
+Offset|Type            |Name            |Description
+------|----------------|----------------|-----------
+     0|u8              |flags	        |40=no depth test, FF=don't use?
+     1|u8              |maybeNumTextures|
+     2|u8              |?               |
+     3|u8              |textureId       |
+     4|int             |color           |unknown weird fmt
+
+## MaterialFlags40
+Bit flags (u8):
+Val|Description
+---|-----------
+ 01|Use Normals
+ 02|Use Colors
