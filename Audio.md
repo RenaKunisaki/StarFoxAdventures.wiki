@@ -36,16 +36,22 @@ Offset|Type  |Name       |Description
 
 Pseudocode to play a sound effect:
 ```
-n = random between 1 and entry->randMax
-idx = the index of value n in entry->fxIds
-    //eg if randVals = [10, 20, 30] and n = 22,
-    //then idx = 2, since randVals[2] >= n
+if id == 0xAB:
+    //no idea what this is, just some kind of whoosh or creak.
+    //it alternates between two different sounds every time it's played.
+    entry->prevIdx ^= 1
+    idx = entry->prevIdx
+else:
+    n = random between 1 and entry->randMax
+    idx = the index of value n in entry->fxIds
+        //eg if randVals = [10, 20, 30] and n = 22,
+        //then idx = 2, since randVals[2] >= n
 
-//avoid playing the same sound twice in a row.
-//if we chose the same one as last time, use the next one.
-if entry->prevIdx == idx:
-    idx += 1
-    if idx > entry->numIdxs: idx = 0
+    //avoid playing the same sound twice in a row.
+    //if we chose the same one as last time, use the next one.
+    if entry->prevIdx == idx:
+        idx += 1
+        if idx > entry->numIdxs: idx = 0
 
 entry->prevIdx = idx
 outId = entry->randVals[idx]
@@ -58,7 +64,7 @@ if outId is 0, don't play
 		entry->baseVolume - entry->volumeRand,
 		entry->baseVolume + entry->volumeRand)
 
-	//same calculation here, but result is cast to float.
+    //same calculation here, but result is cast to float.
     //panRand is always 0 though
 	if entry->panRand == 0:
 		outPan = (float)entry->basePan
