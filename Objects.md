@@ -6,14 +6,14 @@ Anim   |cutscene
 AND    |Andross
 ARW    |Arwing
 BGS    |
-CC     |
+CC     |Cape Claw
 CF     |CloudRunner Fortress
 CFGC   |
 comm   |pause menu ("communicator")
 CNT    |
 CR     |
-DB     |Dbay
-DBSH   |Dbay Shrine
+DB     |Diamond Bay
+DBSH   |Diamond Bay Shrine
 DF     |Dfalls
 DFSH   |Dfalls Shrine
 DFP    |XXXX Force Point
@@ -29,8 +29,8 @@ GF     |Great Fox (title screen and cutscenes)
 GFRONT |title screen (unused?)
 GM     |Game Maze (cheat tokens)
 GPSH   |GP shrine
-IM     |
-KP     |
+IM     |Ice Mountain
+KP     |Krazoa Palace? (but see WM)
 KT     |
 LGT    |lighting
 LINK*  |corridors between maps
