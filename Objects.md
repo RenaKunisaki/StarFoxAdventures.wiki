@@ -1,8 +1,3 @@
-* ID: The object ID
-* Name: The name in the object data
-* Modl: The model ID
-* Description: Some explanation
-
 Some objects have a prefix explaining where they're meant to be used or what they are:
 
 Prefix |Meaning
@@ -76,6 +71,11 @@ Pilot    |characters on title screen
 Sabre    |Fox (was called Sabre in early development)
 Seq      |used in an animation sequence
 textblock|unused?
+
+* ID: The object ID
+* Name: The name in the object data
+* Modl: The model ID
+* Description: Some explanation
 
 
  ID |Name       |Modl|Description
