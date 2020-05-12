@@ -1,4 +1,5 @@
-WARPTAB.BIN contains the following list of warp destinations, about half of which are unused:
+WARPTAB.BIN contains the following list of warp destinations.
+About half are unused (all zeros); these take you to an empty map where Krystal is stuck in a climbing animation. (If you're Fox, the game crashes.)
 
 ID|Xpos     |Ypos    |ZPos     |? |?  |Destination
 --|---------|--------|---------|--|---|------------

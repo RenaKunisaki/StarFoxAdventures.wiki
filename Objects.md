@@ -12,15 +12,15 @@ CFGC   |
 comm   |pause menu ("communicator")
 CNT    |
 CR     |
-DB     |
-DBSH   |
-DF     |
-DFSH   |
+DB     |Dbay
+DBSH   |Dbay Shrine
+DF     |Dfalls
+DFSH   |Dfalls Shrine
 DFP    |XXXX Force Point
 Die    |death cutscene
 DIM    |DarkIce Mines
 DIM2   |DarkIce Mines 2
-DR     |
+DR     |DragonRock
 ECSH   |
 FE     |
 Front  |title screen
@@ -28,7 +28,7 @@ GC     |
 GF     |Great Fox (title screen and cutscenes)
 GFRONT |title screen (unused?)
 GM     |Game Maze (cheat tokens)
-GPSH   |
+GPSH   |GP shrine
 IM     |
 KP     |
 KT     |
@@ -39,18 +39,18 @@ MC     |Magic Cave (where staff upgrades are found)
 MMSH   |
 MMP    |Moon Mountain Pass
 MS     |
-NW     |
-NWSH   |
+NW     |SnowHorn Wastes
+NWSH   |SnowHorn Wastes Shrine
 OFP    |Ocean Force Point
 SB     |Ship Battle (Krystal shooting down ship at start of game)
-SC     |
+SC     |SwapCircle
 SH     |ThornTail Hollow (internally called SwapHol)
 SKY    |sky decals (sun, moon...)
 SP     |Shop
 Trig   |trigger for events?
 VFP    |Volcano Force Point
 WB     |
-WC     |
+WC     |Walled City
 WM     |Krazoa Palace (internally "Warlock", unsure what M is)
 WORLD  |world map (in orbit)
 
