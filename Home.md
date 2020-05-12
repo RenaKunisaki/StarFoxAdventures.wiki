@@ -1,6 +1,6 @@
 # Game files/tables
 * [Objects](Objects) - List of all object IDs.
-* [MAPINFO.bin][Mapinfo] - List of map names and parameters.
+* [MAPINFO.bin](Mapinfo) - List of map names and parameters.
 * [WARPTAB.bin](Warptab) - Table of warp destinations.
 
 # Other notes
