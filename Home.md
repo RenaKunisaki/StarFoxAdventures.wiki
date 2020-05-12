@@ -1,5 +1,6 @@
 # Game files/tables
 * [Animation](Animation) - Animation data format.
+* [Audio](Audio) - Music and sound effect data.
 * [Files](Files) - Overview of file structure.
 * [Formats](Formats) - Common file formats.
 * [Game Text](Gametext) - Game text files.
