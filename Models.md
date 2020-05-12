@@ -139,6 +139,13 @@ Offset|Type   |Name       |Description
 000004|?      |?          |
 00000c|int	  |vtxOffs_0xc|
 
+## DisplayListPtr
+Offset|Type   |Name       |Description
+------|-------|-----------|-----------
+000000|u32    |offset     |pointer to display list
+000004|u16    |size       |number of instructions (or bytes?)
+000006|?      |?          |total struct size is 0x1C
+
 
 # Render Instructions
 Each model's render data is a simple binary "script" packed into fields of various bit widths.
