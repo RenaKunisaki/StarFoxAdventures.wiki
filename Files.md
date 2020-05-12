@@ -3,6 +3,8 @@ Most files on the disc are pairs of `.bin` (the actual data) and `.tab` (a table
 # Files specific to each map
 These files are found in each [map directory](Maps).
 
+In order to improve load time, every map has its own copy of every asset it uses. Thus to load a map, the game only needs to read a few large files (which is much faster than seeking around to load several small files) and convert offsets into pointers. This comes at the expense of disc space, but since discs have a fixed capacity, this is a non-issue.
+
 .bin          |.tab        |Description
 --------------|------------|-----------
 ANIM.BIN      |ANIM.TAB    |character animations
