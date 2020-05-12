@@ -5,6 +5,7 @@
 * [Game Text](Gametext) - Game text files.
 * [MAPINFO.bin](Mapinfo) - List of map names and parameters.
 * [Maps](Maps) - List of map directories.
+* [Models](Models) - Model file format.
 * [Objects](Objects) - List of all object IDs.
 * [Textures](Textures) - Texture and material files.
 * [WARPTAB.bin](Warptab) - Table of warp destinations.
