@@ -1,3 +1,30 @@
+# Audio files
+All found under /audio.
+
+* midi.wad
+* starfox.h.bak - old list of SFX IDs (don't match final)
+* starfoxm.poo, starfoxs.poo - pool file
+* starfoxm.pro, starfoxs.pro - project file
+* starfoxm.sam, starfoxs.sam - sample file (the actual audio data)
+* starfoxm.sdi, starfoxs.sdi - sample directory
+
+Presumably m=music, s=sfx
+
+https://github.com/axiodl/amuse is able to parse the audio data.
+Of course, it does not build, and has some utterly insane dependencies (why the shit does an audio decoder want a 3D graphics library!?)
+
+* .proj: project structure, what belongs to which group
+* .pool: all data except samples
+* .sdir: locations of samples needed by groups
+* .samp: sample data
+
+/audio/data:
+* EmptyN .bin 256K where N is 0..7
+* Music  .bin   2.5K
+* Sfx    .bin  38K
+* Streams.bin  20K
+
+
 # Sound effects
 
 XXX where is this struct used?
@@ -71,6 +98,8 @@ if outId is 0, don't play
 	else: outPan = rand(
 		entry->basePan - entry->panRand,
 		entry->basePan + entry->panRand)
+
+u8 sfxTable_803db248[8] = {0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0};
 
 outField6  = (float)unk06
 outRange   = (float)range
