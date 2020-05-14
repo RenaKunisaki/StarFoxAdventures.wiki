@@ -25,55 +25,55 @@ Not every `modXX.zlb.bin` has a corresponding `modXX.tab` in the root.
 # Data files in the disc root
 Excludes the map-specific files mentioned above.
 
-.bin             |.tab        |Description
------------------|------------|-----------
-AMAP.BIN         |AMAP.TAB    |related to [Animation](Animation)
-BITTABLE.BIN     |(none)      |game bits?
-CACHEFONTSTAB.bin|(none)      |empty file
-CACHEFONTSTEX.bin|(none)      |empty file
-CAMACTIO.bin     |(none)      |maybe old version of CAMACTIONS.bin? not quite identical
-CAMACTIONS.bin   |(none)      |?
-CHAPBITS.bin     |(none)      |almost all zeros
-(none)           |DLLS.tab    |? almost empty
-ENVFXACT.bin     |(none)      |old ENVFXACTIONS.bin? many differences
-ENVFXACTIONS.bin |(none)      |?
-FONTS.bin        |(none)      |presumably font graphics; they're named inside
-GAMETEXT.bin     |GAMETEXT.tab|Old version of gametext, not used(?)
-globalma.bin     |(none)      |old globalmap.bin? longer
-globalmap.bin    |(none)      |?
-HITS.bin         |HITS.tab    |object hitboxes?
-LACTIONS.bin     |(none)      |?
-MAPINFO.bin      |(none)      |name, type, params for each map - [MAPINFO.bin](Mapinfo)
-MAPS.bin         |MAPS.tab    |? possibly minimap graphics?
-MODANIM.BIN      |MODANIM.TAB |? related to [Animation](Animation)
-MODLINES.bin     |MODLINES.tab|?
-OBJECTS.bin      |OBJECTS.tab |[Object definitions](Objects)
-OBJECTS.bin2     |(none)      |old unused version? many differences
-OBJEVENT.bin     |(none)      |?
-OBJHITS.bin      |(none)      |hitboxes? looks like a sparse table
-OBJINDEX.bin     |(none)      |maps object IDs to different IDs
-PREANIM.BIN      |PREANIM.TAB |?
-SAVEGAME.bin     |SAVEGAME.tab|? mostly empty; .tab contains one entry
-SCREENS.bin      |SCREENS.tab |looks like u16 width, height, pixels[] (but isn't?)
-SPRITES.bin      |SPRITES.tab |? tiny file
-SPRTABLE.bin     |(none)      |?
-TABLES.bin       |TABLES.tab  |?
-TEXPRE.bin       |TEXPRE.tab  |textures for something (sort of "TEX2")
-TEXTABLE.bin     |(none)      |?
-(none)           |TRKBLK.tab  |?
-VOXOBJ.bin       |VOXOBJ.tab  |empty file and table
-WARPTAB.bin      |(none)      |[Warp destinations](Warptab)
-WEAPONDA.bin     |(none)      |weapon data?
+.bin             |.tab        |Bin Size|Tab Size|Description
+-----------------|------------|--------|--------|-----------
+AMAP.BIN         |AMAP.TAB    |  206240|    5056|related to [Animation](Animation)
+BITTABLE.BIN     |(none)      |   15680|       -|game bits?
+CACHEFONTSTAB.bin|(none)      |       0|       -|empty file
+CACHEFONTSTEX.bin|(none)      |       0|       -|empty file
+CAMACTIO.bin     |(none)      |    2048|       -|maybe old version of CAMACTIONS.bin? not quite identical
+CAMACTIONS.bin   |(none)      |    2048|       -|?
+CHAPBITS.bin     |(none)      |   81920|       -|almost all zeros
+(none)           |DLLS.tab    |       -|      32|? almost empty
+ENVFXACT.bin     |(none)      |   98304|       -|old ENVFXACTIONS.bin? many differences
+ENVFXACTIONS.bin |(none)      |   98304|       -|?
+FONTS.bin        |(none)      |   22432|       -|presumably font graphics; they're named inside
+GAMETEXT.bin     |GAMETEXT.tab|   69376|   20672|Old version of gametext, not used(?)
+globalma.bin     |(none)      |     768|       -|old globalmap.bin? longer
+globalmap.bin    |(none)      |     608|       -|?
+HITS.bin         |HITS.tab    |  392544|    6400|object hitboxes?
+LACTIONS.bin     |(none)      |   40960|       -|?
+MAPINFO.bin      |(none)      |    3744|       -|name, type, params for each map - [MAPINFO.bin](Mapinfo)
+MAPS.bin         |MAPS.tab    |  111648|    3296|? possibly minimap graphics?
+MODANIM.BIN      |MODANIM.TAB |   11232|    2528|? related to [Animation](Animation)
+MODLINES.bin     |MODLINES.tab|    7424|     192|?
+OBJECTS.bin      |OBJECTS.tab |  301696|    5920|[Object definitions](Objects)
+OBJECTS.bin2     |(none)      |  301952|       -|old unused version? many differences
+OBJEVENT.bin     |(none)      |    9568|       -|?
+OBJHITS.bin      |(none)      |   27584|       -|hitboxes? looks like a sparse table
+OBJINDEX.bin     |(none)      |    4384|       -|maps object IDs to different IDs
+PREANIM.BIN      |PREANIM.TAB |  946880|   10400|?
+SAVEGAME.bin     |SAVEGAME.tab|    6144|      32|? mostly empty; .tab contains one entry
+SCREENS.bin      |SCREENS.tab |  307232|      32|looks like u16 width, height, pixels[] (but isn't?)
+SPRITES.bin      |SPRITES.tab |     176|      64|? tiny file
+SPRTABLE.bin     |(none)      |     174|       -|?
+TABLES.bin       |TABLES.tab  |     736|      96|?
+TEXPRE.bin       |TEXPRE.tab  |  482048|     832|textures for something (sort of "TEX2")
+TEXTABLE.bin     |(none)      |    6496|       -|?
+(none)           |TRKBLK.tab  |       -|     160|?
+VOXOBJ.bin       |VOXOBJ.tab  |       0|      32|empty file and table
+WARPTAB.bin      |(none)      |    2048|       -|[Warp destinations](Warptab)
+WEAPONDA.bin     |(none)      |   51264|       -|weapon data?
 
 
 # Misc files in the disc root
-File Name       |Description
-----------------|-----------
-apploader.img   |the bootloader
-boot.dol        |the main executable
-openingXX.bnr   |(XX=EU,JP,US,(blank)) banner image for somewhere
-splashScreen.bin|[Unused splash screen](https://tcrf.net/File:Starfoxadv-splashscreen.png)
-starfox.thp     |title screen movie
+File Name       |FileSize|Description
+----------------|--------|-----------
+apploader.img   |  113508|the bootloader
+boot.dol        | 3398976|the main executable
+openingXX.bnr   |    6496|(XX=EU,JP,US,(blank)) banner image for somewhere
+splashScreen.bin|  614400|[Unused splash screen](https://tcrf.net/File:Starfoxadv-splashscreen.png)
+starfox.thp     |48931320|title screen movie
 
 (XXX is apploader.img actually in the filesystem, or is it its own disc partition and I just copied it there?)
 
