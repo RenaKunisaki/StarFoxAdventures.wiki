@@ -26,7 +26,7 @@ Not every `modXX.zlb.bin` has a corresponding `modXX.tab` in the root.
 Excludes the map-specific files mentioned above.
 
 .bin             |.tab        |Bin Size|Tab Size|Description
------------------|------------|--------|--------|-----------
+-----------------|------------|-------:|-------:|-----------
 AMAP.BIN         |AMAP.TAB    |  206240|    5056|related to [Animation](Animation)
 BITTABLE.BIN     |(none)      |   15680|       -|game bits?
 CACHEFONTSTAB.bin|(none)      |       0|       -|empty file
@@ -68,7 +68,7 @@ WEAPONDA.bin     |(none)      |   51264|       -|weapon data?
 
 # Misc files in the disc root
 File Name       |FileSize|Description
-----------------|--------|-----------
+----------------|-------:|-----------
 apploader.img   |  113508|the bootloader
 boot.dol        | 3398976|the main executable
 openingXX.bnr   |    6496|(XX=EU,JP,US,(blank)) banner image for somewhere
