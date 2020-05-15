@@ -1,17 +1,29 @@
-# Game files/tables
-* [Animation](Animation) - Animation data format.
+# Notes
+Most of this research is being done on v1.00.
+
+# Game Data
+## Audio
 * [Audio](Audio) - Music and sound effect data.
+
+## Files
 * [Files](Files) - Overview of file structure.
 * [Formats](Formats) - Common file formats.
-* [Game Text](Gametext) - Game text files.
-* [MAPINFO.bin](Mapinfo) - List of map names and parameters.
-* [Maps](Maps) - List of map directories.
+
+## Maps
+* [List of maps](Maps)
+* [Romlist files](Romlist) - Object lists for each map.
+* [WARPTAB.bin](Warptab) - Table of warp destinations.
+
+## Objects and Models
+* [Animation](Animation) - Animation data format.
 * [Models](Models) - Model file format.
 * [Objects](Objects) - List of all object IDs.
 * [Textures](Textures) - Texture and material files.
-* [WARPTAB.bin](Warptab) - Table of warp destinations.
 
-# Other notes
+## Text
+* [Game Text](Gametext) - Game text files.
+
+## Misc
 * [Cheats](Cheats) - AR/Gecko codes to improve or mess with the game. Includes a few quality-of-life improvements.
 * [Unused Things](UnusedThings) - Leftover stuff in the game.
 * [Versions](Versions) - Table of ISO versions and hashes.

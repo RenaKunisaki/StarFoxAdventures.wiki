@@ -51,7 +51,7 @@ Trig   |trigger for events?
 VFP    |Volcano Force Point
 WB     |
 WC     |Walled City
-WM     |Krazoa Palace (internally "Warlock", unsure what M is)
+WM     |Krazoa Palace (internally "Warlock", was once called Warlock Mountain)
 WORLD  |world map (in orbit)
 
 After the prefix, some names follow helpful patterns:
