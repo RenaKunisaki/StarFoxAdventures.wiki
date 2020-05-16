@@ -36,7 +36,7 @@ ID|Romlist        |Directory Name|Name from MAPINFO.bin       |P1|P2|P3|P4|Note
 17|newicemount    |icemountain   |Ice Mountain                |00|06|00|00|
 18|newicemount2   |animtest      |ZNot Used - Ice Mountain 2  |00|06|00|00|
 19|newicemount3   |animtest      |ZNot Used - Ice Mountain 3  |00|06|00|00|
-1a|animtest       |animtest      |Animtest                    |00|06|00|00|unused? the game reads its files at various points. contains only one object, `setuppoint`
+1a|animtest       |animtest      |Animtest                    |00|06|00|00|
 1b|snowmines2     |darkicemines2 |DarkIce Mines - Bottom      |00|06|00|00|
 1c|snowmines3     |bossgaldon    |BOSS DarkIce                |00|06|00|00|
 1d|capeclaw       |capeclaw      |Cape Claw                   |00|06|00|00|
@@ -87,54 +87,74 @@ ID|Romlist        |Directory Name|Name from MAPINFO.bin       |P1|P2|P3|P4|Note
 4a|linki          |linki         |LinkI - CloudRunner2Race    |00|06|00|00|
 
 From here on, P1 is 1, and there appears to be no corresponding directory.
+(The directory table only goes up to entry 0x4A.)
 These facts are probably related. The different naming convention also
 suggests they may be from later in development.
 
-ID|Romlist        |Directory Name|Name from MAPINFO.bin       |P1|P2|P3|P4|Note
---|---------------|--------------|----------------------------|--|--|--|--|----
-4b|dfpodium       |              |dfpodium                    |01|06|00|00|
-4c|dfcradle       |              |dfcradle                    |01|06|00|00|
-4d|dfcavehatch1   |              |dfcavehatch1                |01|06|00|00|
-4e|dfcavehatch2   |              |dfcavehatch2                |01|06|00|00|
-4f|scstatue       |              |scstatue                    |01|06|00|00|
-50|galleonship    |              |galleonship                 |01|06|00|8E|
-51|cfgalleon      |              |cfgalleon                   |01|06|00|CE|
-52|cfgangplank    |              |cfgangplank                 |01|06|00|00|
-53|nwtreebridge   |              |nwtreebridge                |01|06|00|00|
-54|cfdungeonblock |              |cfdungeonblock              |01|06|00|B3|
-55|cloudrunnermap |              |cloudrunnermap              |01|06|00|8C|
-56|ccbridge       |              |ccBridge                    |01|06|00|99|
-57|cfcolumn       |              |cfcolumn                    |01|06|07|82|
-58|nwboulder      |              |nwboulder                   |01|06|00|00|
-59|cfprisondoor   |              |cfprisondoor                |01|06|00|C1|
-5a|cfprisoncage   |              |cfprisoncage                |01|06|01|27|
-5b|nwtreebridge2  |              |nwtreebridge2               |01|06|01|DB|
-5c|dim2iceblock1  |              |dim2 ice block1             |01|06|07|C7|
-5d|dimpushblock   |              |dimpushblock                |01|06|01|CB|
-5e|dim2iceblock2  |              |dim2 ice block2             |01|06|07|C9|
-5f|dimhornplinth  |              |dimhornplinth               |01|06|00|00|
-60|nwshcolpush    |              |nwshcolpush                 |01|06|00|00|
-61|dim2lift       |              |dim2lift                    |01|06|00|00|
-62|dim2icefloe    |              |dim2icefloe                 |01|06|01|11|
-63|dim2icefloe1   |              |dim2icefloe1                |01|06|01|09|
-64|dim2icefloe2   |              |dim2icefloe2                |01|06|01|0D|
-65|cfliftplat     |              |cfliftplat                  |01|06|00|00|
-66|imspacecraft   |              |imspacecraft                |01|06|01|68|
-67|dimbossgut     |              |dimbossgut                  |01|06|01|55|
-68|wmcolrise      |              |wmcolrise                   |01|06|01|5D|
-69|vfpslide1      |              |vfpslide1                   |01|06|03|BA|
-6a|vfpslide2      |              |vfpslide2                   |01|06|03|C0|
-6b|drpushcart     |              |drpushcart                  |01|06|04|18|
-6c|drliftplat     |              |drliftplat                  |01|06|03|B1|
-6d|dim2stonepillar|              |dim2stonepillar             |01|06|00|F2|
-6e|bossdrakorflatr|              |bossdrakorrock              |01|06|07|DF|
-6f|wcbouncycrate  |              |wcbouncycrate               |01|06|04|FE|
-70|wcpushblock    |              |wcpushblock                 |01|06|05|15|
-71|wctemplelift   |              |wctemplelift                |01|06|05|28|
-72|KamColumn      |              |kameriancolumn              |01|06|00|00|
-73|dbstepstone    |              |dbstepstone                 |01|06|00|00|
-74|vfppushblock   |              |vfppushblock                |01|06|08|57|
+ID|Romlist        |Name from MAPINFO.bin       |P1|P2|P3|P4|Note
+--|---------------|----------------------------|--|--|--|--|----
+4b|dfpodium       |dfpodium                    |01|06|00|00|
+4c|dfcradle       |dfcradle                    |01|06|00|00|
+4d|dfcavehatch1   |dfcavehatch1                |01|06|00|00|
+4e|dfcavehatch2   |dfcavehatch2                |01|06|00|00|
+4f|scstatue       |scstatue                    |01|06|00|00|
+50|galleonship    |galleonship                 |01|06|00|8E|
+51|cfgalleon      |cfgalleon                   |01|06|00|CE|
+52|cfgangplank    |cfgangplank                 |01|06|00|00|
+53|nwtreebridge   |nwtreebridge                |01|06|00|00|
+54|cfdungeonblock |cfdungeonblock              |01|06|00|B3|
+55|cloudrunnermap |cloudrunnermap              |01|06|00|8C|
+56|ccbridge       |ccBridge                    |01|06|00|99|
+57|cfcolumn       |cfcolumn                    |01|06|07|82|
+58|nwboulder      |nwboulder                   |01|06|00|00|
+59|cfprisondoor   |cfprisondoor                |01|06|00|C1|
+5a|cfprisoncage   |cfprisoncage                |01|06|01|27|
+5b|nwtreebridge2  |nwtreebridge2               |01|06|01|DB|
+5c|dim2iceblock1  |dim2 ice block1             |01|06|07|C7|
+5d|dimpushblock   |dimpushblock                |01|06|01|CB|
+5e|dim2iceblock2  |dim2 ice block2             |01|06|07|C9|
+5f|dimhornplinth  |dimhornplinth               |01|06|00|00|
+60|nwshcolpush    |nwshcolpush                 |01|06|00|00|
+61|dim2lift       |dim2lift                    |01|06|00|00|
+62|dim2icefloe    |dim2icefloe                 |01|06|01|11|
+63|dim2icefloe1   |dim2icefloe1                |01|06|01|09|
+64|dim2icefloe2   |dim2icefloe2                |01|06|01|0D|
+65|cfliftplat     |cfliftplat                  |01|06|00|00|
+66|imspacecraft   |imspacecraft                |01|06|01|68|
+67|dimbossgut     |dimbossgut                  |01|06|01|55|
+68|wmcolrise      |wmcolrise                   |01|06|01|5D|
+69|vfpslide1      |vfpslide1                   |01|06|03|BA|
+6a|vfpslide2      |vfpslide2                   |01|06|03|C0|
+6b|drpushcart     |drpushcart                  |01|06|04|18|
+6c|drliftplat     |drliftplat                  |01|06|03|B1|
+6d|dim2stonepillar|dim2stonepillar             |01|06|00|F2|
+6e|bossdrakorflatr|bossdrakorrock              |01|06|07|DF|
+6f|wcbouncycrate  |wcbouncycrate               |01|06|04|FE|
+70|wcpushblock    |wcpushblock                 |01|06|05|15|
+71|wctemplelift   |wctemplelift                |01|06|05|28|
+72|KamColumn      |kameriancolumn              |01|06|00|00|
+73|dbstepstone    |dbstepstone                 |01|06|00|00|
+74|vfppushblock   |vfppushblock                |01|06|08|57|
 
+Although `animtest` is unused (and contains only one object, a `setuppoint`),
+the game does look at its files sometimes, notably at the title screen.
+This might have to do with `frontend2`?
+
+The names, as well as prerelease articles about the game, hint at some maps
+whose names have been changed:
+Final Name       | Original Name  |Internal |Note
+-----------------|----------------|---------|----
+ThornTail Hollow |SwapStone Hollow|swaphol  |WarpStone was once SwapStone
+Krazoa Palace    |Warlock Mountain|warlock  |
+Ocean Force Point|?               |desert   |
+Test Of Combat   |?               |dfshrine |presumably "dfalls"
+Test Of Fear     |?               |mmshrine |presumably Moon Mountain
+Test Of Skill    |?               |ecshrine |
+Test Of Knowledge|?               |gpshrine |
+Test Of Strength |?               |dbshrine |Diamond Bay?
+BOSS Scales      |?               |nwshrine |
+World Map        |?               |ccshrine |Probably reused map ID
+BOSS Drakor      |?               |finalboss|Probably final boss before Starfoxification
 
 The table at `0x802cbbac` in RAM (v1.0) is a list of map directories with many repeats:
 ID|Directory
@@ -302,3 +322,34 @@ A few directories aren't used, or don't match up with the actual map:
     * Both are `animtest` but most unused maps use entry 0x05 instead
 * Map `duster` uses directory `cloudjoin`
 * Map `cloudjoin` uses directory `animtest`
+
+
+At `0x802cbdfc` is a table assigning some map directories a "parent".
+If a map has a parent listed here, the parent is loaded at the same
+time as the map.
+
+Idx|ID|Directory   |Parent       |
+---|--|------------|-------------|
+ 09|0C|mazecave    |swaphol      |
+ 0d|0F|shipbattle  |warlock      |
+ 10|0C|shop        |swaphol      |
+ 13|0C|swapholbot  |swaphol      |
+ 18|12|clouddungeon|crfort       |
+ 1c|06|desert      |dfptop       |
+ 23|22|bossgaldon  |darkicemines2|
+ 27|19|dfshrine    |mmpass       |
+ 28|15|mmshrine    |lightfoot    |
+ 29|0F|ecshrine    |warlock      |
+ 2a|14|gpshrine    |wallcity     |
+ 2b|0E|dbshrine    |nwastes      |
+ 2c|0F|nwshrine    |warlock      |
+ 30|05|dbay        |animtest     |
+ 35|14|bosstrex    |wallcity     |
+ 36|1E|linkb       |icemountain  |
+ 3f|0F|greatfox    |warlock      |
+ 41|0E|linkc       |nwastes      |
+ 43|0C|linke       |swaphol      |
+ 44|07|linkf       |volcano      |
+ 45|0C|linkg       |swaphol      |
+ 46|15|linkh       |lightfoot    |
+ 47|2F|linkj       |capeclaw     |
