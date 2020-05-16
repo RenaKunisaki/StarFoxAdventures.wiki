@@ -322,6 +322,7 @@ A few directories aren't used, or don't match up with the actual map:
     * Both are `animtest` but most unused maps use entry 0x05 instead
 * Map `duster` uses directory `cloudjoin`
 * Map `cloudjoin` uses directory `animtest`
+* ID 0x05 (animtest) is also used as the default for any invalid map IDs
 
 
 At `0x802cbdfc` is a table assigning some map directories a "parent".
