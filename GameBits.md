@@ -2,10 +2,10 @@ The GameBits system is a set of bit-packed tables that store game state informat
 
 Tbl|Offset  |Size|Note
 ---|--------|----|-----
-  0|803a4198|  80|temporary table
-  1|00000564|  74|
-  2|00000024| 144|
-  3|000005D8|  AC|
+  0|803a4198|0080|temporary table
+  1|00000564|0074|
+  2|00000024|0144|
+  3|000005D8|00AC|
 
 Table 0 is temporary (offset is a RAM address); the other three are saved (offset is within the save file).
 
