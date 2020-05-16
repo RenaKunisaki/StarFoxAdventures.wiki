@@ -354,3 +354,11 @@ Idx|ID|Directory   |Parent       |
  45|0C|linkg       |swaphol      |
  46|15|linkh       |lightfoot    |
  47|2F|linkj       |capeclaw     |
+
+To load a map, the game typically doesn't reference it by ID, but by its
+global coordinates. Trying to swap one map for another results in the game
+crashing, loading the original map with missing assets, or loading the new
+map then immediately unloading it and loading the original.
+
+Most likely one of the files `MAPS.bin` and/or `globalmap.bin` contain the
+mapping of coordinates to map ID.

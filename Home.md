@@ -20,6 +20,9 @@ Most of this research is being done on v1.00.
 * [Objects](Objects) - List of all object IDs.
 * [Textures](Textures) - Texture and material files.
 
+## Save Data
+* [Game Bits](GameBits) - Most saved (and some temporary) game state.
+
 ## Text
 * [Game Text](Gametext) - Game text files.
 
