@@ -1,7 +1,7 @@
 Most files on the disc are pairs of `.bin` (the actual data) and `.tab` (a table of offsets into the `.bin`).
 
 # Files specific to each map
-These files are found in each [map directory](Maps).
+These files are found in each [map directory](MapList).
 
 In order to improve load time, every map has its own copy of every asset it uses. Thus to load a map, the game only needs to read a few large files (which is much faster than seeking around to load several small files) and convert offsets into pointers. This comes at the expense of disc space, but since discs have a fixed capacity, this is a non-issue.
 
@@ -28,23 +28,23 @@ Excludes the map-specific files mentioned above.
 .bin             |.tab        |Bin Size|Tab Size|Description
 -----------------|------------|-------:|-------:|-----------
 AMAP.BIN         |AMAP.TAB    |  206240|    5056|related to [Animation](Animation)
-BITTABLE.BIN     |(none)      |   15680|       -|game bits?
+BITTABLE.BIN     |(none)      |   15680|       -|[game bits](GameBits)?
 CACHEFONTSTAB.bin|(none)      |       0|       -|empty file
 CACHEFONTSTEX.bin|(none)      |       0|       -|empty file
 CAMACTIO.bin     |(none)      |    2048|       -|maybe old version of CAMACTIONS.bin? not quite identical
 CAMACTIONS.bin   |(none)      |    2048|       -|?
-CHAPBITS.bin     |(none)      |   81920|       -|almost all zeros
+CHAPBITS.bin     |(none)      |   81920|       -|[almost all zeros](ChapBits)
 (none)           |DLLS.tab    |       -|      32|? almost empty
 ENVFXACT.bin     |(none)      |   98304|       -|old ENVFXACTIONS.bin? many differences
 ENVFXACTIONS.bin |(none)      |   98304|       -|?
 FONTS.bin        |(none)      |   22432|       -|presumably font graphics; they're named inside
 GAMETEXT.bin     |GAMETEXT.tab|   69376|   20672|Old version of gametext, not used(?)
-globalma.bin     |(none)      |     768|       -|old globalmap.bin? longer
-globalmap.bin    |(none)      |     608|       -|?
+globalma.bin     |(none)      |     768|       -|related to map blocks
+globalmap.bin    |(none)      |     608|       -|old version of globalma.bin?
 HITS.bin         |HITS.tab    |  392544|    6400|object hitboxes?
 LACTIONS.bin     |(none)      |   40960|       -|?
 MAPINFO.bin      |(none)      |    3744|       -|name, type, params for each map - [MAPINFO.bin](Mapinfo)
-MAPS.bin         |MAPS.tab    |  111648|    3296|? possibly minimap graphics?
+MAPS.bin         |MAPS.tab    |  111648|    3296|related to map blocks
 MODANIM.BIN      |MODANIM.TAB |   11232|    2528|? related to [Animation](Animation)
 MODLINES.bin     |MODLINES.tab|    7424|     192|?
 OBJECTS.bin      |OBJECTS.tab |  301696|    5920|[Object definitions](Objects)

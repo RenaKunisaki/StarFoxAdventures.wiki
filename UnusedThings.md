@@ -1,3 +1,28 @@
+# Unused Files
+TODO confirm these are all unused
+
+- /CACHEFONTSTAB.bin, /CACHEFONTSTEX.bin: both 0 bytes
+- /DLLS.tab: presumably for an old DLL system
+- /VOXOBJ.bin, /VOXOBJ.tab: both 0 bytes, presumably related to [map]/VOXMAP.[bin,tab]
+- /splashScreen.bin: unused splash screen image
+- /modules: two unused files
+ - Assumed to be part of Dolphin OS' module system that the game doesn't actually use
+- /musyxbin: empty directories
+
+## Older versions of files
+A handful of files have an older, unused version left on the disc.
+
+Unused              | Used                          | Note
+--------------------|-------------------------------|------
+/CAMACTIO.bin       |/CAMACTIONS.bin                |
+/GAMETEXT.[bin,tab] |/gametext/...                  |
+/globalmap.bin      |/globalma.bin                  |Shorter name is used version, unlike most
+/OBJECTS.bin2       |/OBJECTS.bin                   |
+/modXX.[zlb.bin,tab]|/<map name>/modXX.[zlb.bin,tab]|
+
+
+# misc unsorted notes
+
 - the map `dbay` has `animtest` as its parent
 - the lighting debug object loads sometimes in DarkIce Mines. still doesn't appear to function.
     - The object is "LGTDirectio", ID 0079, def 061C

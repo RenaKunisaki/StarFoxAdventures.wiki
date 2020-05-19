@@ -16,3 +16,5 @@ The object type is translated:
 - Otherwise, the absolute value is used.
 
 The resulting ID is an index into `OBJECTS.tab`, which gives the offset in `OBJECTS.bin` of the [ObjectFileStruct](ObjectFileStruct).
+
+(Why are these in the disc root, instead of the map directory? No idea.)

@@ -10,7 +10,8 @@ Most of this research is being done on v1.00.
 * [Formats](Formats) - Common file formats.
 
 ## Maps
-* [List of maps](Maps)
+* [List of maps](MapList)
+* [Map loading procedure](MapLoading)
 * [Romlist files](Romlist) - Object lists for each map.
 * [WARPTAB.bin](Warptab) - Table of warp destinations.
 

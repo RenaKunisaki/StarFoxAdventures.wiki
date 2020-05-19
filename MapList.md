@@ -1,3 +1,6 @@
+See also the [map loading procedure](MapLoading).
+
+# Map List
 Each map has:
 - an ID
 - a `<mapname>.romlist.zlb` file (described [here](Romlist))
@@ -140,6 +143,7 @@ Although `animtest` is unused (and contains only one object, a `setuppoint`),
 the game does look at its files sometimes, notably at the title screen.
 This might have to do with `frontend2`?
 
+## Changed Names
 The names, as well as prerelease articles about the game, hint at some maps
 whose names have been changed:
 Final Name       | Original Name  |Internal |Note
@@ -156,6 +160,7 @@ BOSS Scales      |?               |nwshrine |
 World Map        |?               |ccshrine |Probably reused map ID
 BOSS Drakor      |?               |finalboss|Probably final boss before Starfoxification
 
+## Directory List
 The table at `0x802cbbac` in RAM (v1.0) is a list of map directories with many repeats:
 ID|Directory
 --|---------
@@ -314,6 +319,7 @@ Idx|Dir|Map            |Directory               |Note
  49| 47|linkj          |linkj                   |
  4a| 48|linki          |linki                   |
 
+## Unused/Mismatched Directories
 A few directories aren't used, or don't match up with the actual map:
 * Directory `frontend` is unused; map `frontend` uses directory `shipbattle`
 * Directory `dfalls` is unused, probably belonged to map `discovery` or `dbay`
@@ -324,7 +330,7 @@ A few directories aren't used, or don't match up with the actual map:
 * Map `cloudjoin` uses directory `animtest`
 * ID 0x05 (animtest) is also used as the default for any invalid map IDs
 
-
+## Parent Maps
 At `0x802cbdfc` is a table assigning some map directories a "parent".
 If a map has a parent listed here, the parent is loaded at the same
 time as the map.
@@ -354,11 +360,3 @@ Idx|ID|Directory   |Parent       |
  45|0C|linkg       |swaphol      |
  46|15|linkh       |lightfoot    |
  47|2F|linkj       |capeclaw     |
-
-To load a map, the game typically doesn't reference it by ID, but by its
-global coordinates. Trying to swap one map for another results in the game
-crashing, loading the original map with missing assets, or loading the new
-map then immediately unloading it and loading the original.
-
-Most likely one of the files `MAPS.bin` and/or `globalmap.bin` contain the
-mapping of coordinates to map ID.
