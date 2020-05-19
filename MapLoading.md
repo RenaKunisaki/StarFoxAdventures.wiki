@@ -91,3 +91,5 @@ sprintf(modTabPath, "%s/mod%d.tab", name, id);
 (the actual code is structured differently but functionally identical.)
 
 In addition to the files in each map's directory, there are also several `modXX.zlb.bin` files in the disc root. A few of them have corresponding `.tab` files. These appear to be unused.
+
+The list of map resource files includes `BLOCKS.bin` and `BLOCKS.tab`, but the function responsible for loading them ignores those names and loads these files instead.
