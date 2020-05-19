@@ -5,8 +5,11 @@ TODO confirm these are all unused
 - /DLLS.tab: presumably for an old DLL system
 - /VOXOBJ.bin, /VOXOBJ.tab: both 0 bytes, presumably related to [map]/VOXMAP.[bin,tab]
 - /splashScreen.bin: unused splash screen image
+- /dfalls: unused map
+- /frontend: unused map
+- /swapcircle: unused map
 - /modules: two unused files
- - Assumed to be part of Dolphin OS' module system that the game doesn't actually use
+    - Assumed to be part of Dolphin OS' module system that the game doesn't actually use
 - /musyxbin: empty directories
 
 ## Older versions of files

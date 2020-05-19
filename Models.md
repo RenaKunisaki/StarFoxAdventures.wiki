@@ -161,7 +161,8 @@ The first 4 bits are an opcode:
     * 1 bit: Normal size (8/16 bits)
     * 1 bit (ONLY PRESENT IF COLORS ARE USED): COL0 size (8/16 bits)
     * 1 bit: TEXn size (8/16 bits; single bit for all n=0 to 7)
-* 4: renderOpMatrix
+        * This is not necessarily related to TEX0.bin/TEX1.bin. The GameCube allows up to 8 textures to be loaded in cache at once; eg one for color, one for bump map, one for lighting...
+* 4: renderOpMatrix (name extracted from debug messages)
     * Next 4 bits are the number of matrices
         * The game raises an error if this is > 20, but being only 4 bits, this is impossible.
     * 8 bits per matrix: the index (`model->mtxs`)
