@@ -43,7 +43,7 @@ globalma.bin     |(none)      |     768|       -|related to map blocks
 globalmap.bin    |(none)      |     608|       -|old version of globalma.bin?
 HITS.bin         |HITS.tab    |  392544|    6400|object hitboxes?
 LACTIONS.bin     |(none)      |   40960|       -|?
-MAPINFO.bin      |(none)      |    3744|       -|name, type, params for each map - [MAPINFO.bin](Mapinfo)
+MAPINFO.bin      |(none)      |    3744|       -|name, type, params for each map - [Map List](MapList)
 MAPS.bin         |MAPS.tab    |  111648|    3296|related to map blocks
 MODANIM.BIN      |MODANIM.TAB |   11232|    2528|? related to [Animation](Animation)
 MODLINES.bin     |MODLINES.tab|    7424|     192|?
