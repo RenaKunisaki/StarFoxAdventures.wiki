@@ -15,16 +15,16 @@ The following files are involved in map loading:
 * /MAPINFO.bin
 * /MAPS.[bin,tab]
 * /OBJINDEX.bin
-* /<map name>.romlist.zlb - [list of objects](Romlist) to place on each map.
-* /<map name>/ANIM.[BIN,TAB] - the [animations](Animation) for characters on this map
-* /<map name>/ANIMCURV.[BIN,TAB] - related to animations
-* /<map name>/modXX.[zlb.bin,tab] - unknown
-* /<map name>/MODELIND.bin - maps model IDs to different IDs
-* /<map name>/MODELS.[bin,tab] - the [3D models](Models) for objects on this map
-* /<map name>/OBJSEQ2C.tab - unknown
-* /<map name>/OBJSEQ.[bin,tab] - probably related to scripting?
-* /<map name>/TEX[0,1].[bin,tab] - the [textures](Textures) for objects on this map
-* /<map name>/VOXMAP.[bin,tab] - unknown, probably related to map "cells"
+* /[map name].romlist.zlb - [list of objects](Romlist) to place on each map.
+* /[map name]/ANIM.[BIN,TAB] - the [animations](Animation) for characters on this map
+* /[map name]/ANIMCURV.[BIN,TAB] - related to animations
+* /[map name]/modXX.[zlb.bin,tab] - unknown
+* /[map name]/MODELIND.bin - maps model IDs to different IDs
+* /[map name]/MODELS.[bin,tab] - the [3D models](Models) for objects on this map
+* /[map name]/OBJSEQ2C.tab - unknown
+* /[map name]/OBJSEQ.[bin,tab] - probably related to scripting?
+* /[map name]/TEX[0,1].[bin,tab] - the [textures](Textures) for objects on this map
+* /[map name]/VOXMAP.[bin,tab] - unknown, probably related to map "cells"
 
 XXX where is the actual map geometry?
 

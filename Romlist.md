@@ -1,4 +1,4 @@
-Each map has a `<mapname>.romlist.zlb` file in the root of the disc. This file is a [ZLB](Formats#zlb)-compressed list of objects on the map.
+Each map has a `[mapname].romlist.zlb` file in the root of the disc. This file is a [ZLB](Formats#zlb)-compressed list of objects on the map.
 
 Entries in this list are variable length, following this format:
 

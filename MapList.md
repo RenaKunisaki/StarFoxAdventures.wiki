@@ -3,7 +3,7 @@ See also the [map loading procedure](MapLoading).
 # Map List
 Each map has:
 - an ID
-- a `<mapname>.romlist.zlb` file (described [here](Romlist))
+- a `[mapname].romlist.zlb` file (described [here](Romlist))
 - a directory containing the map's [assets](Files)
 - an entry in `MAPINFO.bin` which contains:
     - the map's name (not always displayed, sometimes truncated)

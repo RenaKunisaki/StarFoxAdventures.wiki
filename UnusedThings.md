@@ -21,7 +21,7 @@ Unused              | Used                          | Note
 /GAMETEXT.[bin,tab] |/gametext/...                  |
 /globalmap.bin      |/globalma.bin                  |Shorter name is used version, unlike most
 /OBJECTS.bin2       |/OBJECTS.bin                   |
-/modXX.[zlb.bin,tab]|/<map name>/modXX.[zlb.bin,tab]|
+/modXX.[zlb.bin,tab]|/[map name]/modXX.[zlb.bin,tab]|
 
 
 # misc unsorted notes
