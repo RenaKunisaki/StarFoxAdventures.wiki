@@ -32,13 +32,13 @@ This file contains some sort of 2D region information for each map.
 Offset|Type |Name |Note
 ------|-----|-----|----
 000000|s16  |x    |
-000002|s16  |y    |
-000004|s16  |val  |range -2 to 2, cast to s8
+000002|s16  |z    |
+000004|s16  |layer|range -2 to 2, cast to s8
 000006|s16  |idx  |if < 0, marks end of list.
 000008|s16  |x2   |
-00000A|s16  |y2   |
+00000A|s16  |z2   |
 
-`globalmap.bin` appears to be an older version of this file, possibly in a different format as its length
+`globalmap.bin` appears to be an older version of this file, possibly in a different format as its length doesn't divide nicely by 12.
 
 
 ## MAPINFO.bin
@@ -110,7 +110,7 @@ Offset|Type           |Name       |Description
 00005c|undefined*	  |ptr_0x5c	  |colors or texcoords
 000060|undefined*	  |ptr_0x60	  |?
 000064|Material*	  |materials  |
-000068|DisplayListPtr*|dlists     |display lists used to render the map
+000068|DisplayListPtr*|dlists     |[display lists](Models#displaylistptr) used to render the map
 00006c|?		      |           |
 000070|HitsBinEntry*  |hits       |data from HITS.bin, size from HITS.tab; 0 in file
 000074|undefined4	  |hitField_74|set to 0 in initHits
@@ -124,7 +124,7 @@ Offset|Type           |Name       |Description
 0000a1|byte	          |nDlists    |count for field 0x68
 0000a2|byte	          |nMaterials |count for field 0x64
 0000a3|byte		      |?          |probably count or padding
-0000a4|char[11]       |name       |unsure of size, eg "mod16.0"
+0000a4|char[?]        |name       |eg "mod16.0"
 
 - Fields marked as "optional" can be zero, meaning unused.
 - Pointer fields are stored as an offset into the file and are converted to pointers when loaded.
