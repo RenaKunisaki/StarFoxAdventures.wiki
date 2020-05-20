@@ -19,7 +19,7 @@ Most of this research is being done on v1.00.
 * [Animation](Animation) - Animation data format.
 * [Models](Models) - Model file format.
 * [Objects](Objects) - List of all object IDs.
-* [Textures](Textures) - Texture and material files.
+* [Textures](Textures) - Texture, material, and shader files.
 
 ## Save Data
 * [Game Bits](GameBits) - Most saved (and some temporary) game state.
@@ -31,3 +31,5 @@ Most of this research is being done on v1.00.
 * [Cheats](Cheats) - AR/Gecko codes to improve or mess with the game. Includes a few quality-of-life improvements.
 * [Unused Things](UnusedThings) - Leftover stuff in the game.
 * [Versions](Versions) - Table of ISO versions and hashes.
+
+Most of this information is being reverse engineered by me or copied from [noclip.website](https://github.com/magcius/noclip.website/tree/master/src/StarFoxAdventures).

@@ -88,3 +88,61 @@ modules |two files that appear to be unused
 musyxbin|two empty dirs
 savegame|save game files used for debug chapter select
 streams |audio streams (long voice clips, music?)
+
+# Files that need investigation
+
+## Animation related
+* /[mapname]/ANIMCURV.bin,tab
+* /CAMACTIONS.bin, CAMACTIO.bin - camera actions? both used?
+* /MODANIM.BIN,TAB - presumably model animations
+* /PREANIM.BIN,TAB - presumably animation
+
+## Graphics
+* /FONTS.bin - used? format?
+* /SCREENS.bin,tab - splashscreen images?
+* /SPRITES.bin,tab - HUD icons?
+* /SPRTABLE.bin - sprite table?
+* /TEXPRE.bin,tab - related to PREANIM? textures?
+* /TEXTABLE.bin - textures?
+
+## Map related
+* /[mapname]/VOXMAP.bin,tab - Voxel map?
+* /HITS.bin,tab
+    * must be related to map hit boxes
+    * modXX files refer to these
+* /TRKBLK.tab
+
+## Objects
+* /MODLINES.bin,tab - objects refer to these somehow
+* /OBJECTS.bin2 - used? format?
+* /OBJEVENT.bin
+* /OBJHITS.bin - object hitboxes? related to HITS.bin?
+
+# Scripting related
+* /[mapname]/OBJSEQ2C.tab
+* /[mapname]/OBJSEQ.bin,tab
+
+## Text
+* /GAMETEXT.bin,tab - used? format?
+    * pretty sure this is unused, but it contains old versions of dialogue, so interesting to look into.
+
+## Unknown
+* /BITTABLE.BIN - [game bits](GameBits)?
+* [/CHAPBITS.bin](ChapBits) - almost all zeros
+    * it it used? what is it?
+    * related to debug chapter select?
+* /DLLS.tab - almost empty
+    * it it used? what is it?
+* /LACTIONS.bin
+* /SAVEGAME.bin,tab - used?
+    * maybe related to debug chapter select? or old demo code?
+* /TABLES.bin,tab - used?
+* /WEAPONDA.bin - used?
+
+## Empty files
+* /CACHEFONTSTAB.bin
+* /CACHEFONTSTEX.bin
+* /VOXOBJ.bin,tab
+* /musyxbin/global, /musyxbin/starfox - empty directories
+
+Should see if these are still referenced in the code, compare to demo version, etc

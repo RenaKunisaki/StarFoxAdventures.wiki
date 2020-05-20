@@ -22,12 +22,14 @@ At the given offset in the corresponding `TEXn.bin` is `C` integers followed by 
 The ZLB archive contains a texture which has an 0x60-byte header, followed by pixel data. (Pixel data format observed to be 16bpp, 0x200 bytes, but probably many formats are available.)
 
 
-# Materials
-models refer to material IDs which refer to texture IDs
+# Shaders
+models refer to shader IDs which refer to texture IDs
+
+* previously I called them materials
 
 Offset|Type            |Name     |Description
 ------|----------------|---------|-----------
-000000|MaterialColor[3]|colors   |array, size defined by field 0x41
+000000|ShaderColor[3]  |colors   |array, size defined by field 0x41
 000018|pointer         |texture18|
 00001c|int		       |?        |-1 -> 0, -2 -> 0, else -> 1
 000020|pointer         |?        |		
@@ -35,13 +37,13 @@ Offset|Type            |Name     |Description
 000030|pointer         |?        |		
 000034|pointer         |texture34|
 000038|pointer         |texture38|
-00003c|pointer         |?        |an offset? reduce by 0x100 -> some artifacts
-000040|MaterialFlags40 |flags_40 |01, FF = crash
+00003c|ShaderFlags     |flags    |
+000040|ShaderFlags40   |flags_40 |01, FF = crash
 000041|u8              |nTextures|
 000042|u8              |?        |padding?
 000043|u8		       |?        |
 
-## MaterialColor
+## ShaderColor
 
 Offset|Type            |Name            |Description
 ------|----------------|----------------|-----------
@@ -51,7 +53,27 @@ Offset|Type            |Name            |Description
 000003|u8              |textureId       |
 000004|int             |color           |unknown weird fmt
 
-## MaterialFlags40
+## ShaderFlags
+- these may be incorrect (taken from demo version)
+
+Value   |Name              |Note
+--------|------------------|-----
+00000002|DevGeometry       |normally invisible
+00000004|Fog               |
+00000008|CullBackface      |
+00000020|ReflectSkyscape   |
+00000040|Caustic           |
+00000080|Lava              |
+00000100|Reflective        |Occurs on Krazoa Palace reflective floors
+00000400|AlphaCompare      |
+00004000|ShortFur          |4 layers
+00008000|MediumFur         |8 layers
+00010000|LongFur           |16 layers
+00020000|StreamingVideo    |Used for displays in Great Fox
+00040000|IndoorOutdoorBlend|Occurs near cave entrances and windows. Requires special handling for lighting.
+80000000|Water             |
+
+## ShaderFlags40
 Bit flags (u8):
 Val|Description
 ---|-----------

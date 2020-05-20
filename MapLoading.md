@@ -109,7 +109,7 @@ Offset|Type           |Name       |Description
 000058|undefined*	  |vtxs       |vertices used in the map geometry
 00005c|undefined*	  |ptr_0x5c	  |colors or texcoords
 000060|undefined*	  |ptr_0x60	  |?
-000064|Material*	  |materials  |
+000064|Shader*   	  |shaders    |
 000068|DisplayListPtr*|dlists     |[display lists](Models#displaylistptr) used to render the map
 00006c|?		      |           |
 000070|HitsBinEntry*  |hits       |data from HITS.bin, size from HITS.tab; 0 in file
@@ -122,7 +122,7 @@ Offset|Type           |Name       |Description
 00009e|undefined2	  |hitField_9e|set to 0 in initHits
 0000a0|byte	          |nTextures  |count for field 0x54
 0000a1|byte	          |nDlists    |count for field 0x68
-0000a2|byte	          |nMaterials |count for field 0x64
+0000a2|byte	          |nShaders   |count for field 0x64
 0000a3|byte		      |?          |probably count or padding
 0000a4|char[?]        |name       |eg "mod16.0"
 

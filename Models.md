@@ -34,7 +34,7 @@ Offset|Type              |Name              |Note
 000018|u16               |flags18           |
 00001a|u16               |?                 |
 00001c|u32               |extraAmapSize     |
-000020|u32*              |textures          |-> texture IDs that get turned into pointers
+000020|u32*              |textures          |-> texture IDs that get turned into pointers on load
 000024|ModelDataFlags24  |flags_0x24        |
 000025|byte		         |?                 |relates to lighting
 000026|?                 |?                 |		
@@ -42,7 +42,7 @@ Offset|Type              |Name              |Note
 00002c|vec3s*            |normals           |
 000030|u16*              |colors            |presumably 16bpp
 000034|vec2s*            |texCoords         |
-000038|Material*         |materials         |
+000038|Shader*           |shaders           |aka materials
 00003c|Bone*             |bones             |
 000040|Quaternion*       |boneQuats         |
 000044|u32[3]		     |?                 |
@@ -58,11 +58,11 @@ Offset|Type              |Name              |Note
 000084|ushort		     |?                 |
 000086|?                 |?                 |
 000087|?                 |?                 |
-000088|astruct_54        |?                 |
+000088|astruct_54        |?                 |posFineSkinningConfig (vtxs)
 000098|?                 |?                 |
-0000a4|ObjInstance*      |obj               |related to animBuf/vtxs; field_88.nVtxs = how many
-0000a8|pointer		     |?                 |
-0000ac|?                 |?                 |		
+0000a4|ObjInstance*      |obj               |posFineSkinningPieces; field_88.nVtxs = how many
+0000a8|pointer		     |?                 |posFineSkinningWeights
+0000ac|?                 |?                 |nrmFineSkinningConfig
 0000ae|word              |?                 |maybe #normals
 0000b0|?                 |?                 |
 0000b8|dword		     |?                 |
@@ -78,17 +78,17 @@ Offset|Type              |Name              |Note
 0000e2|ModelHeaderFlagsE2|flagsE2           |related to textures; 2=use obj->colorIdx
 0000e4|short             |nVtxs             |
 0000e6|short             |nNormals          |
-0000e8|short             |nColors           |guessed
+0000e8|short             |nColors           |
 0000ea|short             |nTexCoords        |
 0000ec|short             |nAnimations       |0 in file???
 0000ee|?                 |?                 |
 0000f2|u8                |nTextures         |
 0000f3|u8                |nBones            |# mtxs at Model->mtxs
-0000f4|u8                |nVtxGroups        |added to field nBones if that isn't zero; nVtxGroups?
+0000f4|u8                |nVtxGroups        |added to field nBones if that isn't zero
 0000f5|u8                |nDlists           |
 0000f6|u8                |?                 |
 0000f7|u8                |nHitBoxes         |
-0000f8|u8                |nMaterials        |#items at field_0x38; relates to shadow; inc=crash, dec=lines everywhere; 0=crash Dolphin
+0000f8|u8                |nShaders          |
 0000f9|u8                |nPtrsDC           |related to fuzz?
 0000fa|u8                |nTexMtxs          |
 0000fb|u8                |?                 |
@@ -119,6 +119,7 @@ Offset|Type   |Name  |Description
 000001|u8     |bone1 |
 000002|u8     |weight|used as low byte of a float? bone1 weight is 1 - this
 000003|u8     |?     |padding?
+- noclip calls this CoarseBlend and says there should be two weights
 
 
 ## HitboxStruct
@@ -140,11 +141,12 @@ Offset|Type   |Name       |Description
 00000c|int	  |vtxOffs_0xc|
 
 ## DisplayListPtr
-Offset|Type   |Name       |Description
-------|-------|-----------|-----------
-000000|u32    |offset     |pointer to display list
-000004|u16    |size       |number of instructions (or bytes?)
-000006|?      |?          |total struct size is 0x1C
+Offset|Type   |Name          |Description
+------|-------|-----------   |-----------
+000000|u32    |offset        |pointer to display list
+000004|u16    |size          |number of instructions (or bytes?)
+000006|?      |specialBitAddr|command bit addr for fur/grass/water
+     ?|?      |?             |total struct size is 0x1C. bounding box in here somewhere?
 
 
 # Render Instructions
@@ -152,8 +154,8 @@ Each model's render data is a simple binary "script" packed into fields of vario
 
 The first 4 bits are an opcode:
 * 0: Unused, should function the same as 4
-* 1: Select texture and material
-    * Next 6 bits are the index (same for both texture and material)
+* 1: Select texture and shader
+    * Next 6 bits are the index (same for both texture and shader)
 * 2: Call display list
     * Next 8 bits are the index
 * 3: Set vertex descriptors
@@ -167,6 +169,7 @@ The first 4 bits are an opcode:
         * The game raises an error if this is > 20, but being only 4 bits, this is impossible.
     * 8 bits per matrix: the index (`model->mtxs`)
     * each matrix is initialized in some manner that involves the camera matrix.
+    * "skipped by SFA block renderer"
 * 5: End of script
 
 
@@ -176,6 +179,6 @@ The first 4 bits are an opcode:
 Offset|Type   |Name  |Description
 ------|-------|------|-----------
 000000|s8     |parent|bone index; high bit is a flag?
-000001|byte[3]|idx   |idx to write to?
-000004|vec3f  |head  |
-000010|vec3f  |tail  |
+000001|byte[3]|idx   |idx to write to? or just s8 bone#, 3x padding?
+000004|vec3f  |head  |aka translation
+000010|vec3f  |tail  |aka bindTranslation
