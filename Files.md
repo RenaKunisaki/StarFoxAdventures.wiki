@@ -25,45 +25,45 @@ Not every `modXX.zlb.bin` has a corresponding `modXX.tab` in the root.
 # Data files in the disc root
 Excludes the map-specific files mentioned above.
 
-.bin             |.tab        |Bin Size|Tab Size|Description
------------------|------------|-------:|-------:|-----------
-AMAP.BIN         |AMAP.TAB    |  206240|    5056|related to [Animation](Animation)
-BITTABLE.BIN     |(none)      |   15680|       -|[game bits](GameBits)?
-CACHEFONTSTAB.bin|(none)      |       0|       -|empty file
-CACHEFONTSTEX.bin|(none)      |       0|       -|empty file
-CAMACTIO.bin     |(none)      |    2048|       -|maybe old version of CAMACTIONS.bin? not quite identical
-CAMACTIONS.bin   |(none)      |    2048|       -|?
-CHAPBITS.bin     |(none)      |   81920|       -|[almost all zeros](ChapBits)
-(none)           |DLLS.tab    |       -|      32|? almost empty
-ENVFXACT.bin     |(none)      |   98304|       -|old ENVFXACTIONS.bin? many differences
-ENVFXACTIONS.bin |(none)      |   98304|       -|?
-FONTS.bin        |(none)      |   22432|       -|presumably font graphics; they're named inside
-GAMETEXT.bin     |GAMETEXT.tab|   69376|   20672|Old version of gametext, not used(?)
-globalma.bin     |(none)      |     768|       -|related to map blocks
-globalmap.bin    |(none)      |     608|       -|old version of globalma.bin?
-HITS.bin         |HITS.tab    |  392544|    6400|object hitboxes?
-LACTIONS.bin     |(none)      |   40960|       -|?
-MAPINFO.bin      |(none)      |    3744|       -|name, type, params for each map - [Map List](MapList)
-MAPS.bin         |MAPS.tab    |  111648|    3296|related to map blocks
-MODANIM.BIN      |MODANIM.TAB |   11232|    2528|? related to [Animation](Animation)
-MODLINES.bin     |MODLINES.tab|    7424|     192|?
-OBJECTS.bin      |OBJECTS.tab |  301696|    5920|[Object definitions](Objects)
-OBJECTS.bin2     |(none)      |  301952|       -|old unused version? many differences
-OBJEVENT.bin     |(none)      |    9568|       -|?
-OBJHITS.bin      |(none)      |   27584|       -|hitboxes? looks like a sparse table
-OBJINDEX.bin     |(none)      |    4384|       -|maps object IDs to different IDs
-PREANIM.BIN      |PREANIM.TAB |  946880|   10400|?
-SAVEGAME.bin     |SAVEGAME.tab|    6144|      32|? mostly empty; .tab contains one entry
-SCREENS.bin      |SCREENS.tab |  307232|      32|looks like u16 width, height, pixels[] (but isn't?)
-SPRITES.bin      |SPRITES.tab |     176|      64|? tiny file
-SPRTABLE.bin     |(none)      |     174|       -|?
-TABLES.bin       |TABLES.tab  |     736|      96|?
-TEXPRE.bin       |TEXPRE.tab  |  482048|     832|textures for something (sort of "TEX2")
-TEXTABLE.bin     |(none)      |    6496|       -|?
-(none)           |TRKBLK.tab  |       -|     160|?
-VOXOBJ.bin       |VOXOBJ.tab  |       0|      32|empty file and table
-WARPTAB.bin      |(none)      |    2048|       -|[Warp destinations](Warptab)
-WEAPONDA.bin     |(none)      |   51264|       -|weapon data?
+.bin             |Bin Size|.tab        |Tab Size|Description
+-----------------|-------:|------------|-------:|-----------
+AMAP.BIN         |  206240|AMAP.TAB    |    5056|related to [Animation](Animation)
+BITTABLE.BIN     |   15680|(none)      |       -|[game bits](GameBits)?
+CACHEFONTSTAB.bin|       0|(none)      |       -|empty file
+CACHEFONTSTEX.bin|       0|(none)      |       -|empty file
+CAMACTIO.bin     |    2048|(none)      |       -|maybe old version of CAMACTIONS.bin? not quite identical
+CAMACTIONS.bin   |    2048|(none)      |       -|?
+CHAPBITS.bin     |   81920|(none)      |       -|[almost all zeros](ChapBits)
+(none)           |       -|DLLS.tab    |      32|? almost empty
+ENVFXACT.bin     |   98304|(none)      |       -|old ENVFXACTIONS.bin? many differences
+ENVFXACTIONS.bin |   98304|(none)      |       -|?
+FONTS.bin        |   22432|(none)      |       -|presumably font graphics; they're named inside
+GAMETEXT.bin     |   69376|GAMETEXT.tab|   20672|Old version of gametext, not used(?)
+globalma.bin     |     768|(none)      |       -|related to map blocks
+globalmap.bin    |     608|(none)      |       -|old version of globalma.bin?
+HITS.bin         |  392544|HITS.tab    |    6400|object hitboxes?
+LACTIONS.bin     |   40960|(none)      |       -|?
+MAPINFO.bin      |    3744|(none)      |       -|name, type, params for each map - [Map List](MapList)
+MAPS.bin         |  111648|MAPS.tab    |    3296|related to map blocks
+MODANIM.BIN      |   11232|MODANIM.TAB |    2528|? related to [Animation](Animation)
+MODLINES.bin     |    7424|MODLINES.tab|     192|?
+OBJECTS.bin      |  301696|OBJECTS.tab |    5920|[Object definitions](Objects)
+OBJECTS.bin2     |  301952|(none)      |       -|old unused version? many differences
+OBJEVENT.bin     |    9568|(none)      |       -|?
+OBJHITS.bin      |   27584|(none)      |       -|hitboxes? looks like a sparse table
+OBJINDEX.bin     |    4384|(none)      |       -|maps object IDs to different IDs
+PREANIM.BIN      |  946880|PREANIM.TAB |   10400|?
+SAVEGAME.bin     |    6144|SAVEGAME.tab|      32|? mostly empty; .tab contains one entry
+SCREENS.bin      |  307232|SCREENS.tab |      32|looks like u16 width, height, pixels[] (but isn't?)
+SPRITES.bin      |     176|SPRITES.tab |      64|? tiny file
+SPRTABLE.bin     |     174|(none)      |       -|?
+TABLES.bin       |     736|TABLES.tab  |      96|?
+TEXPRE.bin       |  482048|TEXPRE.tab  |     832|textures for something (sort of "TEX2")
+TEXTABLE.bin     |    6496|(none)      |       -|?
+(none)           |       -|TRKBLK.tab  |     160|?
+VOXOBJ.bin       |       0|VOXOBJ.tab  |      32|empty file and table
+WARPTAB.bin      |    2048|(none)      |       -|[Warp destinations](Warptab)
+WEAPONDA.bin     |   51264|(none)      |       -|weapon data?
 
 
 # Misc files in the disc root
