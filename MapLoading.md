@@ -96,35 +96,37 @@ The list of map resource files includes `BLOCKS.bin` and `BLOCKS.tab`, but the f
 
 The .bin file begins with a header:
 
-Offset|Type           |Name       |Description
-------|---------------|-----------|-----------
-000000|undefined4	  |unused     |set from MapBlock:return0_80060b90(); XXX confirm unused
-000004|ushort	      |flags_0x4  |40=need init hits?
-000006|?              |           |
-000008|int	          |length     |file size
-00000c|?			  |           |
-00004c|undefined*	  |ptr_0x4c   |optional; relates to hit detection
-000050|undefined*	  |ptr_0x50   |optional; relates to hit detection
-000054|TextureStruct* |textures   |optional; texture IDs, changed to pointers on load
-000058|undefined*	  |vtxs       |vertices used in the map geometry
-00005c|undefined*	  |ptr_0x5c	  |colors or texcoords
-000060|undefined*	  |ptr_0x60	  |?
-000064|Shader*   	  |shaders    |
-000068|DisplayListPtr*|dlists     |[display lists](Models#displaylistptr) used to render the map
-00006c|?		      |           |
-000070|HitsBinEntry*  |hits       |data from HITS.bin, size from HITS.tab; 0 in file
-000074|undefined4	  |hitField_74|set to 0 in initHits
-000078|undefined*	  |ptr_0x78   |optional, relates to connected maps?
-00007c|undefined*	  |ptr_0x7c   |optional
-000080|undefined*	  |waterVtxs  |optional
-000084|?			  |           |
-00009c|ushort	      |nHits      |count for field 0x70
-00009e|undefined2	  |hitField_9e|set to 0 in initHits
-0000a0|byte	          |nTextures  |count for field 0x54
-0000a1|byte	          |nDlists    |count for field 0x68
-0000a2|byte	          |nShaders   |count for field 0x64
-0000a3|byte		      |?          |probably count or padding
-0000a4|char[?]        |name       |eg "mod16.0"
+Offset|Type           |Name         |Description
+------|---------------|-------------|-----------
+000000|undefined4	  |unused       |set from MapBlock:return0_80060b90(); XXX confirm unused
+000004|ushort	      |flags_0x4    |40=need init hits?
+000006|?              |             |
+000008|int	          |length       |file size
+00000c|?			  |             |
+00004c|undefined*	  |ptr_0x4c     |optional; relates to hit detection
+000050|undefined*	  |ptr_0x50     |optional; relates to hit detection
+000054|Texture*       |textures     |optional; texture IDs, changed to pointers on load
+000058|undefined*	  |vtxs         |vertices used in the map geometry
+00005c|undefined*	  |colors	    |
+000060|vec2s*   	  |texcoords    |
+000064|Shader*   	  |shaders      |
+000068|DisplayListPtr*|dlists       |[display lists](Models#displaylistptr) used to render the map
+00006c|?		      |             |
+000070|HitsBinEntry*  |hits         |data from HITS.bin, size from HITS.tab; 0 in file
+000074|undefined4	  |hitField_74  |set to 0 in initHits
+000078|undefined*[3]  |renderInstrs |[render instructions](Models#render-instructions) - 3rd is for water
+000084|u16[3]		  |nRenderInstrs|# bytes
+000090|u16            |nVtxs        |
+000092|?              |             |
+000094|u16            |nColors      |
+000096|u16            |nTexCoords   |
+00009c|ushort	      |nHits        |count for field 0x70
+00009e|undefined2	  |hitField_9e  |set to 0 in initHits
+0000a0|byte	          |nTextures    |count for field 0x54
+0000a1|byte	          |nDlists      |count for field 0x68
+0000a2|byte	          |nShaders     |count for field 0x64
+0000a3|byte		      |?            |probably count or padding
+0000a4|char[?]        |name         |eg "mod16.0"; size guessed from OBJECTS.bin
 
 - Fields marked as "optional" can be zero, meaning unused.
 - Pointer fields are stored as an offset into the file and are converted to pointers when loaded.
