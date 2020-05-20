@@ -11,6 +11,8 @@ The table contains one u32 for each texture ID, which is a bitfield:
 * C = Count
 * O = Offset
 
+(XXX the unknown bits are probably table override like in other tabs)
+
 At the given offset in the corresponding `TEXn.bin` is `C` integers followed by a [ZLB archive](Formats#zlb). These integers seem to always be increasing by a set amount; eg:
 
 * 0x0040, 0x0100, 0x01C0... (increasing by 0xC0)
@@ -40,13 +42,14 @@ Offset|Type            |Name     |Description
 000043|u8		       |?        |
 
 ## MaterialColor
+
 Offset|Type            |Name            |Description
 ------|----------------|----------------|-----------
-     0|u8              |flags	        |40=no depth test, FF=don't use?
-     1|u8              |maybeNumTextures|
-     2|u8              |?               |
-     3|u8              |textureId       |
-     4|int             |color           |unknown weird fmt
+000000|u8              |flags	        |40=no depth test, FF=don't use?
+000001|u8              |maybeNumTextures|
+000002|u8              |?               |
+000003|u8              |textureId       |
+000004|int             |color           |unknown weird fmt
 
 ## MaterialFlags40
 Bit flags (u8):
