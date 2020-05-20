@@ -9,7 +9,7 @@ In order to improve load time, every map has its own copy of every asset it uses
 --------------|------------|-----------
 ANIM.BIN      |ANIM.TAB    |[character animations](Animation)
 ANIMCURV.bin  |ANIMCURV.tab|contains many "SEQA" headers
-modXX.zlb.bin |modXX.tab   |[map geometry and structure](MapLoading#modXX.zlb.bin and modXX.tab)
+modXX.zlb.bin |modXX.tab   |[map geometry and structure](MapLoading)
 MODELIND.bin  |(none)      |maps model IDs to different IDs (make them negative to prevent this)
 MODELS.bin    |MODELS.tab  |[Character models](Models)
 (none)        |OBJSEQ2C.tab|?
