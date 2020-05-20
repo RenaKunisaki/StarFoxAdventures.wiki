@@ -26,8 +26,6 @@ The following files are involved in map loading:
 * /[map name]/TEX[0,1].[bin,tab] - the [textures](Textures) for objects on this map
 * /[map name]/VOXMAP.[bin,tab] - unknown, probably related to map "cells"
 
-XXX where is the actual map geometry?
-
 ## globalma.bin
 This file contains some sort of 2D region information for each map.
 
