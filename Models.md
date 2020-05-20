@@ -146,7 +146,7 @@ Offset|Type   |Name          |Description
 000000|u32    |offset        |pointer to display list
 000004|u16    |size          |number of instructions (or bytes?)
 000006|?      |specialBitAddr|command bit addr for fur/grass/water
-     ?|?      |?             |total struct size is 0x1C. bounding box in here somewhere?
+?     |?      |?             |total struct size is 0x1C. bounding box in here somewhere?
 
 
 # Render Instructions
