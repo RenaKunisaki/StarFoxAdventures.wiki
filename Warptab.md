@@ -2,10 +2,11 @@ WARPTAB.BIN contains the following list of warp destinations.
 About half are unused (all zeros); these take you to an empty map where Krystal is stuck in a climbing animation. (If you're Fox, the game crashes.)
 
 * Xpos, Ypos, Zpos: coordinates to warp to
+* Ly: The map "layer" to warp to
 * Ang: Angle for player to face on arrival
     * This is the high byte of an s16 angle. I've converted it to approximate degrees in the table here.
 
-ID|Xpos     |Ypos    |ZPos     |? |Ang|Destination
+ID|Xpos     |Ypos    |ZPos     |Ly|Ang|Destination
 --|---------|--------|---------|--|---|------------
 00|  +744.47|+1309.00|-16341.25| 0|  0|TestMap
 01|    +0.00|   +0.00|    +0.00| 0|  0|

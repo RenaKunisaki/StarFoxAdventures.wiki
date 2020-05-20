@@ -7,15 +7,15 @@ In order to improve load time, every map has its own copy of every asset it uses
 
 .bin          |.tab        |Description
 --------------|------------|-----------
-ANIM.BIN      |ANIM.TAB    |character animations
+ANIM.BIN      |ANIM.TAB    |[character animations](Animation)
 ANIMCURV.bin  |ANIMCURV.tab|contains many "SEQA" headers
-modXX.zlb.bin |modXX.tab   |? XX is different numbers for each map
+modXX.zlb.bin |modXX.tab   |[map geometry and structure](MapLoading#modXX.zlb.bin and modXX.tab)
 MODELIND.bin  |(none)      |maps model IDs to different IDs (make them negative to prevent this)
-MODELS.bin    |MODELS.tab  |Character models
+MODELS.bin    |MODELS.tab  |[Character models](Models)
 (none)        |OBJSEQ2C.tab|?
-OBJSEQ.bin    |OBJSEQ.tab  |lots of flags?
-TEX0.bin      |TEX0.tab    |Textures, eg environment
-TEX1.bin      |TEX1.tab    |Textures, eg characters
+OBJSEQ.bin    |OBJSEQ.tab  |lots of flags? probably scripting
+TEX0.bin      |TEX0.tab    |[Textures](Textures), eg environment
+TEX1.bin      |TEX1.tab    |[Textures](Textures), eg characters
 VOXMAP.bin    |VOXMAP.tab  |ZLB archives; related to map? (voxel?)
 
 Each of these names are also present in the disc root. Not sure if they're used.

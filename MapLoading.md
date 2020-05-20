@@ -1,14 +1,14 @@
 See also the [list of maps](MapList).
 
+# Map Grid
+All maps in the game are laid out on a giant grid. Typically, to load a map, the game doesn't refer to it by ID, but gives the destination coordinates and looks up the corresponding map ID in a table.
+
+The grid is divided into cells, and each cell can be assigned a map ID. One cell is 640 units wide on the X and Z axes.
+
+Rather than a true 3D grid, there are effectively five "layers". Each layer is a 2D grid covering the X and Z axes. The destination Y position is ignored when looking up the map ID. Instead, the destination coordinates include a layer ID, which ranges from -2 to 2 inclusive. There is presumably no way to move between layers other than by warps.
+
+
 # Map Loading Procedure
-To load a map, the game typically doesn't reference it by ID, but by its
-global coordinates. Trying to swap one map for another results in the game
-crashing, loading the original map with missing assets, or loading the new
-map then immediately unloading it and loading the original.
-
-Most likely one of the files `MAPS.bin` and/or `globalmap.bin` contain the
-mapping of coordinates to map ID.
-
 The following files are involved in map loading:
 
 * /globalma.bin
@@ -18,7 +18,7 @@ The following files are involved in map loading:
 * /[map name].romlist.zlb - [list of objects](Romlist) to place on each map.
 * /[map name]/ANIM.[BIN,TAB] - the [animations](Animation) for characters on this map
 * /[map name]/ANIMCURV.[BIN,TAB] - related to animations
-* /[map name]/modXX.[zlb.bin,tab] - unknown
+* /[map name]/modXX.[zlb.bin,tab] - map geometry and structure
 * /[map name]/MODELIND.bin - maps model IDs to different IDs
 * /[map name]/MODELS.[bin,tab] - the [3D models](Models) for objects on this map
 * /[map name]/OBJSEQ2C.tab - unknown
@@ -78,7 +78,9 @@ Just like `OBJINDEX.bin`, this maps model IDs to different model IDs, but this t
 
 
 ## modXX.zlb.bin and modXX.tab
-Unknown. The XX is derived from the map's index into the directory list:
+Map geometry and structure.
+
+The XX is derived from the map's index into the directory list:
 
 ```
 const char *name = mapDirName[mapIdx];
@@ -93,3 +95,40 @@ sprintf(modTabPath, "%s/mod%d.tab", name, id);
 In addition to the files in each map's directory, there are also several `modXX.zlb.bin` files in the disc root. A few of them have corresponding `.tab` files. These appear to be unused.
 
 The list of map resource files includes `BLOCKS.bin` and `BLOCKS.tab`, but the function responsible for loading them ignores those names and loads these files instead.
+
+The .bin file begins with a header:
+
+Offset|Type           |Name       |Description
+------|---------------|-----------|-----------
+000000|undefined4	  |unused     |set from MapBlock:return0_80060b90(); XXX confirm unused
+000004|ushort	      |flags_0x4  |40=need init hits?
+000006|?              |           |
+000008|int	          |length     |file size
+00000c|?			  |           |
+00004c|undefined*	  |ptr_0x4c   |optional; relates to hit detection
+000050|undefined*	  |ptr_0x50   |optional; relates to hit detection
+000054|TextureStruct* |textures   |optional; texture IDs, changed to pointers on load
+000058|undefined*	  |vtxs       |vertices used in the map geometry
+00005c|undefined*	  |ptr_0x5c	  |colors or texcoords
+000060|undefined*	  |ptr_0x60	  |?
+000064|Material*	  |materials  |
+000068|DisplayListPtr*|dlists     |display lists used to render the map
+00006c|?		      |           |
+000070|HitsBinEntry*  |hits       |data from HITS.bin, size from HITS.tab; 0 in file
+000074|undefined4	  |hitField_74|set to 0 in initHits
+000078|undefined*	  |ptr_0x78   |optional, relates to connected maps?
+00007c|undefined*	  |ptr_0x7c   |optional
+000080|undefined*	  |waterVtxs  |optional
+000084|?			  |           |
+00009c|ushort	      |nHits      |count for field 0x70
+00009e|undefined2	  |hitField_9e|set to 0 in initHits
+0000a0|byte	          |nTextures  |count for field 0x54
+0000a1|byte	          |nDlists    |count for field 0x68
+0000a2|byte	          |nMaterials |count for field 0x64
+0000a3|byte		      |?          |probably count or padding
+0000a4|char[11]       |name       |unsure of size, eg "mod16.0"
+
+- Fields marked as "optional" can be zero, meaning unused.
+- Pointer fields are stored as an offset into the file and are converted to pointers when loaded.
+- changing fields 0x4C, 0x50 can cause you to fall through the ground.
+- changing the data referenced at 0x78 can cause graphical glitches in the tunnel with the Queen EarthWalker, or crash Dolphin
