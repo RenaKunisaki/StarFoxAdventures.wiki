@@ -69,7 +69,6 @@ WEAPONDA.bin     |   51264|(none)      |       -|weapon data?
 # Misc files in the disc root
 File Name       |FileSize|Description
 ----------------|-------:|-----------
-boot.dol        | 3398976|the main executable
 openingXX.bnr   |    6496|(XX=EU,JP,US,(blank)) banner image for somewhere
 splashScreen.bin|  614400|[Unused splash screen](https://tcrf.net/File:Starfoxadv-splashscreen.png)
 starfox.thp     |48931320|title screen movie
