@@ -69,13 +69,10 @@ WEAPONDA.bin     |   51264|(none)      |       -|weapon data?
 # Misc files in the disc root
 File Name       |FileSize|Description
 ----------------|-------:|-----------
-apploader.img   |  113508|the bootloader
 boot.dol        | 3398976|the main executable
 openingXX.bnr   |    6496|(XX=EU,JP,US,(blank)) banner image for somewhere
 splashScreen.bin|  614400|[Unused splash screen](https://tcrf.net/File:Starfoxadv-splashscreen.png)
 starfox.thp     |48931320|title screen movie
-
-(XXX is apploader.img actually in the filesystem, or is it its own disc partition and I just copied it there?)
 
 
 # Non-map directories in the disc root:
