@@ -4,6 +4,7 @@ Most of this research is being done on v1.00.
 # Game Data
 ## Audio
 * [Audio](Audio) - Music and sound effect data.
+* [AudioStreams](AudioStreams) - Cutscene dialogue.
 
 ## Files
 * [Files](Files) - Overview of file structure.

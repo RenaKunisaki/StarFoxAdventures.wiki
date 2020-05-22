@@ -70,6 +70,7 @@ CACHEFONTSTAB.bin|       0|
 CACHEFONTSTEX.bin|       0|
 CAMACTIONS.bin   |    2048|a few differences
 CHAPBITS.bin     |   81920|[almost all zeros](ChapBits), never accessed
+DLLS.tab         |      32|4 entries: 0x58, 0xAB, 0, 0xC3
 ENVFXACTIONS.bin |   98304|many differences
 globalmap.bin    |     608|different format?
 LACTIONS.bin     |   40960|
@@ -101,13 +102,13 @@ TABLES.tab       |      96|
 # Non-map directories in the disc root
 Dir Name| Description
 --------|------------
-audio   |all sound effect archives, midi
+[audio](Audio)|all sound effect archives, midi
 card    |save file icons for display in console's memory card menu
 gametext|the used gametext files for each map
 modules |two files that appear to be unused
 musyxbin|two empty dirs
 savegame|save game files used for debug chapter select
-streams |audio streams (long voice clips, music?)
+[streams](AudioStreams)|audio streams (long voice clips, music?)
 
 # Files that need investigation
 

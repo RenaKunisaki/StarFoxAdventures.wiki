@@ -1,5 +1,5 @@
 # Audio files
-All found under /audio.
+These are all found under `/audio`. This does not include [/streams](AudioStreams).
 
 * midi.wad
 * starfox.h.bak - old list of SFX IDs (don't match final)
