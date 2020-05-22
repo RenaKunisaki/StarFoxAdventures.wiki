@@ -141,12 +141,21 @@ Offset|Type   |Name       |Description
 00000c|int	  |vtxOffs_0xc|
 
 ## DisplayListPtr
-Offset|Type   |Name          |Description
-------|-------|-----------   |-----------
-000000|u32    |offset        |pointer to display list
-000004|u16    |size          |number of instructions (or bytes?)
-000006|?      |specialBitAddr|command bit addr for fur/grass/water
-?     |?      |?             |total struct size is 0x1C. bounding box in here somewhere?
+Offset|Type    |Name          |Description
+------|--------|-----------   |-----------
+000000|u32     |offset        |pointer to display list
+000004|u16     |size          |number of bytes
+000006|vec3s[2]|bbox          |bounding box
+000012|u16     |shader        |shader index
+000014|u16     |?             |offset relating to shader
+000016|u16     |?             |offset
+000018|u32     |?             |always 07 00 00 00
+
+* only `offset` and `size` seem to be actually used
+* shader index is redundant, since render instructions select a shader
+* field 0x14 is zero if the shader index is zero
+* field 0x16 increases with each list
+    * if shader != 0, the two offsets both increase, as if whatever data they're referring to is interleaved. no idea what or where this data is.
 
 
 # Render Instructions

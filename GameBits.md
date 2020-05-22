@@ -11,6 +11,14 @@ Table 0 is temporary (offset is a RAM address); the other three are saved (offse
 
 "Size" is number of bytes. Each "bit" (as the game calls them) is a variable number of bits wide (1 to 32) packed in the table.
 
+The file `BITTABLE.bin` defines the location of each Bit:
+
+Offset|Type |Description
+------|-----|-----------
+000000|u16  |Bit offset into table
+000002|u8   |High 2 bits: table index; low 6 bits: unknown
+000003|u8   |unknown
+
 Curiosities:
 * Bits 0x95, 0x96 are forced to always be 1 and 0 respectively. Changing this doesn't seem to have a noticeable effect.
 * Although there are only 0xF58 bits, the max bit ID is 0x1EA0 (which is 0xF50 * 2).

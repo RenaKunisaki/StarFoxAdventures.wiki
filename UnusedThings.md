@@ -12,17 +12,10 @@ TODO confirm these are all unused
     - Assumed to be part of Dolphin OS' module system that the game doesn't actually use
 - /musyxbin: empty directories
 
-## Older versions of files
-A handful of files have an older, unused version left on the disc.
+# Chapter Select
+Documented on [TCRF](https://tcrf.net/Star_Fox_Adventures#Chapter_Select).
 
-Unused              | Used                          | Note
---------------------|-------------------------------|------
-/CAMACTIO.bin       |/CAMACTIONS.bin                |
-/GAMETEXT.[bin,tab] |/gametext/...                  |
-/globalmap.bin      |/globalma.bin                  |Shorter name is used version, unlike most
-/OBJECTS.bin2       |/OBJECTS.bin                   |
-/modXX.[zlb.bin,tab]|/[map name]/modXX.[zlb.bin,tab]|
-
+Of note, `save1.bin` is not used at all; selecting Chapter 1 just begins a new game, but swapping `save1` with `save2` reveals a save in the Walled City.
 
 # misc unsorted notes
 

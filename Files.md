@@ -28,53 +28,77 @@ Excludes the map-specific files mentioned above.
 .bin             |Bin Size|.tab        |Tab Size|Description
 -----------------|-------:|------------|-------:|-----------
 AMAP.BIN         |  206240|AMAP.TAB    |    5056|related to [Animation](Animation)
-BITTABLE.BIN     |   15680|(none)      |       -|[game bits](GameBits)?
-CACHEFONTSTAB.bin|       0|(none)      |       -|empty file
-CACHEFONTSTEX.bin|       0|(none)      |       -|empty file
-CAMACTIO.bin     |    2048|(none)      |       -|maybe old version of CAMACTIONS.bin? not quite identical
-CAMACTIONS.bin   |    2048|(none)      |       -|?
-CHAPBITS.bin     |   81920|(none)      |       -|[almost all zeros](ChapBits)
+BITTABLE.BIN     |   15680|(none)      |       -|Table of [GameBit](GameBits) offsets and table indexes
+CAMACTIO.bin     |    2048|(none)      |       -|Defines camera movements
 (none)           |       -|DLLS.tab    |      32|? almost empty
-ENVFXACT.bin     |   98304|(none)      |       -|old ENVFXACTIONS.bin? many differences
-ENVFXACTIONS.bin |   98304|(none)      |       -|?
-FONTS.bin        |   22432|(none)      |       -|presumably font graphics; they're named inside
-GAMETEXT.bin     |   69376|GAMETEXT.tab|   20672|Old version of gametext, not used(?)
+ENVFXACT.bin     |   98304|(none)      |       -|Defines fog, etc
 globalma.bin     |     768|(none)      |       -|related to map blocks
-globalmap.bin    |     608|(none)      |       -|old version of globalma.bin?
 HITS.bin         |  392544|HITS.tab    |    6400|object hitboxes?
-LACTIONS.bin     |   40960|(none)      |       -|?
 MAPINFO.bin      |    3744|(none)      |       -|name, type, params for each map - [Map List](MapList)
 MAPS.bin         |  111648|MAPS.tab    |    3296|related to map blocks
 MODANIM.BIN      |   11232|MODANIM.TAB |    2528|? related to [Animation](Animation)
 MODLINES.bin     |    7424|MODLINES.tab|     192|?
 OBJECTS.bin      |  301696|OBJECTS.tab |    5920|[Object definitions](Objects)
-OBJECTS.bin2     |  301952|(none)      |       -|old unused version? many differences
 OBJEVENT.bin     |    9568|(none)      |       -|?
 OBJHITS.bin      |   27584|(none)      |       -|hitboxes? looks like a sparse table
 OBJINDEX.bin     |    4384|(none)      |       -|maps object IDs to different IDs
-PREANIM.BIN      |  946880|PREANIM.TAB |   10400|?
-SAVEGAME.bin     |    6144|SAVEGAME.tab|      32|? mostly empty; .tab contains one entry
-SCREENS.bin      |  307232|SCREENS.tab |      32|looks like u16 width, height, pixels[] (but isn't?)
-SPRITES.bin      |     176|SPRITES.tab |      64|? tiny file
-SPRTABLE.bin     |     174|(none)      |       -|?
-TABLES.bin       |     736|TABLES.tab  |      96|?
+PREANIM.BIN      |  946880|PREANIM.TAB |   10400|something relating to animation
 TEXPRE.bin       |  482048|TEXPRE.tab  |     832|textures for something (sort of "TEX2")
 TEXTABLE.bin     |    6496|(none)      |       -|?
-(none)           |       -|TRKBLK.tab  |     160|?
-VOXOBJ.bin       |       0|VOXOBJ.tab  |      32|empty file and table
+(none)           |       -|TRKBLK.tab  |     160|relates to map blocks
 WARPTAB.bin      |    2048|(none)      |       -|[Warp destinations](Warptab)
-WEAPONDA.bin     |   51264|(none)      |       -|weapon data?
+WEAPONDA.bin     |   51264|(none)      |       -|relates to staff animations
 
 
 # Misc files in the disc root
 File Name       |FileSize|Description
 ----------------|-------:|-----------
 openingXX.bnr   |    6496|(XX=EU,JP,US,(blank)) banner image for somewhere
-splashScreen.bin|  614400|[Unused splash screen](https://tcrf.net/File:Starfoxadv-splashscreen.png)
 starfox.thp     |48931320|title screen movie
 
+## Unused files
 
-# Non-map directories in the disc root:
+Only quick testing, so some of these might be used somewhere.
+
+### Never accessed
+
+Mostly these are old versions of other files.
+
+File Name        |FileSize|Description
+-----------------|-------:|-----------
+CACHEFONTSTAB.bin|       0|
+CACHEFONTSTEX.bin|       0|
+CAMACTIONS.bin   |    2048|a few differences
+CHAPBITS.bin     |   81920|[almost all zeros](ChapBits), never accessed
+ENVFXACTIONS.bin |   98304|many differences
+globalmap.bin    |     608|different format?
+LACTIONS.bin     |   40960|
+OBJECTS.bin2     |  301952|many differences - incompatible with existing table
+splashScreen.bin |  614400|[Unused splash screen](https://tcrf.net/File:Starfoxadv-splashscreen.png)
+SPRITES.bin      |     176|
+SPRITES.tab      |      64|
+SPRTABLE.bin     |     174|
+VOXOBJ.bin       |       0|
+VOXOBJ.tab       |      32|empty table
+
+### Read, but not used
+
+The game reads these at startup, but seems to do nothing with them.
+
+File Name        |FileSize|Description
+-----------------|-------:|-----------
+FONTS.bin        |   22432|presumably font graphics; they're named inside
+GAMETEXT.bin     |   69376|Old version of gametext, has unused dialogue
+GAMETEXT.tab     |   20672|
+SAVEGAME.bin     |    6144|vaguely similar to an actual savegame file
+SAVEGAME.tab     |      32|
+SCREENS.bin      |  307232|not accessed, but SCREENS.tab is, so maybe used somewhere
+SCREENS.tab      |      32|looks like u16 width, height, pixels[] (but isn't?)
+TABLES.bin       |     736|possibly high score tables for Arwing sections?
+TABLES.tab       |      96|
+
+
+# Non-map directories in the disc root
 Dir Name| Description
 --------|------------
 audio   |all sound effect archives, midi
@@ -89,15 +113,12 @@ streams |audio streams (long voice clips, music?)
 
 ## Animation related
 * /[mapname]/ANIMCURV.bin,tab
-* /CAMACTIONS.bin, CAMACTIO.bin - camera actions? both used?
+* /CAMACTIO.bin - format?
 * /MODANIM.BIN,TAB - presumably model animations
 * /PREANIM.BIN,TAB - presumably animation
+* /WEAPONDA.bin - format? what exactly is in here?
 
 ## Graphics
-* /FONTS.bin - used? format?
-* /SCREENS.bin,tab - splashscreen images?
-* /SPRITES.bin,tab - HUD icons?
-* /SPRTABLE.bin - sprite table?
 * /TEXPRE.bin,tab - related to PREANIM? textures?
 * /TEXTABLE.bin - textures?
 
@@ -110,7 +131,6 @@ streams |audio streams (long voice clips, music?)
 
 ## Objects
 * /MODLINES.bin,tab - objects refer to these somehow
-* /OBJECTS.bin2 - used? format?
 * /OBJEVENT.bin
 * /OBJHITS.bin - object hitboxes? related to HITS.bin?
 
@@ -123,7 +143,6 @@ streams |audio streams (long voice clips, music?)
     * pretty sure this is unused, but it contains old versions of dialogue, so interesting to look into.
 
 ## Unknown
-* /BITTABLE.BIN - [game bits](GameBits)?
 * [/CHAPBITS.bin](ChapBits) - almost all zeros
     * it it used? what is it?
     * related to debug chapter select?
@@ -133,7 +152,6 @@ streams |audio streams (long voice clips, music?)
 * /SAVEGAME.bin,tab - used?
     * maybe related to debug chapter select? or old demo code?
 * /TABLES.bin,tab - used?
-* /WEAPONDA.bin - used?
 
 ## Empty files
 * /CACHEFONTSTAB.bin

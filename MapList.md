@@ -7,11 +7,11 @@ Each map has:
 - a directory containing the map's [assets](Files)
 - an entry in `MAPINFO.bin` which contains:
     - the map's name (not always displayed, sometimes truncated)
-    - four unknown parameters (P1, P2, P3, P4)
-        - P1 is 4 in Arwing maps
+    - the map's type
+    - three unknown parameters (P2, P3, P4)
         - P2 is always 6
 
-ID|Romlist        |Directory Name|Name from MAPINFO.bin       |P1|P2|P3|P4|Note
+ID|Romlist        |Directory Name|Name from MAPINFO.bin       |Tp|P2|P3|P4|Note
 --|---------------|--------------|----------------------------|--|--|--|--|----
 00|frontend       |shipbattle    |Ship Battle                 |00|06|00|00|Start of game, Krystal vs ship
 01|frontend2      |animtest      |ZNot Used - Front End2      |03|06|00|00|only map where P1 = 3
@@ -89,12 +89,12 @@ ID|Romlist        |Directory Name|Name from MAPINFO.bin       |P1|P2|P3|P4|Note
 49|linkj          |linkj         |LinkJ - capeclaw 2 ocean fo |00|06|00|00|
 4a|linki          |linki         |LinkI - CloudRunner2Race    |00|06|00|00|
 
-From here on, P1 is 1, and there appears to be no corresponding directory.
+From here on, there appears to be no corresponding directory.
 (The directory table only goes up to entry 0x4A.)
-These facts are probably related. The different naming convention also
+The different naming convention also
 suggests they may be from later in development.
 
-ID|Romlist        |Name from MAPINFO.bin       |P1|P2|P3|P4|Note
+ID|Romlist        |Name from MAPINFO.bin       |Tp|P2|P3|P4|Note
 --|---------------|----------------------------|--|--|--|--|----
 4b|dfpodium       |dfpodium                    |01|06|00|00|
 4c|dfcradle       |dfcradle                    |01|06|00|00|
@@ -142,6 +142,13 @@ ID|Romlist        |Name from MAPINFO.bin       |P1|P2|P3|P4|Note
 Although `animtest` is unused (and contains only one object, a `setuppoint`),
 the game does look at its files sometimes, notably at the title screen.
 This might have to do with `frontend2`?
+
+`Tp` is the map type:
+* 00: Normal map
+* 01: Normal submap
+* 02: Special map - unloads all objects immediately upon loading (unused)
+* 03: Special submap (same as 02) - only used by map 1 which is itself unused
+* 04: Special map - hides PDA HUD. Used for title screen and Arwing maps. If applied to a normal map, the game will crash looking for an object that isn't there.
 
 ## Changed Names
 The names, as well as prerelease articles about the game, hint at some maps
