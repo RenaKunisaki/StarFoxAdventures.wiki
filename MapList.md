@@ -14,7 +14,7 @@ Each map has:
 ID|Romlist        |Directory Name|Name from MAPINFO.bin       |Tp|P2|P3|P4|Note
 --|---------------|--------------|----------------------------|--|--|--|--|----
 00|frontend       |shipbattle    |Ship Battle                 |00|06|00|00|Start of game, Krystal vs ship
-01|frontend2      |animtest      |ZNot Used - Front End2      |03|06|00|00|only map where P1 = 3
+01|frontend2      |animtest      |ZNot Used - Front End2      |03|06|00|00|only map where Tp = 3
 02|dragrock       |dragrock      |Dragon Rock - Top           |00|06|00|00|
 03|krazoapalace   |animtest      |ZNot Used - Krazoa Palace   |00|06|00|00|Unused maps are prefixed with Z
 04|temple         |volcano       |Volcano Force Point         |00|06|00|00|

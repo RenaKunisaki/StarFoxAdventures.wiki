@@ -15,7 +15,7 @@ The file `BITTABLE.bin` defines the location of each Bit:
 
 Offset|Type |Description
 ------|-----|-----------
-000000|u16  |Bit offset into table
+000000|u16  |Bit (not byte) offset into table
 000002|u8   |High 2 bits: table index; low 6 bits: unknown
 000003|u8   |unknown
 

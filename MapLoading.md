@@ -131,4 +131,4 @@ Offset|Type           |Name         |Description
 - Fields marked as "optional" can be zero, meaning unused.
 - Pointer fields are stored as an offset into the file and are converted to pointers when loaded.
 - changing fields 0x4C, 0x50 can cause you to fall through the ground.
-- changing the data referenced at 0x78 can cause graphical glitches in the tunnel with the Queen EarthWalker, or crash Dolphin
+- removing `HITS.bin` doesn't prevent the game from running, but makes you unable to climb ledges.

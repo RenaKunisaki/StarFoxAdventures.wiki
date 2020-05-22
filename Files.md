@@ -33,7 +33,7 @@ CAMACTIO.bin     |    2048|(none)      |       -|Defines camera movements
 (none)           |       -|DLLS.tab    |      32|? almost empty
 ENVFXACT.bin     |   98304|(none)      |       -|Defines fog, etc
 globalma.bin     |     768|(none)      |       -|related to map blocks
-HITS.bin         |  392544|HITS.tab    |    6400|object hitboxes?
+HITS.bin         |  392544|HITS.tab    |    6400|related to map hit detection
 MAPINFO.bin      |    3744|(none)      |       -|name, type, params for each map - [Map List](MapList)
 MAPS.bin         |  111648|MAPS.tab    |    3296|related to map blocks
 MODANIM.BIN      |   11232|MODANIM.TAB |    2528|? related to [Animation](Animation)
