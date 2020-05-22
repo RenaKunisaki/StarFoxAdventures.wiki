@@ -66,6 +66,8 @@ Pseudocode to play a sound effect:
 if id == 0xAB:
     //no idea what this is, just some kind of whoosh or creak.
     //it alternates between two different sounds every time it's played.
+    //this check seems unnecessary though since the normal random
+    //selection avoids repeats and so would have the same effect.
     entry->prevIdx ^= 1
     idx = entry->prevIdx
 else:
@@ -92,7 +94,7 @@ if outId is 0, don't play
 		entry->baseVolume + entry->volumeRand)
 
     //same calculation here, but result is cast to float.
-    //panRand is always 0 though
+    //panRand is 0 in every sound effect though
 	if entry->panRand == 0:
 		outPan = (float)entry->basePan
 	else: outPan = rand(

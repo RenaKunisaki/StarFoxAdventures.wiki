@@ -4,33 +4,33 @@ Name |Description
 -----|-----------
 AN   |
 ARW  |Arwing
-CC   |Cloud City?
+CC   |Cape Claw
 COMM |Communicator (pause menu)
 CR   |CloudRunner
 CRF  |CloudRunner Fortress
 DB   |Diamond Bay?
-DFS  |
+DFS  |one of the Krazoa Spirit shrines
 DIM  |DarkIce Mines
-DR   |
-GB   |
-GF   |Game Front?
+DR   |Dragon Rock
+GB   |Ship Battle
+GF   |Game Front? or Great Fox?
 GNR  |
-IM   |
+IM   |Ice Mountain
 KP   |Krazoa Palace
 KS   |Krazoa Shrine?
-LV   |
-MAP  |World Map?
-MC   |
-MMP  |
+LV   |LightFoot Village
+MAP  |World Map
+MC   |Magic Cave? or Maze Cave?
+MMP  |Moon Mountain Pass
 OFP  |Ocean Force Point
-SK   |
-SSH  |
+SK   |ShopKeeper
+SSH  |WarpStone
 SSS  |
-SW   |
-TOSKL|
+SW   |SnowHorn Wastes
+TOSKL|one of the Krazoa Spirit shrines
 TREX |T-Rex Boss
 TTH  |ThornTail Hollow
 VFP  |Volcano Force Point
-WC   |
+WC   |Walled City
 
 TODO confirm most of these.
