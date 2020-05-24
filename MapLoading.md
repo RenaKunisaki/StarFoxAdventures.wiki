@@ -54,6 +54,7 @@ Offset|Type  |Name     |Description
 000002|u16   |height   |Number of rows
 000004|u16   |originX  |Which column is the origin
 000006|u16   |originY  |Which row is the origin
+000008|?     |?        |Some (all?) maps have additional data here
 
 The origin is used when placing this map on the global grid. For example if a map is at global coordinates 100, 100, and its origin is 2, 3, then its upper left block will be placed at global coordinates 98, 97. There does not necessarily need to be a block at the origin.
 
