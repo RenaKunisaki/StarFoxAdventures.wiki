@@ -147,10 +147,10 @@ savegame|save game files used for debug chapter select
 
 ## Unknown
 * [/CHAPBITS.bin](ChapBits) - almost all zeros
-    * it it used? what is it?
+    * is it used? what is it?
     * related to debug chapter select?
 * /DLLS.tab - almost empty
-    * it it used? what is it?
+    * is it used? what is it?
 * /LACTIONS.bin
 * /SAVEGAME.bin,tab - used?
     * maybe related to debug chapter select? or old demo code?
