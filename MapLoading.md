@@ -8,75 +8,71 @@ The grid is divided into cells, and each cell can be assigned a map ID. One cell
 Rather than a true 3D grid, there are effectively five "layers". Each layer is a 2D grid covering the X and Z axes. The destination Y position is ignored when looking up the map ID. Instead, the destination coordinates include a layer ID, which ranges from -2 to 2 inclusive. There is presumably no way to move between layers other than by warps.
 
 
-# Map Loading Procedure
-The following files are involved in map loading:
-
-* /globalma.bin
-* /MAPINFO.bin
-* /MAPS.[bin,tab]
-* /OBJINDEX.bin
-* /[map name].romlist.zlb - [list of objects](Romlist) to place on each map.
-* /[map name]/ANIM.[BIN,TAB] - the [animations](Animation) for characters on this map
-* /[map name]/ANIMCURV.[BIN,TAB] - related to animations
-* /[map name]/modXX.[zlb.bin,tab] - map geometry and structure
-* /[map name]/MODELIND.bin - maps model IDs to different IDs
-* /[map name]/MODELS.[bin,tab] - the [3D models](Models) for objects on this map
-* /[map name]/OBJSEQ2C.tab - unknown
-* /[map name]/OBJSEQ.[bin,tab] - probably related to scripting?
-* /[map name]/TEX[0,1].[bin,tab] - the [textures](Textures) for objects on this map
-* /[map name]/VOXMAP.[bin,tab] - unknown, probably related to map "cells"
-
 ## globalma.bin
-This file contains some sort of 2D region information for each map.
+This file tells where each map is located on the global map grid.
 
-Offset|Type |Name |Note
-------|-----|-----|----
-000000|s16  |x    |
-000002|s16  |z    |
-000004|s16  |layer|range -2 to 2, cast to s8
-000006|s16  |idx  |if < 0, marks end of list.
-000008|s16  |x2   |
-00000A|s16  |z2   |
+Offset|Type  |Name |Note
+------|------|-----|----
+000000|s16   |x    |Global X coordinate
+000002|s16   |z    |Global Z coordinate
+000004|s16   |layer|Range -2 to 2, cast to s8
+000006|s16   |map  |Map ID found here; if < 0, marks end of list.
+000008|s16[2]|link |Linked map IDs
+
+The coordinates given here are for the map's origin, which is defined in its `MAPS.bin` entry.
+
+The two linked map IDs are used to improve load times. If an entry is not 0xFFFF, that map's romlist will be loaded when the player is in this map. eg the objects in `swapholbot` are loaded when the player is in `swaphol` and vice versa. (Curiously, `dragrock` has itself listed here.)
+
+At startup, the game reads this table and the `MAPS.bin` entries to build the full grid, which is then used to determine which map, and which block within that map, appears in each cell. If the player enters a cell with no block assigned, they will be stuck in place and forced to reset the game.
 
 `globalmap.bin` appears to be an older version of this file, possibly in a different format as its length doesn't divide nicely by 12.
 
 
-## MAPINFO.bin
-This file contains the name and four unknown parameters for each map.
-
-Offset|Type    |Name |Note
-------|--------|-----|----
-000000|char[28]|name |null-padded but not terminated
-00001C|u8      |?    |
-00001D|u8      |?    |
-00001E|u8      |?    |
-00001F|u8      |?    |
-
-Refer to the [list of maps](MapList) for values.
-
-
 ## MAPS.bin and MAPS.tab
-MAPS.bin contains unknown data assumed to be pairs of s16. MAPS.tab gives the offset of the beginning of each entry. There are 820 entries.
+These files define the block grids for each individual map.
 
-- 820 divides into: 1, 2, 4, 5, 10, 20, 41, 82, 164, 205, 410, 820
-- 821 is a prime number, so it's unlikely that the terminating 0xFFFFFFFF counts as an entry.
-- The game seems to treat maps.tab as groups of 7 entries.
+MAPS.tab contains one entry for each map:
 
-Some of the entries are [compressed](Formats#FACEFEED), indicated by the first 4 bytes being `FA CE FE ED`. It's not clear how the game knows that this isn't the actual data; the high bits of entires in `MAPS.tab` aren't used as flags.
+Offset|Type  |Name      |Description
+------|------|----------|-----------
+000000|s32   |infoOffset|Offset of map info
+000004|s32   |blockTable|Offset of map block list
+000008|s32   |?         |?
+00000C|s32   |?         |?
+000010|s32   |?         |?
+000014|s32   |?         |?
+000018|s32   |?         |?
 
+Each field is an offset into MAPS.bin.
 
-## OBJINDEX.bin
-An array of one s16 per object ID. This maps the IDs given in `romlist` files to indices into `OBJECTS.bin`. The purpose of this mapping is unknown. Many entries map to `-1`.
+### infoOffset
+Location of a structure defining the basic map geometry:
 
-A `romlist` can use negative object IDs to bypass this mapping. (This is not a bug; the game explicitly checks for this case.)
+Offset|Type  |Name     |Description
+------|------|---------|-----------
+000000|u16   |width    |Number of columns
+000002|u16   |height   |Number of rows
+000004|u16   |originX  |Which column is the origin
+000006|u16   |originY  |Which row is the origin
 
+The origin is used when placing this map on the global grid. For example if a map is at global coordinates 100, 100, and its origin is 2, 3, then its upper left block will be placed at global coordinates 98, 97. There does not necessarily need to be a block at the origin.
 
-## MODELIND.bin
-Just like `OBJINDEX.bin`, this maps model IDs to different model IDs, but this time each map has its own file. Again, a model ID can be negative to prevent remapping.
+### blockTable
+Location of the list of blocks that make up this map.
+
+Each entry is 32 bits: `?mmmmmmm sssssss? ???????? ????????`
+- m: mod index
+- s: submod index
+
+If `m` is 0xFF, the cell is empty. Otherwise, it's used as the index into the directory table to locate the [modXX](MapLoading#modxxzlbbin-and-modxxtab) file for this block.
+
+`s` is somehow used to select a sub-block from within the `modXX` file. eg if m=1, s=2, the block name is `mod1.2`.
+
+XXX there can be FACEFEED entries here, but they aren't compressed!?
 
 
 ## modXX.zlb.bin and modXX.tab
-Map geometry and structure.
+These files contain the actual polygons that make up each map block.
 
 The XX is derived from the map's index into the directory list:
 
@@ -88,7 +84,7 @@ sprintf(modBinPath, "%s/mod%d.zlb.bin", name, id);
 sprintf(modTabPath, "%s/mod%d.tab", name, id);
 ```
 
-(the actual code is structured differently but functionally identical.)
+(the actual code is structured differently but functionally identical. `mapDirName` is listed in the [Map List](MapList#directory-list).)
 
 In addition to the files in each map's directory, there are also several `modXX.zlb.bin` files in the disc root. A few of them have corresponding `.tab` files. These appear to be unused.
 
@@ -99,7 +95,7 @@ The .bin file begins with a header:
 Offset|Type           |Name         |Description
 ------|---------------|-------------|-----------
 000000|undefined4	  |unused       |set from MapBlock:return0_80060b90(); XXX confirm unused
-000004|ushort	      |flags_0x4    |40=need init hits?
+000004|ushort	      |flags_0x4    |40=need init hits? (cleared by `initHits`)
 000006|?              |             |
 000008|int	          |length       |file size
 00000c|?			  |             |
@@ -113,7 +109,7 @@ Offset|Type           |Name         |Description
 000068|DisplayListPtr*|dlists       |[display lists](Models#displaylistptr) used to render the map
 00006c|?		      |             |
 000070|HitsBinEntry*  |hits         |data from HITS.bin, size from HITS.tab; 0 in file
-000074|undefined4	  |hitField_74  |set to 0 in initHits
+000074|undefined4	  |hitField_74  |set to 0 in `initHits`
 000078|undefined*[3]  |renderInstrs |[render instructions](Models#render-instructions) - 3rd is for water
 000084|u16[3]		  |nRenderInstrs|# bytes
 000090|u16            |nVtxs        |
@@ -121,7 +117,7 @@ Offset|Type           |Name         |Description
 000094|u16            |nColors      |
 000096|u16            |nTexCoords   |
 00009c|ushort	      |nHits        |count for field 0x70
-00009e|undefined2	  |hitField_9e  |set to 0 in initHits
+00009e|undefined2	  |hitField_9e  |set to 0 in `initHits`
 0000a0|byte	          |nTextures    |count for field 0x54
 0000a1|byte	          |nDlists      |count for field 0x68
 0000a2|byte	          |nShaders     |count for field 0x64
@@ -132,3 +128,34 @@ Offset|Type           |Name         |Description
 - Pointer fields are stored as an offset into the file and are converted to pointers when loaded.
 - changing fields 0x4C, 0x50 can cause you to fall through the ground.
 - removing `HITS.bin` doesn't prevent the game from running, but makes you unable to climb ledges.
+
+
+
+# Objects
+In addition to the geometry, each map contains objects (sometimes called actors).
+
+## romlist
+Each map has a [romlist file](Romlist) used to define the objects found on the map.
+
+
+## OBJINDEX.bin
+An array of one s16 per object ID. This maps the IDs given in `romlist` files to indices into `OBJECTS.bin`. The purpose of this mapping is unknown. Many entries map to `-1`.
+
+A `romlist` can use negative object IDs to bypass this mapping. (This is not a bug; the game explicitly checks for this case.)
+
+
+## MODELIND.bin
+Just like `OBJINDEX.bin`, this maps model IDs to different model IDs, but this time each map has its own file. Again, a model ID can be negative to prevent remapping.
+
+
+# MAPINFO.bin
+This file contains the name, type, and some unknown parameters for each map.
+
+Offset|Type    |Name |Note
+------|--------|-----|----
+000000|char[28]|name |Null-padded but not terminated
+00001C|u8      |type |Map type
+00001D|u8      |?    |Always 6
+00001E|u16     |?    |
+
+Refer to the [list of maps](MapList) for values.

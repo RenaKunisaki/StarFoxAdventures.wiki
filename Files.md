@@ -32,10 +32,10 @@ BITTABLE.BIN     |   15680|(none)      |       -|Table of [GameBit](GameBits) of
 CAMACTIO.bin     |    2048|(none)      |       -|Defines camera movements
 (none)           |       -|DLLS.tab    |      32|? almost empty
 ENVFXACT.bin     |   98304|(none)      |       -|Defines fog, etc
-globalma.bin     |     768|(none)      |       -|related to map blocks
+globalma.bin     |     768|(none)      |       -|Defines the global coordinates of each map
 HITS.bin         |  392544|HITS.tab    |    6400|related to map hit detection
 MAPINFO.bin      |    3744|(none)      |       -|name, type, params for each map - [Map List](MapList)
-MAPS.bin         |  111648|MAPS.tab    |    3296|related to map blocks
+MAPS.bin         |  111648|MAPS.tab    |    3296|Defines the blocks that make up each map
 MODANIM.BIN      |   11232|MODANIM.TAB |    2528|? related to [Animation](Animation)
 MODLINES.bin     |    7424|MODLINES.tab|     192|?
 OBJECTS.bin      |  301696|OBJECTS.tab |    5920|[Object definitions](Objects)
@@ -129,13 +129,15 @@ savegame|save game files used for debug chapter select
     * must be related to map hit boxes
     * modXX files refer to these
 * /TRKBLK.tab
+* /modXX.zlb.bin, /modXX.tab
+    * Each map has one of these, but there are also copies in the disc root. Are the copies used? Are they different? Why do only a few of them have a `.tab` file?
 
 ## Objects
 * /MODLINES.bin,tab - objects refer to these somehow
 * /OBJEVENT.bin
 * /OBJHITS.bin - object hitboxes? related to HITS.bin?
 
-# Scripting related
+## Scripting related
 * /[mapname]/OBJSEQ2C.tab
 * /[mapname]/OBJSEQ.bin,tab
 
@@ -153,6 +155,8 @@ savegame|save game files used for debug chapter select
 * /SAVEGAME.bin,tab - used?
     * maybe related to debug chapter select? or old demo code?
 * /TABLES.bin,tab - used?
+* /[mapname]/BLOCKS.bin,tab
+    * these files don't actually exist, but they're listed along with the other map asset files. The routine that loads assets ignores this entry and loads `modXX.zlb.bin` instead. These files might exist in the demo version?
 
 ## Empty files
 * /CACHEFONTSTAB.bin
