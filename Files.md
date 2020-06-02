@@ -43,6 +43,7 @@ OBJEVENT.bin     |    9568|(none)      |       -|?
 OBJHITS.bin      |   27584|(none)      |       -|hitboxes? looks like a sparse table
 OBJINDEX.bin     |    4384|(none)      |       -|maps object IDs to different IDs
 PREANIM.BIN      |  946880|PREANIM.TAB |   10400|something relating to animation
+TABLES.bin       |     736|TABLES.tab  |      96|relates to texture animation
 TEXPRE.bin       |  482048|TEXPRE.tab  |     832|textures for something (sort of "TEX2")
 TEXTABLE.bin     |    6496|(none)      |       -|?
 (none)           |       -|TRKBLK.tab  |     160|relates to map blocks
@@ -95,8 +96,6 @@ SAVEGAME.bin     |    6144|vaguely similar to an actual savegame file
 SAVEGAME.tab     |      32|
 SCREENS.bin      |  307232|not accessed, but SCREENS.tab is, so maybe used somewhere
 SCREENS.tab      |      32|looks like u16 width, height, pixels[] (but isn't?)
-TABLES.bin       |     736|possibly high score tables for Arwing sections?
-TABLES.tab       |      96|
 
 
 # Non-map directories in the disc root
