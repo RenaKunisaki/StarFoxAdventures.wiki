@@ -37,8 +37,8 @@ Bit#|T|??|?|MaxValue|Note
 0025|2|00|0|00000001|Bought item 0x14
 002D|2|0B|1|00000001|Have fireball spell
 0075|1|00|0|00000001|Have staff
-0095|0|00|0|00000001|Always 1
-0096|0|00|0|00000001|Always 0
+0095|0|00|0|00000001|Always 1 - related to texscroll2
+0096|0|00|0|00000001|Always 0 - related to EggSnatcher
 00C1|2|00|0|0000000F|Number of Tricky foods
 0107|2|40|1|00000001|Have Ground Quake spell
 013D|2|00|0|0000001F|Number of fireflies
@@ -60,10 +60,11 @@ Bit#|T|??|?|MaxValue|Note
 0961|2|00|0|00000001|Staff related
 0964|2|00|0|00000001|Staff related
 0965|2|00|0|00000001|Staff related
-0967|2|00|0|00000001|Have no fireflies
+0967|2|00|0|00000001|Have no fireflies (set at start of new game)
 0969|2|00|0|00000001|Staff related
 096B|2|00|0|00000001|Staff related
 0986|2|00|0|00000001|Staff related
+0C11|2|00|0|00000001|Have Tricky
 09D5|0|00|0|00000001|Incoming communication
 0C30|0|00|0|00000001|Player is disguised
 0C55|2|78|1|00000001|Have Super Ground Quake spell
