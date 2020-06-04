@@ -175,6 +175,14 @@ e2000002 00000000
 ```
 (cycles between 1x, 4x, 1/16x, 1/4x)
 
+### Increase Climbing Speeds
+```
+023E8000 00003D4B
+023E7F84 00003CC4
+022A26A6 00001A84
+```
+First line controls speed for climbing walls. Second for climbing ladders. Third makes climbing down ladders the same speed as climbing up, since by default it uses a variable that's shared with many other animations and shouldn't be changed. You can adjust the values of the first two lines for different speeds; 3F00 will make them very fast.
+
 ### D-Down to Switch Character
 ```
 283398d2 00000004
