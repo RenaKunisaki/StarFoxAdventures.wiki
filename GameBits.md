@@ -41,16 +41,20 @@ Bit#|T|??|?|MaxValue|Note
 0096|0|00|0|00000001|Always 0 - related to EggSnatcher
 00C1|2|00|0|0000000F|Number of Tricky foods
 0107|2|40|1|00000001|Have Ground Quake spell
+0123|2|35|1|00000001|Related to HP
 013D|2|00|0|0000001F|Number of fireflies
 013E|2|1D|1|00000001|Bought item 0x15
 0186|2|00|0|00000001|Load Tricky badge
 01A2|2|85|1|00000001|Bought item 0x16
 01BE|2|00|0|000000FF|Money (not shown)
+02E8|2|5C|1|00000001|Related to HP
 03F5|2|00|0|000000FF|Number of fuel cells
 05BD|2|00|0|00000001|Have ??? spell
 05CE|2|3A|1|00000001|Have Ice Blast spell
 05D6|2|00|0|0000001F|Number of fireflies (not shown)
 066C|2|00|0|00000007|Number of bombs
+083B|2|7D|1|00000001|Related to HP
+083C|2|9D|1|00000001|Related to HP
 086A|2|00|0|00000007|Number of Moon Seeds
 0919|2|00|0|00000001|Have 50 Scarab Bag
 091A|2|00|0|00000001|Have 100 Scarab Bag
@@ -77,6 +81,7 @@ Bit#|T|??|?|MaxValue|Note
 0DEB|2|00|0|00000001|Have cheat 1
 0DEC|2|00|0|00000001|Have cheat 5
 0DED|2|00|0|00000001|Have cheat 8
+0EB1|2|00|0|00000001|Have magic
 0EB2|2|00|0|00000001|Have Bafomdad Holder
 0F10|2|00|0|00000001|Map Bits
 0F34|2|00|0|00000001|Have cheat 0A
