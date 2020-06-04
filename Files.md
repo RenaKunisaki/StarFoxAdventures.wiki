@@ -43,7 +43,7 @@ OBJEVENT.bin     |    9568|(none)      |       -|?
 OBJHITS.bin      |   27584|(none)      |       -|hitboxes? looks like a sparse table
 OBJINDEX.bin     |    4384|(none)      |       -|maps object IDs to different IDs
 PREANIM.BIN      |  946880|PREANIM.TAB |   10400|something relating to animation
-TABLES.bin       |     736|TABLES.tab  |      96|relates to texture animation
+TABLES.bin       |     736|TABLES.tab  |      96|relates to texture animation - deleting it stops waterfall animations
 TEXPRE.bin       |  482048|TEXPRE.tab  |     832|textures for something (sort of "TEX2")
 TEXTABLE.bin     |    6496|(none)      |       -|?
 (none)           |       -|TRKBLK.tab  |     160|relates to map blocks
