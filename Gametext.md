@@ -65,6 +65,8 @@ Within the messages, some control codes are supported:
 These resemble UTF-8 private use characters, but the strings don't have to be valid UTF-8; eg the parameter bytes can be zero.
 
 The following might only be supported for debug messages:
+* 0x83: Leave fixed-width mode
+* 0x84: Enter fixed-width mode
 * 0xB1 rr gg bb aa: Set color
 * 0xB2 yyyy xxxx: Set position
 * 0xB3: ??? clears flag set by 0xB4
