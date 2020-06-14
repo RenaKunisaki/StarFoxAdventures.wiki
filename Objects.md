@@ -5,13 +5,13 @@ Prefix |Meaning
 Anim   |cutscene
 AND    |Andross
 ARW    |Arwing
-BGS    |
+BGS    |only one instance, "BGSweapon"
 CC     |Cape Claw
 CF     |CloudRunner Fortress
 CFGC   |
 comm   |pause menu ("communicator")
-CNT    |
-CR     |
+CNT    |control objects
+CR     |CloudRunner Race?
 DB     |Diamond Bay
 DBSH   |Diamond Bay Shrine
 DF     |Dfalls
@@ -21,35 +21,34 @@ Die    |death cutscene
 DIM    |DarkIce Mines
 DIM2   |DarkIce Mines 2
 DR     |DragonRock
-ECSH   |
+ECSH   |? Shrine
 FE     |
 Front  |title screen
 GC     |
-GF     |Great Fox (title screen and cutscenes)
+GF     |Great Fox (title screen? and cutscenes)
 GFRONT |title screen (unused?)
 GM     |Game Maze (cheat tokens)
 GPSH   |GP shrine
 IM     |Ice Mountain
 KP     |Krazoa Palace? (but see WM)
-KT     |
+KT     |T-Rex Boss
 LGT    |lighting
 LINK*  |corridors between maps
 LF     |Lightfoot Village
 MC     |Magic Cave (where staff upgrades are found)
-MMSH   |
+MMSH   |Moon Mountain Shrine
 MMP    |Moon Mountain Pass
 MS     |
 NW     |SnowHorn Wastes
 NWSH   |SnowHorn Wastes Shrine
 OFP    |Ocean Force Point
 SB     |Ship Battle (Krystal shooting down ship at start of game)
-SC     |SwapCircle
+SC     |SwapCircle (Lightfoot Village)
 SH     |ThornTail Hollow (internally called SwapHol)
 SKY    |sky decals (sun, moon...)
 SP     |Shop
 Trig   |trigger for events?
 VFP    |Volcano Force Point
-WB     |
 WC     |Walled City
 WM     |Krazoa Palace (internally "Warlock", was once called Warlock Mountain)
 WORLD  |world map (in orbit)
@@ -129,7 +128,7 @@ textblock|unused?
 002E|GCRobotPatr|001E|
 002F|Vambat     |003D|
 0030|Firebat    |003D|
-0031|HagabonMK2 |002E|
+0031|HagabonMK2 |002E|jellyfish in Krazoa Palace
 0032|Mikaladon  |0031|
 0033|SpittingEba|0035|
 0034|MutatedEba |0038|
@@ -138,7 +137,7 @@ textblock|unused?
 0037|Whirlpool  |04BB|
 0038|Rachnop    |0023|
 0039|PinPon     |002C|
-003A|WB         |0032|
+003A|WB         |0032|annoying birds flying around TTH well
 003B|WBAnim     |0032|
 003C|Weevil     |0033|
 003D|BattleDroid|0041|
@@ -966,7 +965,7 @@ textblock|unused?
 0373|DFP_SmallTu|022F|
 0374|DFP_LevelCo|0467|sets music
 0375|DFP_ObjCrea|045F|
-0376|WM_dummyfox|0001|warlock? (Krazoa Palace)
+0376|WM_dummyfox|0001|
 0377|WM_MediumSc|00DD|
 0378|WM_krazoast|023D|
 0379|WM_krazoast|023E|
@@ -1037,7 +1036,7 @@ textblock|unused?
 03BA|WM_Worm    |046A|
 03BB|WM_Wallpowe|045F|
 03BC|WM_LevelCon|0467|sets music/rain SFX, gives everything green tint
-03BD|SPitembeam |043E|SP=shop
+03BD|SPitembeam |043E|
 03BE|SPDrape    |0438|
 03BF|SPScarab   |02B1|
 03C0|SPSeqObj   |0466|
@@ -1085,7 +1084,7 @@ textblock|unused?
 03EA|FrontSlippy|01D3|
 03EB|FrontRob   |01D4|
 03EC|FrontFalco |01C4|
-03ED|FrontPilots|01D6|
+03ED|FrontPilots|01D6|pilot seat?
 03EE|FrontPilots|01D5|
 03EF|FrontPlanet|01C5|
 03F0|FrontSeq   |0466|
