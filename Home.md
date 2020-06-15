@@ -30,6 +30,7 @@ Most of this research is being done on v1.00.
 
 ## Misc
 * [Cheats](Cheats) - AR/Gecko codes to improve or mess with the game. Includes a few quality-of-life improvements.
+* [Shop](Shop) - Prices of all shop items, including some unused ones.
 * [Unused Things](UnusedThings) - Leftover stuff in the game.
 * [Versions](Versions) - Table of ISO versions and hashes.
 
