@@ -22,7 +22,7 @@ Offset|Type |Description
 Curiosities:
 * Bits 0x95, 0x96 are forced to always be 1 and 0 respectively. These are used to mark items in the [shop](Shop) as always or never available. They're apparently also referenced by the Egg Stealers and scrolling textures, but changing them seems to have no effect there.
 * Although there are only 0xF58 bits, the max bit ID is 0x1EA0 (which is 0xF50 * 2).
-* There is a bit which tracks money, but a separate money variable is used for the actual displayed amount.
+* Bit 0x1BE tracks how many scarabs you have, and is displayed in the C menu under Give Scarabs. However, a separate variable tracks how many you have for spending, and is shown in the HUD.
 * There are two bits that track fireflies, but only one is displayed. There's also another bit that indicates having 0 fireflies.
 * Most items use the same bit for "have item" and "bought item"; however, there are a few exceptions, such as Tricky's Ball.
 
@@ -57,7 +57,7 @@ Bit#|T|??|?|MaxValue|Note
 018B|2|0A|1|00000001|related to staff
 01A2|2|85|1|00000001|Bought SnowHorn Artifact
 01B8|2|00|0|000000FF|destination map ID of some warp
-01BE|2|00|0|000000FF|Money (not shown)
+01BE|2|00|0|000000FF|Money (in Give Scarabs option)
 01EE|2|2C|1|00000001|Have Horn
 02E8|2|5C|1|00000001|Related to HP
 03E3|0|00|0|00000001|related to riding SnowHorn
