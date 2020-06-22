@@ -6,7 +6,7 @@ The ThornTail Shop has several items for sale, including a few unused ones and m
 * aval: [GameBit](GameBits) that must be set for the item to be available
     * 0x0095 is always set; 0x0096 is never set.
 * bght: GameBit that tells whether you've already bought the item. This is 0xFFFF for consumable items that can be bought more than once.
-* text: Which text shows when you stand near the item. This is not a [GameText](Gametext) ID.
+* text: Which text shows when you stand near the item. Add 0x2710 to get the [GameText](Gametext) ID.
 
 No|P$ |D1 |D2 |D3 |aval|bght|text|item
 --|---|---|---|---|----|----|----|----
