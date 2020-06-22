@@ -39,7 +39,7 @@ values are in hex.
 
 Bits 0x95 and 0x96 are overridden in the function that checks bits, ignoring the actual values shown here.
 
-The full table is too large for the wiki, so only known entries are shown. Refer to `notes/gamebits.txt` in the main repository for the full list.
+The full table is too large for the wiki, so only known entries are shown. Refer to `notes/gamebits/gamebits.txt` in the main repository for the full list.
 
 # Table 0 (temporary)
 Bit#|Name                   |??|?|MaxValue|NewGame |Chapter2|Chapter3|Chapter4|Chapter5|EndGame |Note
