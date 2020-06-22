@@ -30,6 +30,10 @@ The following lists all known bits by ID.
 * T: Which table the bit is in
 * ?: Unknown (fields 0x03, 0x13)
 * MaxValue: the largest possible value (size of this field)
+* NewGame: value at the very beginning of the game
+* ChapterN: value in Chapter N (from the hidden chapter select)
+* EndGame: value near the very end of the game (after collecting the last spirit)
+values are in hex.
 
 The full table is too large for the wiki, so only known entries are shown. Refer to `notes/gamebits.txt` in the main repository for the full list.
 
