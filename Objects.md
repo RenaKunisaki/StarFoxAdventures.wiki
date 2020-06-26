@@ -4,7 +4,7 @@ Prefix |Meaning
 -------|--------
 Anim   |cutscene
 AND    |Andross
-ARW    |Arwing
+ARW    |Arwing (flying shmup sections)
 BGS    |only one instance, "BGSweapon"
 CC     |Cape Claw
 CF     |CloudRunner Fortress
@@ -16,7 +16,7 @@ DB     |Diamond Bay
 DBSH   |Diamond Bay Shrine
 DF     |Dfalls
 DFSH   |Dfalls Shrine
-DFP    |XXXX Force Point
+DFP    |Dragon Force Point?
 Die    |death cutscene
 DIM    |DarkIce Mines
 DIM2   |DarkIce Mines 2
@@ -25,7 +25,7 @@ ECSH   |? Shrine
 FE     |
 Front  |title screen
 GC     |
-GF     |Great Fox (title screen? and cutscenes)
+GF     |Great Fox (title screen, cutscenes)
 GFRONT |title screen (unused?)
 GM     |Game Maze (cheat tokens)
 GPSH   |GP shrine
@@ -97,8 +97,8 @@ Obj#|Idx#|Obj Name   |Models              |DLL |NP|Description
 000D|0493|TrickyFood |0006                |FFFF| 0|mushroom over Tricky's head
 000E|FFFF|sword      |0467                |00E2| 0|crashes :(
 000F|04AE|staff      |007E                |00E2| 0|
-0010|0277|fox_shield |0084                |00E5| 0|
-0011|0060|BackPack   |0087                |FFFF| 0|
+0010|0277|fox_shield |0084                |00E5| 0|shield effect when using staff
+0011|0060|BackPack   |0087                |FFFF| 0|Fox's backpack
 0012|0094|groundquake|0014 0013           |FFFF| 0|effect for ground quake attack
 0013|0099|staffAnim  |007E                |00C6| 0|
 0014|04AF|omni_shield|0085                |00E5| 0|
@@ -1443,7 +1443,7 @@ Obj#|Idx#|Obj Name   |Models              |DLL |NP|Description
 054F|FFFF|ARWDinoPlan|0198                |00C6| 0|
 0550|FFFF|ARWAnimBomb|048A                |00C6| 0|
 0551|0319|LGTPointLig|047C 047D           |02A9| 0|illuminates area
-0552|FFFF|LGTDirectio|047E                |02AA| 0|debug light? doesn't seem to be visible
+0552|FFFF|LGTDirectio|047E                |02AA| 0|
 0553|FFFF|LGTProjecte|0467                |02AB| 0|
 0554|FFFF|LGTControlL|0467                |02AC| 0|
 0555|FFFF|SKYScapeDef|04AB                |FFFF| 0|clouds
