@@ -65,6 +65,7 @@ Duster   |Bafomdad (1up)
 InfoText |sign explaining the area
 LevelCo  |truncation of "Level Control", see Cont
 levco    |see Cont
+LGT      |light
 pickobj  |
 Pilot    |characters on title screen
 Sabre    |Fox (was called Sabre in early development)
