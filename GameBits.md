@@ -26,9 +26,15 @@ Curiosities:
 * Most items use the same bit for "have item" and "bought item"; however, there are a few exceptions, such as Tricky's Ball.
 
 Map Bits:
-* Each map can have a "state" bit, which ranges from 0 to 15 and tracks what "chapter" the map is in. Zero means every object will load, otherwise only certain objects.
+* Each map can have a "state" ("MapBits") bit, which ranges from 0 to 15 and tracks what "chapter" the map is in. Zero means every object will load, otherwise only certain objects.
 * Each map can also have a "flags" bit, which is 32 (binary) bits used for whatever purpose by objects in the map.
 * Some maps have only flag bits, some have only state bits, some have both, and some have neither. The same entries are shared by related maps.
+
+Items:
+* Items can have three bits:
+  * A "have item" bit, which tells if you obtained the item
+  * A "used item" bit, which tells if you used up the item and it should no longer appear in your inventory
+  * A "can't use item" bit, which dims the item in the inventory
 
 The following lists all known bits by ID.
 * Name: a name I've made up
