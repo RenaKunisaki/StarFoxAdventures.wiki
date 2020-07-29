@@ -179,6 +179,7 @@ The first 4 bits are an opcode:
     * 8 bits per matrix: the index (`model->mtxs`)
     * each matrix is initialized in some manner that involves the camera matrix.
     * "skipped by SFA block renderer"
+        * indeed, the map block renderer handles this differently. Looks like 64 bits per matrix? Needs more investigation.
 * 5: End of script
 
 
