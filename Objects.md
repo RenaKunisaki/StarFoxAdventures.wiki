@@ -84,22 +84,22 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 ----|----|-----------|--------------------|----|--|-----------
 0000|0080|DummyObject|0000                |FFFF| 0|
 0001|0648|AnimDummy  |0000                |00C6| 0|
-0002|0000|Sabre      |04E8 0001 04E9      |FFFF| 2|
-0003|001F|Krystal    |04E8 0001 04E9      |FFFF| 2|
+0002|0000|Sabre      |04E8 0001 04E9      |FFFF| 2|Fox player character
+0003|001F|Krystal    |04E8 0001 04E9      |FFFF| 2|Krystal player character
 0004|0024|Tricky     |0003                |00C4| 2|
 0005|0244|TrickyBadge|0007                |FFFF| 0|
 0006|0254|TrickyBadge|0008                |FFFF| 0|
 0007|01C1|AnimTrickyB|0007                |00C6| 0|
 0008|0025|ModelsWithT|0004 0005 0006 00B5 |FFFF| 0|
 0009|0164|AnimTricky |0003                |00C6| 0|
-000A|025A|AnimKyte   |0009                |00C6| 0|
-000B|0175|TrickyExcla|0004                |FFFF| 0|
-000C|017C|TrickyQuest|0005                |FFFF| 0|
-000D|017B|TrickyFood |0006                |FFFF| 0|
+000A|025A|AnimKyte   |0009                |00C6| 0|"!" over Tricky's head
+000B|0175|TrickyExcla|0004                |FFFF| 0|"?" over Tricky's head
+000C|017C|TrickyQuest|0005                |FFFF| 0|mushroom over Tricky's head
+000D|017B|TrickyFood |0006                |FFFF| 0|crashes :(
 000E|0023|sword      |0467                |00E2| 0|
-000F|0069|staff      |007E                |00E2| 0|
-0010|0773|fox_shield |0084                |00E5| 0|
-0011|066A|BackPack   |0087                |FFFF| 0|
+000F|0069|staff      |007E                |00E2| 0|shield effect when using staff
+0010|0773|fox_shield |0084                |00E5| 0|Fox's backpack
+0011|066A|BackPack   |0087                |FFFF| 0|effect for ground quake attack
 0012|063C|groundquake|0014 0013           |FFFF| 0|
 0013|06A7|staffAnim  |007E                |00C6| 0|
 0014|0836|omni_shield|0085                |00E5| 0|
@@ -113,7 +113,7 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 001C|06F1|LFweaponT1 |007B                |FFFF| 0|
 001D|06F2|LFweaponT2 |007C                |FFFF| 0|
 001E|07A5|BGSweapon  |007D                |FFFF| 0|
-001F|014B|projball   |048A 0489           |00E3| 0|
+001F|014B|projball   |048A 0489           |00E3| 0|fireball shot from staff
 0020|083E|AnimProjBal|048A 0489           |00E3| 0|
 0021|0655|rapidFireLa|0487                |029B| 0|
 0022|01B5|FlameThrowe|045F                |00E4| 0|
@@ -131,7 +131,7 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 002E|0613|GCRobotPatr|001E                |00C9| 6|
 002F|03FE|Vambat     |003D                |00C9| 0|
 0030|07C6|Firebat    |003D                |00C9| 0|
-0031|07C8|HagabonMK2 |002E                |00C9| 0|
+0031|07C8|HagabonMK2 |002E                |00C9| 0|jellyfish/Metroids in Krazoa Palace
 0032|0642|Mikaladon  |0031                |00C9| 0|
 0033|0457|SpittingEba|0035                |00C9| 0|
 0034|0458|MutatedEba |0038                |00C9| 0|
@@ -140,7 +140,7 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 0037|0851|Whirlpool  |04BB                |00C9| 0|
 0038|025D|Rachnop    |0023                |00C9| 0|
 0039|0251|PinPon     |002C                |00C9| 0|
-003A|04D7|WB         |0032                |00C9| 0|
+003A|04D7|WB         |0032                |00C9| 0|annoying birds flying around TTH well
 003B|084A|WBAnim     |0032                |00C6| 0|
 003C|0369|Weevil     |0033                |00C9| 0|
 003D|0427|BattleDroid|0041                |00C9| 0|
@@ -253,7 +253,7 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 00A8|0643|CFGCpillbre|0351                |012E| 0|
 00A9|0644|CFGCsmallbl|0352                |012E| 0|
 00AA|061F|SkyDome    |0450                |012E| 0|
-00AB|02B0|CFLevelCont|0467                |0164| 0|
+00AB|02B0|CFLevelCont|0467                |0164| 0|sets music
 00AC|063B|CFCloudCalP|0324                |00ED| 0|
 00AD|0633|CFAnimCloud|0324                |00C6| 0|
 00AE|062D|CFCloudCall|0324                |FFFF| 0|
@@ -559,14 +559,14 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 01DA|0214|LINKSnowGra|04E3                |02AD| 0|
 01DB|01FC|LINKJseqobj|0466                |0113| 0|
 01DC|02FA|VFP_Platfor|0200                |021F| 0|
-01DD|018C|LINKB_levco|0467                |0172| 0|
+01DD|018C|LINKB_levco|0467                |0172| 0|falling snow
 01DE|0199|LINKB_seqob|0466                |0113| 0|
 01DF|0098|linkB_Stone|04E5                |0112| 0|
 01E0|019A|LINKC_seqob|0466                |0113| 0|
 01E1|07DD|LinkF_liftg|04D8                |012A| 0|
 01E2|07DE|LinkF_cog  |04D9                |012A| 0|
 01E3|0154|CCTestInfot|0010                |0122| 0|
-01E4|0105|CClevcontro|0467                |018B| 0|
+01E4|0105|CClevcontro|0467                |018B| 0|changes sky      
 01E5|0790|CC_HighTop |0094                |0272| 0|
 01E6|0102|CCeyeVines |00D9                |00E7| 0|
 01E7|0100|CCwaterShut|01EB                |0110| 0|
@@ -624,10 +624,10 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 021B|0626|WORLDhalobr|01AE                |01D3| 0|
 021C|0740|WORLDarrow |01B0 01B1           |01D3| 0|
 021D|0602|WORLDcomm  |01CF                |00C6| 0|
-021E|06E9|communicato|01CD                |00C6| 0|
-021F|0755|commCube   |01CE                |00C6| 0|
+021E|06E9|communicato|01CD                |00C6| 0|communicator on pause screen
+021F|0755|commCube   |01CE                |00C6| 0|pause menu background
 0220|0756|commCubeFro|01CE                |00C6| 0|
-0221|06A8|commRobHead|01CA                |00C6| 0|
+0221|06A8|commRobHead|01CA                |00C6| 0|pause menu heads/icons
 0222|06A9|commPepperH|01C9                |00C6| 0|
 0223|06AA|commPeppyHe|01CB                |00C6| 0|
 0224|06AB|commSlippyH|01CC                |00C6| 0|
@@ -667,7 +667,7 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 0246|071D|Animpeppy  |01C1                |00C6| 0|
 0247|080B|GF_PepperHe|01C9                |00C6| 0|
 0248|080C|GF_planet  |01C5                |00C6| 0|
-0249|071E|GF_LevelCon|01C2                |02BB| 0|
+0249|071E|GF_LevelCon|01C2                |02BB| 0|slow fade in, starry sky
 024A|0722|GF_sequence|0466                |0112| 0|
 024B|0720|Animrob    |01C3                |00C6| 0|
 024C|0721|AnimPilotse|01D6                |00C6| 0|
@@ -708,7 +708,7 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 026F|0081|NW_IcePriso|00C6 00C7 00C8 00C9…|0166| 0|
 0270|007A|NWSteppingS|00C4                |0113| 0|
 0271|0079|NWCallOFEld|00C3                |012F| 0|
-0272|006B|NW_levcontr|0466                |01A5| 0|
+0272|006B|NW_levcontr|0466                |01A5| 0|falling snow
 0273|031B|NW_seqobjec|0466                |0113| 0|
 0274|0057|NW_geyser  |00B9                |01A0| 0|
 0275|0082|NW_AnimGeys|00BA                |00C6| 0|
@@ -739,14 +739,14 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 028E|0868|WaterFlowWe|0101                |02AE| 0|
 028F|012F|SH_YellowWh|00F1                |02AD| 0|
 0290|0143|SH_BlueWhit|00F2                |02AD| 0|
-0291|0865|SH_InfoPoin|0010                |0121| 0|
+0291|0865|SH_InfoPoin|0010                |0121| 0|sign "this way to cape claw" (invisible)
 0292|014F|SH_RedYello|00F3                |02AD| 0|
 0293|015C|SH_BlueFlow|00F4                |02AD| 0|
-0294|010F|SH_MagicCav|00F0                |0110| 0|
+0294|010F|SH_MagicCav|00F0                |0110| 0|large round door
 0295|010E|SH_QueensDo|00EF                |0110| 0|
-0296|010C|SH_Portcull|00E0 00DF           |0110| 0|
+0296|010C|SH_Portcull|00E0 00DF           |0110| 0|rusty iron gate
 0297|010B|SH_FernTree|00EE                |02AF| 0|
-0298|0107|SH_AnimMap |00ED                |00C6| 0|
+0298|0107|SH_AnimMap |00ED                |00C6| 0|map from shop (disappears after 1 frame)
 0299|0084|SH_FireWeed|00EC                |0121| 0|
 029A|007D|SH_BombWall|00E1 00E2 00E3 00E4…|015A| 0|
 029B|007E|SH_BombWall|00E2 00E3 00E4 00E5…|0166| 0|
@@ -761,8 +761,8 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 02A4|003C|SH_Beacon  |0144                |01B3| 0|
 02A5|0002|SH_newseqob|0466                |0113| 0|
 02A6|016A|SH_BottomSe|0466                |0113| 0|
-02A7|016E|SH_krystalH|00F5                |00C6| 0|
-02A8|048E|SH_LevelCon|0466                |01AE| 0|
+02A7|016E|SH_krystalH|00F5                |00C6| 0|Krystal head when you pick up staff
+02A8|048E|SH_LevelCon|0466                |01AE| 0|displays "ThornTail Hollow" on screen
 02A9|0646|SH_staff   |007E                |01B1| 0|
 02AA|0659|SH_staffHaz|004D                |01B2| 0|
 02AB|02EE|SH_tricky  |0467                |01A6| 0|
@@ -773,14 +773,14 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 02B0|0658|SH_whitemus|00D7                |01A7| 0|
 02B1|0031|SH_killermu|00D5                |01A8| 0|
 02B2|0581|SH_whitemus|00D7                |00C6| 0|
-02B3|04AA|SH_swaplift|00DB                |01AF| 0|
-02B4|01CC|SH_swapston|00DC                |01B0| 0|
+02B3|04AA|SH_swaplift|00DB                |01AF| 0|warpstone platform; stand on and press A to warp to him
+02B4|01CC|SH_swapston|00DC                |01B0| 0|warpstone
 02B5|026C|SH_Pressure|0240                |00FB| 2|
 02B6|02F8|SH_boulder |00FF                |00EF| 0|
 02B7|02F9|SH_AnimBoul|00FF                |00C6| 0|
 02B8|0810|AnimSwapGif|0444                |00C6| 0|
 02B9|029D|SHAnimBaby |0100                |00C6| 0|
-02BA|02A7|SHCloudBaby|0100                |014C| 0|
+02BA|02A7|SHCloudBaby|0100                |014C| 0|a CloudRunner, the PDA even recognizes it
 02BB|0599|KP_sequence|0466                |0112| 0|
 02BC|0583|KP_red_orb |045F 045F 045F      |FFFF| 0|
 02BD|0584|KP_red_gree|026D 026E 026F      |FFFF| 0|
@@ -794,13 +794,13 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 02C5|0590|KP_console_|0279                |012E| 0|
 02C6|0591|KP_console_|027B                |012E| 0|
 02C7|0592|KP_console_|027A                |012E| 0|
-02C8|0593|KP_textbloc|027C                |0239| 0|
+02C8|0593|KP_textbloc|027C                |0239| 0|spams console: "<textblock.c Init>No Longer supported"
 02C9|0594|KP_textbloc|027D                |0239| 0|
 02CA|0595|KP_textbloc|027E                |0239| 0|
 02CB|0596|KP_textbloc|027F                |0239| 0|
 02CC|059C|KP_SectionD|0280                |0110| 0|
 02CD|059E|KP_FinDoor |0281                |0110| 0|
-02CE|0774|AnimKrystal|04E8                |00C6| 0|
+02CE|0774|AnimKrystal|04E8                |00C6| 0|used when Fox finds her in Krazoa Palace
 02CF|0823|ScalesBelt |0051                |00C6| 0|
 02D0|0282|SC_levelcon|0467                |01B6| 0|
 02D1|0278|SC_sequence|0466                |0112| 0|
@@ -868,8 +868,8 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 030F|06BC|CNTstopwatc|0468                |02B5| 0|
 0310|06CF|CNThitObjec|0468                |02B6| 0|
 0311|0800|CNTColideOb|0468                |02B6| 0|
-0312|085B|CameraColli|0468                |FFFF| 0|
-0313|0313|VFP_InfoTex|0010                |0121| 0|
+0312|085B|CameraColli|0468                |FFFF| 0|invisible solid object
+0313|0313|VFP_InfoTex|0010                |0121| 0|sign
 0314|0729|VFP_Warding|0213                |012E| 0|
 0315|0708|VFP_newball|01F2 01F3 01F4      |012A| 0|
 0316|06BE|VFP_liftgra|0212                |012A| 0|
@@ -911,12 +911,12 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 033A|03AB|VFP_Door2B |01F6                |00C6| 0|
 033B|03A9|VFP_statueb|01F9 01F7 01F8      |021A| 0|
 033C|03A0|VFP_MiniFir|01FB                |0218| 0|
-033D|02FF|VFP_LevelCo|0467                |0216| 0|
+033D|02FF|VFP_LevelCo|0467                |0216| 0|changes music, applies heat effect
 033E|02C3|VFP_ObjCrea|0469                |0217| 0|
 033F|0622|VFP_locksym|029B                |012A| 0|
 0340|0850|VFP_Bobbing|01EF                |0112| 0|
 0341|0857|VFP_Bobbing|01F0                |0112| 0|
-0342|04DD|LINKA_levco|045F                |0238| 0|
+0342|04DD|LINKA_levco|045F                |0238| 0|spawns an object and puts you in an endless animation loop with weird music
 0343|0884|OFPclawOnly|0214                |0110| 0|
 0344|082F|DFP_PowerSl|0000                |023C| 0|
 0345|082A|DFP_Lightni|0000                |023B| 0|
@@ -963,10 +963,10 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 036E|0491|DFP_DoorSwi|0220                |022E| 0|
 036F|042D|DFPSpDA    |023B                |022E| 0|
 0370|0741|DFPSpDB    |023C                |012A| 0|
-0371|04E6|DFP_Textblo|0232                |0239| 0|
+0371|04E6|DFP_Textblo|0232                |0239| 0|"no longer supported"
 0372|042E|DFP_RoundDo|0215                |0110| 0|
 0373|04C7|DFP_SmallTu|022F                |00F4| 0|
-0374|0431|DFP_LevelCo|0467                |0229| 0|
+0374|0431|DFP_LevelCo|0467                |0229| 0|sets music
 0375|0432|DFP_ObjCrea|045F                |022A| 0|
 0376|07D6|WM_dummyfox|0001                |012A| 0|
 0377|0797|WM_MediumSc|00DD                |00ED| 0|
@@ -1038,7 +1038,7 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 03B9|0178|WM_WallTorc|024B                |0206| 0|
 03BA|0179|WM_Worm    |046A                |0207| 0|
 03BB|017A|WM_Wallpowe|045F                |0208| 0|
-03BC|017E|WM_LevelCon|0467                |0209| 0|
+03BC|017E|WM_LevelCon|0467                |0209| 0|sets music/rain SFX, gives everything green tint
 03BD|04AE|SPitembeam |043E                |0289| 0|
 03BE|0483|SPDrape    |0438                |0288| 0|
 03BF|047F|SPScarab   |02B1 02B0           |0287| 0|
@@ -1046,7 +1046,7 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 03C1|047E|SPDoor     |0437                |0110| 0|
 03C2|045C|SPShop     |0467                |0285| 0|
 03C3|045D|SPShopKeepe|0436                |0286| 0|
-03C4|045E|SPFruitSmal|02BB                |0284| 0|
+03C4|045E|SPFruitSmal|02BB                |0284| 0|spawning shop items outside the shop gives "pick up" but you can't. inside, you can buy them
 03C5|045F|SPEggSmall |02B9                |0284| 0|
 03C6|0460|SPFruitLarg|043F                |0284| 0|
 03C7|0461|SPEggLarge |0440                |0284| 0|
@@ -1056,7 +1056,7 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 03CB|0465|SPBlueArtef|0443                |0284| 0|
 03CC|0466|SPBlueMushr|00D6                |0284| 0|
 03CD|07EF|SPSwapGift |0444                |0284| 0|
-03CE|07F2|SPPda      |0445                |0284| 0|
+03CE|07F2|SPPda      |0445                |0284| 0|Would have been buyable PDA; appears as placeholder cube
 03CF|0804|SPBinocular|0446                |0284| 0|
 03D0|0467|SPFireFly  |02EF                |0284| 0|
 03D1|0468|SPFuelCell |00F6                |0284| 0|
@@ -1075,19 +1075,19 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 03DE|0877|SPMapSW    |0439                |0284| 0|
 03DF|0878|SPMapVFP   |0439                |0284| 0|
 03E0|0879|SPMapCC    |0439                |0284| 0|
-03E1|046A|SPReplayDis|0467                |0284| 0|
+03E1|046A|SPReplayDis|0467                |0284| 0|"Level control" object, draws fuel cell?
 03E2|0476|SPWell     |0467                |01BD| 0|
 03E3|0866|GM_TokenPic|0448                |00ED| 0|
 03E4|00F5|FElevContro|0467                |0142| 0|
 03E5|00F6|FEseqobject|0466                |0143| 0|
 03E6|002F|Rarelogo   |02D3                |00C6| 0|
 03E7|002C|N64logo    |02D1                |00C6| 0|
-03E8|077D|FrontFox   |01D1                |02C0| 2|
+03E8|077D|FrontFox   |01D1                |02C0| 2|title screen Fox - steals camera focus
 03E9|077E|FrontPeppy |01D2                |02C0| 0|
 03EA|077F|FrontSlippy|01D3                |02C0| 0|
 03EB|0780|FrontRob   |01D4                |02C0| 0|
 03EC|0841|FrontFalco |01C4                |02C0| 0|
-03ED|0781|FrontPilots|01D6                |02C0| 0|
+03ED|0781|FrontPilots|01D6                |02C0| 0|pilot seat?
 03EE|078A|FrontPilots|01D5                |02C0| 0|
 03EF|07A7|FrontPlanet|01C5                |02C0| 0|
 03F0|0840|FrontSeq   |0466                |0112| 0|
@@ -1139,7 +1139,7 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 041E|0202|DBSH_Shrine|0294                |0195| 0|
 041F|020D|DBSH_Symbol|02AB                |0196| 0|
 0420|0231|NWSH_Seqobj|0466                |0112| 0|
-0421|07F1|NWSH_levcon|0467                |0198| 0|
+0421|07F1|NWSH_levcon|0467                |0198| 0|purple haze, chanting
 0422|085D|Animscaless|007D                |00C6| 0|
 0423|0723|DBprotectZo|0471                |012E| 0|
 0424|05BC|DBHoleContr|0471                |0243| 0|
@@ -1238,9 +1238,9 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 0481|0733|DR_EarthCal|039E                |0281| 0|
 0482|04E5|DR_CloudCal|03A0                |012E| 0|
 0483|0881|DieSeqObjec|0466                |012E| 0|
-0484|04F3|DieDuster  |02C6                |010E| 0|
-0485|0882|DieFox     |0001                |010E| 0|
-0486|0887|DieKrystal |04E8                |010E| 0|
+0484|04F3|DieDuster  |02C6                |010E| 0|everything else goes black, game crashes
+0485|0882|DieFox     |0001                |010E| 0|Fox death animation - you can still walk around
+0486|0887|DieKrystal |04E8                |010E| 0|Krystal death animation
 0487|07B0|AnimFox    |0001                |00C6| 0|
 0488|07E1|AnimFoxLink|0001                |00C6| 0|
 0489|03EB|SB_Cloudrun|000E                |00C6| 0|
@@ -1251,7 +1251,7 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 048E|0573|Fall_Ladder|02BC 02BD 02BE 02BF |010A| 0|
 048F|0285|sfxPlayer  |046A                |0133| 0|
 0490|04CF|InvisibleHi|031B                |00FA| 0|
-0491|006E|curve      |0465                |0125| 0|
+0491|006E|curve      |0465                |0125| 0|debug object?
 0492|0005|checkpoint4|0458                |00E8| 0|
 0493|000D|setuppoint |02D9                |00E9| 0|
 0494|03E9|EndObject  |02D9                |0108| 0|
@@ -1262,8 +1262,8 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 0499|0479|PortalDoorA|0364                |00C6| 0|
 049A|043B|FireFlyLant|037F                |010B| 0|
 049B|043C|LanternFire|02EF                |010C| 0|
-049C|002E|MagicCaveTo|04CF                |011F| 0|
-049D|0029|MagicCaveBo|0466                |011E| 0|
+049C|002E|MagicCaveTo|04CF                |011F| 0|staff glows when nearby
+049D|0029|MagicCaveBo|0466                |011E| 0|dark effect; press A to do an animation and crash
 049E|0106|MCProjDoor |04D0 04D1           |0110| 0|
 049F|011A|MCUpgrade  |0466                |02B7| 0|
 04A0|01C3|MCUpgradeMa|0466                |02B8| 0|
@@ -1278,25 +1278,25 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 04A9|0889|WC_LandingP|0466                |0112| 0|
 04AA|02DE|SH_NT_Landi|0466                |0112| 0|
 04AB|063A|Arwingsteps|04C3                |00C6| 0|
-04AC|0636|Landed_Arwi|0480                |011B| 0|
-04AD|087F|Landed_Arwi|0480                |011B| 0|
+04AC|0636|Landed_Arwi|0480                |011B| 0|Arwing on ground; can use it
+04AD|087F|Landed_Arwi|0480                |011B| 0|can't be used
 04AE|000F|texscroll  |046B                |0135| 0|
 04AF|0014|texscroll2 |046B                |0134| 0|
 04B0|0263|LFXEmitter |0479                |012D| 0|
-04B1|00EC|Transporter|045F                |012C| 0|
+04B1|00EC|Transporter|045F                |012C| 0|warp pad (won't let you warp)
 04B2|0058|WarpPoint  |02D1                |00F0| 0|
 04B3|0060|RestartPoin|046C                |00F0| 0|
 04B4|00B3|CFDungeonBl|02D7                |00EF| 0|
 04B5|0066|InvHit     |046A                |00F1| 0|
 04B6|04EC|iceblast   |046C                |00F2| 0|
-04B7|04F0|flameblast |046C                |00F3| 0|
+04B7|04F0|flameblast |046C                |00F3| 0|makes Tricky spew fire
 04B8|019B|WaveAnimato|046D                |0136| 0|
 04B9|04A8|TexFrameAni|046D                |013F| 0|
 04BA|01B3|AlphaAnimat|046E                |0137| 0|
 04BB|01CA|GroundAnima|0471                |0138| 0|
 04BC|024F|HitAnimator|0478                |0139| 0|
 04BD|047A|VisAnimator|046F                |013A| 0|
-04BE|0160|WallAnimato|0471                |013B| 0|
+04BE|0160|WallAnimato|0471                |013B| 0|makes Tricky think there's something near
 04BF|0008|XYZAnimator|0471                |013C| 0|
 04C0|0133|ExplodeAnim|0471                |013D| 0|
 04C1|001A|PadlockKey |02D4                |00ED| 0|
@@ -1322,18 +1322,18 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 04D5|0130|Area       |0477                |00F6| 0|
 04D6|0053|DigHole    |0471                |FFFF| 0|
 04D7|014A|DigTunnel  |045F                |FFFF| 0|
-04D8|006F|GroundQuake|046A                |FFFF| 0|
-04D9|0112|SidekickBal|00B5                |00F5| 0|
-04DA|05BA|SidekickBal|00B5                |00C6| 0|
+04D8|006F|GroundQuake|046A                |FFFF| 0|a blue cube with FX written on it
+04D9|0112|SidekickBal|00B5                |00F5| 0|Tricky's ball. you automatically pick it up. when thrown it flies off VERY fast and Tricky won't follow it.
+04DA|05BA|SidekickBal|00B5                |00C6| 0|Tricky's ball, instantly despawns
 04DB|01FE|LockIcon   |0451 0454 0455      |FFFF| 0|
-04DC|0572|coldWaterCo|0467                |0119| 0|
+04DC|0572|coldWaterCo|0467                |0119| 0|makes nearby water cold (you take damage being in it)
 04DD|056E|animbubble |02FA                |00C6| 0|
-04DE|005A|Duster     |02C6                |0118| 0|
+04DE|005A|Duster     |02C6                |0118| 0|Bafomdad (1up); flies away to random spots
 04DF|006A|BlueMushroo|00D6                |01A7| 0|
 04E0|0169|BlueMushroo|00D6                |00C6| 0|
-04E1|000B|EnergyEgg  |02B9                |00ED| 0|
+04E1|000B|EnergyEgg  |02B9                |00ED| 0|health pickup; frequently disappears, can't be collected
 04E2|0446|EnergyEggAn|02B9                |00C6| 0|
-04E3|03CD|Apple      |02BB                |00ED| 0|
+04E3|03CD|Apple      |02BB                |00ED| 0|small health pickup
 04E4|06A6|MoonSeedCol|0161                |00ED| 0|
 04E5|0444|AppleAnim  |02BB                |00C6| 0|
 04E6|0210|AppleOnTree|02BA 02BB           |0117| 0|
@@ -1343,7 +1343,7 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 04EA|05B1|MagicDustMi|02C5                |00C6| 0|
 04EB|02CE|MagicDustLa|02C5                |00FF| 0|
 04EC|05B2|MagicDustLa|02C5                |00C6| 0|
-04ED|02CF|MagicDustHu|02C5                |00FF| 0|
+04ED|02CF|MagicDustHu|02C5                |00FF| 0|magic energy pickup
 04EE|05B3|MagicDustHu|02C5                |00C6| 0|
 04EF|03D3|GreenScarab|02B0                |0106| 0|
 04F0|03D4|RedScarab  |02B0                |0106| 0|
@@ -1354,34 +1354,34 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 04F5|0453|GoldScarabA|02B0                |00C6| 0|
 04F6|0259|FireFly    |02EF                |020B| 0|
 04F7|03CF|SmallBasket|02AC                |0104| 3|
-04F8|03DE|LargeBasket|02AD                |0105| 3|
+04F8|03DE|LargeBasket|02AD                |0105| 3|empty
 04F9|049F|LargeCrate |02B2                |0105| 3|
 04FA|0831|LargeCrateL|02B3                |0105| 3|
 04FB|0662|ReinforcedC|02B4                |0104| 3|
 04FC|0663|TreasureChe|02B7                |011D| 3|
-04FD|010A|MapTreasure|02B7 02B8           |011D| 3|
-04FE|02C0|MagicPlant |02C3 02C4           |00FE| 0|
+04FD|010A|MapTreasure|02B7 02B8           |011D| 3|"TREASURE CHEST"
+04FE|02C0|MagicPlant |02C3 02C4           |00FE| 0|plant that drops magic pickups
 04FF|0104|StayPoint  |0467                |0102| 0|
-0500|01D3|ProjectileS|02C8 02C9           |00F9| 0|
+0500|01D3|ProjectileS|02C8 02C9           |00F9| 0|switch activated by fireball
 0501|006D|GunPowderBa|016A                |0158| 0|
 0502|0754|MetalBarrel|033E                |0158| 0|
-0503|05E0|BarrelGener|033C                |0282| 0|
+0503|05E0|BarrelGener|033C                |0282| 0|doesn't actually generate barrels
 0504|0748|BarrelPad  |033D                |012F| 0|
 0505|085A|MetalPushBl|02B5                |00EF| 0|
 0506|0794|SpiritDoorL|033F                |0167| 0|
 0507|0795|SpiritDoorS|0340                |0157| 0|
 0508|0194|BurnableVin|00D9                |00E7| 0|
 0509|036D|BombPlant  |00D8                |01A9| 0|
-050A|0198|BombPlantSp|0447                |01AA| 0|
-050B|0667|BombPlantSp|0447                |00C6| 0|
+050A|0198|BombPlantSp|0447                |01AA| 0|bomb spore, collectible
+050B|0667|BombPlantSp|0447                |00C6| 0|bomb spore, despawns
 050C|04B2|BombPlantin|045F                |01AB| 0|
-050D|03F0|HoloPoint  |0341                |0168| 0|
+050D|03F0|HoloPoint  |0341                |0168| 0|crashes Dolphin
 050E|0523|MSBush     |0165                |017F| 0|
 050F|0524|MSVine     |0167                |017F| 0|
 0510|084C|MSSeqObject|0466                |0112| 0|
 0511|054B|animMoonSee|0161                |00C6| 0|
 0512|054C|MSPlantingS|0161                |025B| 0|
-0513|0015|InfoPoint  |02C1                |00EC| 0|
+0513|0015|InfoPoint  |02C1                |00EC| 0|press A to temporarily hide the HUD
 0514|077B|GroundQuake|0131                |00FB| 0|
 0515|0176|fuelCell   |00F6                |0123| 0|
 0516|0258|ReStartMark|00F7                |00E6| 0|
@@ -1443,11 +1443,11 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 054E|06E2|ARWWalledCi|019B                |00C6| 0|
 054F|06E3|ARWDinoPlan|0198                |00C6| 0|
 0550|0814|ARWAnimBomb|048A                |00C6| 0|
-0551|061B|LGTPointLig|047C 047D           |02A9| 0|
+0551|061B|LGTPointLig|047C 047D           |02A9| 0|illuminates area
 0552|061C|LGTDirectio|047E                |02AA| 0|
 0553|061D|LGTProjecte|0467                |02AB| 0|
 0554|064C|LGTControlL|0467                |02AC| 0|
-0555|0627|SKYScapeDef|04AB                |FFFF| 0|
+0555|0627|SKYScapeDef|04AB                |FFFF| 0|clouds
 0556|0629|SKYScapeSto|04AC                |FFFF| 0|
 0557|075E|SKYScapeSto|04AD                |FFFF| 0|
 0558|05F5|SKYScapeSpa|01BA                |FFFF| 0|
@@ -1457,8 +1457,8 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 055C|085C|SKYmountain|04B1                |FFFF| 0|
 055D|0861|SKYmountain|04B2                |FFFF| 0|
 055E|0863|SKYmountain|04B3                |FFFF| 0|
-055F|062B|SKYSun     |04B4                |FFFF| 0|
-0560|062C|SKYMoon    |04B5                |FFFF| 0|
+055F|062B|SKYSun     |04B4                |FFFF| 0|the sun
+0560|062C|SKYMoon    |04B5                |FFFF| 0|the moon
 0561|0829|SkyVortS   |04B6                |02B3| 0|
 0562|029A|SkyVortC   |04B7                |02B3| 0|
 0563|0835|WndLiftS   |04B8                |02B3| 0|
@@ -1528,7 +1528,7 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 05A3|0705|HangingLigh|014C                |0206| 0|
 05A4|0712|PoleLight  |014E                |0206| 0|
 05A5|0717|PoleFlame  |014D                |0206| 0|
-05A6|075D|LightSource|045F                |0206| 0|
+05A6|075D|LightSource|045F                |0206| 0|burning sound effect?
 05A7|00D4|FXEmit     |0000                |012B| 0|
 05A8|0354|AreaFXEmit |0000                |0130| 0|
 05A9|0377|WaterFallSp|0000                |0132| 0|
@@ -1541,13 +1541,13 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 05B0|0668|StaffBoulde|008B                |011C| 0|
 05B1|066B|StaffLeverO|008C                |011C| 0|
 05B2|066D|StaffLeverT|008D                |011C| 0|
-05B3|065E|CommandMenu|04BC 04BD 04BE      |FFFF| 0|
+05B3|065E|CommandMenu|04BC 04BD 04BE      |FFFF| 0|the C stick menu from the HUD
 05B4|065F|CommandMenu|04BF                |FFFF| 0|
 05B5|07DA|CommandMenu|04C0                |FFFF| 0|
 05B6|07DB|CommandMenu|04C1 04C2           |FFFF| 0|
 05B7|0665|FrontEndLog|04C4                |FFFF| 0|
 05B8|03DF|Blue_bean  |02BB                |0106| 0|
-05B9|0009|EnergyGem1 |046A                |012A| 0|
+05B9|0009|EnergyGem1 |046A                |012A| 0|another FX cube
 05BA|0445|beanAnim   |02BB                |00C6| 0|
 05BB|00A3|DFropenode |0000                |0175| 0|
 05BC|0018|DFsequences|0466                |0112| 0|
@@ -1556,6 +1556,6 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 05BF|0272|WM_PureMagi|02EB                |00ED| 0|
 05C0|03A2|DFSH_Door3S|0290                |0177| 0|
 05C1|03A3|DFSH_Door4S|0291                |0177| 0|
-05C2|078E|Footstep   |0002                |FFFF| 0|
+05C2|078E|Footstep   |0002                |FFFF| 0|a light yellow cylinder
 05C3|0885|WarpCigar  |04E6                |00C6| 0|
 05C4|0886|WarpGasCyli|04E7                |00C6| 0|
