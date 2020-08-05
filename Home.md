@@ -20,6 +20,7 @@ Most of this research is being done on v1.00.
 * [Animation](Animation) - Animation data format.
 * [Models](Models) - Model file format.
 * [Objects](Objects) - List of all object IDs.
+* [Scripting](Scripting) - Sequences that control cutscenes and interactions.
 * [Textures](Textures) - Texture, material, and shader files.
 
 ## Save Data
@@ -29,6 +30,7 @@ Most of this research is being done on v1.00.
 * [Game Text](Gametext) - Game text files.
 
 ## Misc
+* [Amethyst Edition](http://segment6.net/sfa/amethyst) - Makes many improvements, adds new features.
 * [Cheats](Cheats) - AR/Gecko codes to improve or mess with the game. Includes a few quality-of-life improvements.
 * [Shop](Shop) - Prices of all shop items, including some unused ones.
 * [Unused Things](UnusedThings) - Leftover stuff in the game.

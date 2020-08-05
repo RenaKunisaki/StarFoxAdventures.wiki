@@ -1305,11 +1305,11 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 04C4|031C|TrickyWarp |02D9                |0100| 0|
 04C5|0440|TrickyGuard|045F                |0101| 0|
 04C6|06F0|TrickyGuard|045F                |0120| 0|
-04C7|001E|AnimCamera |045E                |00C6| 0|
-04C8|0006|Override   |0476                |00C6| 0|
+04C7|001E|AnimCamera |045E                |00C6| 0|Cutscene camera, overrides normal camera
+04C8|0006|Override   |0476                |00C6| 0|Controls another object during cutscenes
 04C9|065A|DepthOfFiel|0476                |00C8| 0|
 04CA|06D1|DepthOfFiel|0476                |00C6| 0|
-04CB|0443|VariableObj|045F                |00C6| 0|
+04CB|0443|VariableObj|045F                |00C6| 0|Maybe "not a real object"; placeholder in scripts
 04CC|0028|ExplodingWa|02CC                |00C6| 0|
 04CD|061A|hologrambas|044B                |00C6| 0|
 04CE|062E|hologramhaz|044C                |00C6| 0|
@@ -1317,7 +1317,7 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 04D0|06EA|RipplePlain|044D                |00C6| 0|
 04D1|0037|EffectBox  |02D5                |00EE| 0|
 04D2|0070|xyzpoint   |0464                |FFFF| 0|
-04D3|0044|StaticCamer|045E                |025A| 0|
+04D3|0044|StaticCamer|045E                |025A| 0|Overrides normal camera
 04D4|0046|WalkCamera |045E                |FFFF| 0|
 04D5|0130|Area       |0477                |00F6| 0|
 04D6|0053|DigHole    |0471                |FFFF| 0|

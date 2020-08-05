@@ -8,12 +8,12 @@ In order to improve load time, every map has its own copy of every asset it uses
 .bin          |.tab        |Description
 --------------|------------|-----------
 ANIM.BIN      |ANIM.TAB    |[character animations](Animation)
-ANIMCURV.bin  |ANIMCURV.tab|contains many "SEQA" headers
+ANIMCURV.bin  |ANIMCURV.tab|[Animation Curves](Scripting#ANIMCURV)
 modXX.zlb.bin |modXX.tab   |[map geometry and structure](MapLoading)
 MODELIND.bin  |(none)      |maps model IDs to different IDs (make them negative to prevent this)
 MODELS.bin    |MODELS.tab  |[Character models](Models)
-(none)        |OBJSEQ2C.tab|?
-OBJSEQ.bin    |OBJSEQ.tab  |lots of flags? probably scripting
+(none)        |OBJSEQ2C.tab|Maps object sequences to animation curves
+OBJSEQ.bin    |OBJSEQ.tab  |[object sequences](Scripting#OBJSEQ)
 TEX0.bin      |TEX0.tab    |[Textures](Textures), eg environment
 TEX1.bin      |TEX1.tab    |[Textures](Textures), eg characters
 VOXMAP.bin    |VOXMAP.tab  |ZLB archives; related to map? (voxel?)
