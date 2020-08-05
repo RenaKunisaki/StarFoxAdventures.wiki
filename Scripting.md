@@ -56,7 +56,7 @@ State|Fox        |Krystal
 05   |Confused   |N/A
 06   |Annoyed    |N/A
 
-The game outputs the message "ACRomTab is NULL" if nActions = 0; ACRomTab is presumed to stand for Animation Curve ROM Table.
+The game outputs the message "ACRomTab is NULL" if nActions = 0 or if the sequence doesn't begin with `SEQA` or `SEQB`; ACRomTab is presumed to stand for Animation Curve ROM Table.
 
 
 # OBJSEQ

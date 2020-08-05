@@ -77,6 +77,8 @@ When you enter the shop, the ShopKeeper decides on a minimum price for each item
 
 # Unused Items
 
-* Item 0x18 is labelled "Bad Guy Alert", and is set to never be available (GameBit 0x0096 is always zero). Presumably this would have been an ability for Tricky.
+* Item 0x18 is labelled "Bad Guy Alert", and is set to never be available (GameBit 0x0096 is always zero). A description in the unused `GAMETEXT.bin` suggests this would make the staff glow red when enemies are nearby. (The code responsible for making the staff glow does not appear to have red as one of the available colors.)
 * Item 0x1A is Fox's PDA (the map/fuel cell scanner/info box on the HUD). This is set to be available if you don't have the PDA, which is normally impossible as Fox starts with it and never loses it. (This also raises the question of how you'd see the item name without it.) It has the same text ID as Bad Guy Alert.
 * Even if you set the appropriate GameBits to make these items available, they're nowhere to be found inside the shop.
+* The PDA does have an object, `SPPda`, but it just appears as a placeholder cube, with no interaction.
+* The fuel cell is called `SPReplayDis`. Unused `GAMETEXT.bin` suggests there was once a way to replay boss fights; this could be related?

@@ -51,7 +51,7 @@ Each model also has an animation ID map in `MODANIM.BIN`. The map's offset is fo
 
 `AMAP.TAB`/`AMAP.BIN` may be the same as `MODANIM` but for maps instead of models?
 
-Each model has eight animation indices; eg:
+Each model has, in its model file, eight animation indices; eg:
 Model  |Idx0|Idx1|Idx2|Idx3|Idx4|Idx5|Idx6|Idx7
 -------|----|----|----|----|----|----|----|----
 Fox    |0000|00FE|0113|0198|0219|029C|0000|0000
@@ -85,12 +85,13 @@ XXX how do we know where each field begins?
 Defines the rotation, scale, and translation of each bone.
 
 Each entry is 16 bits, masked as such:
-* 0x000F: Length
+* 0x000F: Time Length
 * 0x0010: Scale
 * 0x0020: Translation
 * 0xFFC0: Value
 
-* Length: If not zero, then read (and consume) that many bits from the time data. The resulting value is a time scale. Each rendered frame, this data is decompressed, and these time scales are used to interpolate from one animation frame to the next. (XXX more info)
+* Time Length: If not zero, then read (and consume) that many bits from the time data. The resulting value is a time scale. Each rendered frame, this data is decompressed, and these time scales are used to interpolate from one animation frame to the next. (XXX more info)
+* If Time Length is zero, then this entry's value is used for the entire animation frame.
 * Scale/Translation: Whether these fields are present. If not, the value for these fields is zero. (These are added to the original value, so a scale of zero means "no change".)
 * Value: The actual value for this field.
 
