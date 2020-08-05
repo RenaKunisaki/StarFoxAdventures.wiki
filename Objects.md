@@ -1388,15 +1388,15 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 0517|017D|deathGas   |045F                |0124| 0|
 0518|0837|deathGasNoF|045F                |0124| 0|
 0519|07D5|fogControl |045F                |0140| 0|
-051A|004B|TrigPnt    |0473 0461           |0126| 0|
-051B|0230|TrigCyl    |0473                |0126| 0|
-051C|004C|TrigPln    |0472 045A           |0126| 0|
-051D|004D|TrigArea   |0474 0461           |0126| 0|
-051E|004E|TrigTime   |0474 0461           |0126| 0|
-051F|004F|TrigButt   |0474 0461           |0126| 0|
-0520|0050|TriggSetp  |0474 0461           |0126| 0|
-0521|0054|TrigBits   |0474 0461           |0126| 0|
-0522|00F4|TrigCrve   |0475 0461           |0126| 0|
+051A|004B|TrigPnt    |0473 0461           |0126| 0|Probably triggers a seq when player is within some distance of this
+051B|0230|TrigCyl    |0473                |0126| 0|Trigger Cylinder
+051C|004C|TrigPln    |0472 045A           |0126| 0|Trigger Plane
+051D|004D|TrigArea   |0474 0461           |0126| 0|Trigger Area
+051E|004E|TrigTime   |0474 0461           |0126| 0|Trigger Time
+051F|004F|TrigButt   |0474 0461           |0126| 0|Trigger Button?
+0520|0050|TriggSetp  |0474 0461           |0126| 0|Trigger Setup?
+0521|0054|TrigBits   |0474 0461           |0126| 0|Trigger GameBits?
+0522|00F4|TrigCrve   |0475 0461           |0126| 0|Trigger Curve
 0523|0601|ARWArwing  |0480                |029A| 0|
 0524|06DE|ARWArwingTa|04A3                |012E| 0|
 0525|0604|ARWArwingLa|0487 0486           |029B| 0|

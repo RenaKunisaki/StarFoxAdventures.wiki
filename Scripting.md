@@ -72,8 +72,39 @@ The file `OBJSEQ.tab` contains one u16 per sequence number. (XXX how are these i
 
 `uniqueID`, if not zero, specifies a particular object to affect. If it is zero, `objDef` specifies an object type to create.
 
-XXX where did the rest of this documentation go?
+These sequences tend to be very short; eg the sequence for buying Tricky's ball is only three entries:
 
+UniqueID|Flags|ObjDef|ObjType
+--------|-----|------|-----------
+00000000|0001 |FFFF  |Override
+00000000|8010 |FFFE  |AnimCamera
+00000000|C010 |0443  |VariableObj
+
+* `Override` controls the player's animation, and in fact may be a "clone" of the player object while the real player is hidden.
+* `AnimCamera` is the cutscene camera; deleting this object returns the camera to normal.
+* `VariableObj` seems to be a placeholder for an actual object (the ball, in this case), though it does have an entry in `OBJECTS.bin`
+* When `ObjDef` is 0xFFFF, an `Override` is used; when 0xFFFE, `AnimCamera` is used.
+
+In this case, three objects are spawned: Override (controlling player), AnimCamera, and Override (controlling ball).
+
+Flags:
+* 0x1000: Sets a flag on player object
+* 0x4000: Force the use of `Override` instead of `ObjDef`
+    * There's a special case when `ObjDef` is `VariableObj`
+    * This probably means "use the object previously set by something else"
+* 0x8000: Sets bytes 0x20, 0x21 of ObjDef struct of newly created object
+* Most others are copied to various parts of the object's animstate
+
+At field 0x1C of the entry in `OBJECTS.bin` is the offset of a list of sequence numbers (u16s). These are indices into `OBJSEQ.tab`, which (when multiplied by 8) give the offset of the sequence in `OBJSEQ.bin`. (The next offset minus this one gives the length.)
+
+eg for Fox, the sequence list is:
+```
+023E 03AA 032E 0318  031C 032A 031D 023F
+009F 0017 03AC 040E  0472 0479 03A3 047E
+04DF 0471 0476 0478
+```
+
+Entry 0x23E in `OBJSEQ.tab` is 0x63A, and next entry is 0x63D, meaning three 8-byte entries at 0x31D0 of `OBJSEQ.bin`, which are listed in the table above. When buying the ball (or presumably getting any new item), the game executes sequence 0 of the player object (entry 0x23E). Probably it also executes sequences on other objects to specify the item and description text?
 
 
 # Romlist

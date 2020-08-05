@@ -63,6 +63,8 @@ Obj|Address |Name       |ID  |Def |ModelPtr|XPos     |YPos     |ZPos     |Ch
 
 neither ID or Def is the index in OBJECTS.bin
 
+the old Krazoa Palace map does contain more objects, but they don't load because there's no map geometry below them (or indeed anywhere at all)
+
 # Display debug objects
 Hugo Peters discovered this AR/Gecko code for the kiosk demo to make invisible debug/trigger objects visible:
 

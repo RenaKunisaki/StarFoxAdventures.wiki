@@ -7,22 +7,22 @@
 * 0x001B: idle, looking at arm
 * 0x001C: idle, looking around
 * 0x001E: stopping walking
-* 0x002D: climb up ladder
-* 0x002E: climb up ladder
-* 0x0038: climb down ladder
-* 0x0039: climb down ladder
+* 0x002D: climb up ladder (alternates with 0x2E)
+* 0x002E: climb up ladder (alternates with 0x2D)
+* 0x0038: climb down ladder (alternates with 0x39)
+* 0x0039: climb down ladder (alternates with 0x38)
 * 0x0045: stopping running/shielding
 * 0x004C: swimming slowly
 * 0x004F: shielding
 * 0x005B: strafing (holding L)
-* 0x006E: climb down wall
-* 0x006F: climb up wall
+* 0x006E: climb down wall (alternates with 0xBE)
+* 0x006F: climb up wall (alternates with 0xBF)
 * 0x0070: hang on wall
 * 0x0071: climb up from wall
 * 0x0073: swimming
 * 0x0074: swimming
-* 0x00BE: climb down wall
-* 0x00BF: climb up wall
+* 0x00BE: climb down wall (alternates with 0x6E)
+* 0x00BF: climb up wall (alternates with 0x6F)
 * 0x00C0: hang on wall
 * 0x00E6: stopping running
 * 0x00E7: turning while running
@@ -137,3 +137,15 @@ The output of function `0x800074ec` is the raw rotation, scale, and translation 
 * 28 bytes that seem to be unused (this function skips over them)
 
 The "tail" values do not appear to actually affect anything. These values are absolute; the function interpolates the input values, the time data, and the bones' normal positions.
+
+
+# Vertex Animation?
+Field 0xDC of the model file header points to a list of offsets to vertex adjustment data. Field 0xF9 is the number of entries in this list.
+
+Each entry is a u16, where the top 3 bits tell whether X, Y, Z values are present. An entry with all three of these bits clear marks the end of the list. (In practice, the entry seems to always be 0x08AA.)
+
+The remaining bits may be an offset or vertex number?
+
+Following the entry is between one and three s16s, for the X, Y, and Z values.
+
+It's not known what exactly this data is used for. It may be related to the fur effect.

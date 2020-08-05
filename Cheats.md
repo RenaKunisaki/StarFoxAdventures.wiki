@@ -117,6 +117,35 @@ e2000001 80008000
 ```
 (unsure what this is meant to do)
 
+### Cutscene Fur Effect Always On
+```
+040414E4 48000028
+04041518 48000020
+040415D0 4800003C
+04041640 60000000
+0404164C 60000000
+```
+by retroben
+
+### Increase LoD Range
+```
+423428F8 00544330
+```
+by retroben
+
+Makes lighting stronger in good and bad ways while preventing loss of fur effects so easily such as when at a large distance in a semi-cutscene moment in which the effect isn't being used normally.
+
+### Ice Mountain Bike Tricky
+```
+054F68BC 00000003
+054F68C4 40000000
+```
+by retroben
+
+Somehow looks great with the adjusted Y axis for correct looking visual representation.
+
+
+
 ## By me
 
 ### Unlock All Cheats
@@ -183,30 +212,6 @@ e2000002 00000000
 ```
 First line controls speed for climbing walls. Second for climbing ladders. Third makes climbing down ladders the same speed as climbing up, since by default it uses a variable that's shared with many other animations and shouldn't be changed. You can adjust the values of the first two lines for different speeds; 3F00 will make them very fast.
 
-### D-Down to Switch Character
-```
-283398d2 00000004
-82200000 803428f8
-86000000 000000ac
-86410000 00010000
-e2000001 80000000
-```
-(if Krystal isn't loaded, a cube appears instead)
-(these codes are obsolete; refer to https://github.com/RenaKunisaki/StarFoxAdventures/blob/master/patches/modelswap.gecko for the full mod.)
-
-### D-Down to Switch Model
-```
-283398d2 00000004
-48000000 803428f8
-58010000 0000007c
-92110000 00000000
-92110001 00000004
-94210000 00000000
-94210001 00000004
-e2000001 80000000
-```
-(swaps the model pointers. may be broken)
-
 ### Debug Print on-screen
 ```
 c6148b78 80137948
@@ -242,9 +247,128 @@ c607d6dc 80137948
 ```
 (many of these aren't intended to show on screen so may be hard to read)
 
+#### Show Loading Messages for All Objects
+```
+040559c8 60000000
+```
+(prints to OSReport console reason for loading/not loading each object)
+
 ### Set FOV
 ```
 0400FC4C 60000000
 043DC8A4 xxxxxxxx
 ```
 default is 0x42700000, meaning 60.0
+
+### Immortality
+```
+042AAA80 4E800020
+```
+(When your health reaches 0, it returns to 1.)
+
+### Replace "Call Tricky" with "Decoy"
+```
+0231B57C 00000002
+```
+(doesn't change the text or icon. Does nothing, but plays unused voice clip.)
+
+### Change Language
+```
+043DC9E4 0000000x
+```
+(0=English, 1=French, 2=German, 3=Italian, 4=Japanese, 5=Spanish)
+
+### Force Japanese
+```
+04242F20 38600001
+04242F24 4E800020
+```
+(changes language and Nintendo logo color; makes game reject non-Japanese memory cards. Middle option is "continue without using memory card".)
+
+### Bypass "Not Same Memory Card"
+```
+0407EF5C 3B200000
+0407F15C 3B200000
+```
+(allows to save after loading a save state)
+
+### Unused Teleport Animation
+```
+283398D2 00000004
+48000000 803428F8
+58010000 000000B8
+80000000 00000001
+94010000 000008CA
+E2000001 80000000
+```
+(press B to activate)
+
+### Hide Items from Inventory
+```
+0231B1C0 00000096 water spellstone 1
+0231B1D0 00000096 spellstone ?
+0231B1E0 00000096 spellstone ?
+0231B1F0 00000096 spellstone ?
+0231B360 00000096 fire spellstone 1
+0231B370 00000096 spellstone ?
+0231B380 00000096 fire spellstone 2
+0231B390 00000096 water spellstone 2
+0231B3E0 00000096 fuel cells
+0231B440 00000096 give scarabs
+0231B450 00000096 cheat token 0
+0231B460 00000096 cheat token 3
+0231B470 00000096 cheat token 2
+0231B480 00000096 cheat token 6
+0231B490 00000096 cheat token 4
+0231B4A0 00000096 cheat token 7
+0231B4B0 00000096 cheat token 1
+0231B4C0 00000096 cheat token 5
+0231B530 00000096 Open Portal spell
+0231B540 00000096 Staff Booster spell
+```
+
+
+### Silly things
+#### Scream Fox Adventures
+```
+0400BEA8 38600026
+```
+
+#### Character Blink Frequency
+```
+0403B43C 2C03xxxx
+```
+(default: 0x3DE; max: 0x3E7; lower values = more frequent blinks)
+
+#### Eyes Roll Forever
+```
+04039784 38607FFF
+```
+
+#### Eyes Always Closed
+```
+042B097C 2C007FFF
+```
+
+#### Crazy Textures
+```
+04051348 4E800020
+```
+
+#### Nuclear Fireballs
+```
+043E3350 42666666
+```
+(only a visual change)
+
+#### Chaos Mode
+```
+0401FFB4 48272E0C
+```
+(makes GameBits read random values)
+
+#### Disable Tricky
+```
+04171BAC 4E800020
+```
+(Tricky will never spawn. No effect if he's already present. Makes the game impossible to complete, since he's needed in some places.)
