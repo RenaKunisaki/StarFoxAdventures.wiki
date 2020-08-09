@@ -53,22 +53,25 @@ Flag|Name                |Description
 
 ## Object-Specific Data
 
-### Transporter
-These are the warp pads, or more accurately, the particle effect on top that actually triggers the warps.
-
-* 0x18: Object's (or player's?) initial rotation
-* 0x1A: Warp index? (maybe only for some of them)
-* 0x20: GameBit ID to enable the warp (FFFF=always enabled)
-
-### KP_Transpor
-Old version of Transporter found in the unused old Krazoa Palace map.
-* 0x19, 0x1A: Source/Destination warp IDs (indices into `WARPTAB.bin`)
+### DIMCannon
+Cannon used in snowy maps.
+* 0x1A: a GameBit
 
 ### Lock
 (XXX which object(s) is this?)
 * 0x1C: GameBit: whether lock has been opened
 * 0x1E: GameBit: key item
 
+### KP_Transpor
+Old version of Transporter found in the unused old Krazoa Palace map.
+* 0x19, 0x1A: Source/Destination warp IDs (indices into `WARPTAB.bin`)
+
 ### StaffLeverO
 Switches that are activated by inserting the staff and using it as a lever.
 * 0x18: GameBit which is toggled when activating the switch
+
+### Transporter
+These are the warp pads, or more accurately, the particle effect on top that actually triggers the warps.
+* 0x18: Object's (or player's?) initial rotation
+* 0x1A: Warp index? (maybe only for some of them)
+* 0x20: GameBit ID to enable the warp (FFFF=always enabled)

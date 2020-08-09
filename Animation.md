@@ -29,10 +29,12 @@
 * 0x00E8: turning
 * 0x00F2: stopping running with staff
 * 0x00F8: riding bike
+* 0x0263: flying Arwing
 * 0x0337: tied up
 * 0x0348: tied up
 * 0x0351: tied up
 * 0x035A: get item
+* 0x0404: riding SnowHorn
 * 0x040D: crawling through hole
 * 0x040F: standing up after crawling
 * 0x0413: floating in water
