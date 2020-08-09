@@ -135,6 +135,8 @@ by retroben
 
 Makes lighting stronger in good and bad ways while preventing loss of fur effects so easily such as when at a large distance in a semi-cutscene moment in which the effect isn't being used normally.
 
+(XXX this code is wrong. 42 isn't a code type that does anything on its own as either Gecko or Action Replay code. 803428F8 is the pointer to the player object.)
+
 ### Ice Mountain Bike Tricky
 ```
 054F68BC 00000003
@@ -327,6 +329,28 @@ E2000001 80000000
 0231B540 00000096 Staff Booster spell
 ```
 
+### Fireproof
+```
+48000000 803428F8
+DE000000 80008180
+58010000 000000B8
+DE000000 80008180
+80000000 00000000
+94210000 0000079C
+E2000002 80000000
+```
+(touching fire still hurts, but you don't get set on fire)
+
+### Always On Fire
+```
+48000000 803428F8
+DE000000 80008180
+58010000 000000B8
+DE000000 80008180
+80000000 42000000
+94210000 0000079C
+E2000002 80000000
+```
 
 ### Silly things
 #### Scream Fox Adventures
