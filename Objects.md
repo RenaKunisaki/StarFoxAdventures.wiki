@@ -92,15 +92,15 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 0007|01C1|AnimTrickyB|0007                |00C6| 0|
 0008|0025|ModelsWithT|0004 0005 0006 00B5 |FFFF| 0|
 0009|0164|AnimTricky |0003                |00C6| 0|
-000A|025A|AnimKyte   |0009                |00C6| 0|"!" over Tricky's head
-000B|0175|TrickyExcla|0004                |FFFF| 0|"?" over Tricky's head
-000C|017C|TrickyQuest|0005                |FFFF| 0|mushroom over Tricky's head
-000D|017B|TrickyFood |0006                |FFFF| 0|crashes :(
-000E|0023|sword      |0467                |00E2| 0|
-000F|0069|staff      |007E                |00E2| 0|shield effect when using staff
-0010|0773|fox_shield |0084                |00E5| 0|Fox's backpack
-0011|066A|BackPack   |0087                |FFFF| 0|effect for ground quake attack
-0012|063C|groundquake|0014 0013           |FFFF| 0|
+000A|025A|AnimKyte   |0009                |00C6| 0|
+000B|0175|TrickyExcla|0004                |FFFF| 0|"!" over Tricky's head
+000C|017C|TrickyQuest|0005                |FFFF| 0|"?" over Tricky's head
+000D|017B|TrickyFood |0006                |FFFF| 0|mushroom over Tricky's head
+000E|0023|sword      |0467                |00E2| 0|crashes :(
+000F|0069|staff      |007E                |00E2| 0|
+0010|0773|fox_shield |0084                |00E5| 0|shield effect when using staff
+0011|066A|BackPack   |0087                |FFFF| 0|Fox's backpack
+0012|063C|groundquake|0014 0013           |FFFF| 0|effect for ground quake attack
 0013|06A7|staffAnim  |007E                |00C6| 0|
 0014|0836|omni_shield|0085                |00E5| 0|
 0015|064E|staffEnd   |0081 007F 0080 0082…|FFFF| 0|
@@ -232,7 +232,7 @@ Obj#|Def#|Obj Name   |Models              |DLL |NP|Description
 0093|03F4|KT_AnimSpel|02F2                |00C6| 0|
 0094|0012|generalscal|0050                |01F5| 0|
 0095|0827|CF_generals|0053                |01F5| 0|
-0096|00BC|KytesMum   |0009                |0266| 0|
+0096|00BC|KytesMum   |0009                |0266| 0|Queen CloudRunner
 0097|05E4|AnimKytesMu|0009                |00C6| 0|
 0098|0664|AnimGuardCl|001D                |00C6| 0|
 0099|0013|steggy     |0000                |00C6| 0|
