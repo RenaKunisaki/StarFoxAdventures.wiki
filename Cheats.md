@@ -352,11 +352,25 @@ DE000000 80008180
 E2000002 80000000
 ```
 
+### Walk Underwater
+```
+042AE8A8 60000000
+```
+
+### Faster Snow Bikes
+```
+043E5BE0 3F800000
+043E5BE4 417D70A4
+```
+(Increases top speed and turning. Applies to Ice Mountain, player and opponents. Increase `41` up to `4F` for more speed, but may be unplayable. Falling out of bounds will crash the game.)
+
+
 ### Silly things
 #### Scream Fox Adventures
 ```
 0400BEA8 38600026
 ```
+(last 4 digits are a [Sound Effect ID](Audio#Sound Effect IDs))
 
 #### Character Blink Frequency
 ```
