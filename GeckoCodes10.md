@@ -128,7 +128,7 @@ C607D6DC 80137948
 ```
 (many of these aren't intended to show on screen so may be hard to read)
 
-#### Show Loading Messages for All Objects
+### Show Loading Messages for All Objects
 (by Rena)
 ```
 040559C8 60000000
@@ -245,7 +245,7 @@ First line controls speed for climbing walls. Second for climbing ladders. Third
 0400FC4C 60000000
 043DC8A4 xxxxxxxx
 ```
-default is 0x42700000, meaning 60.0
+default is `42700000`, meaning 60.0
 
 ### Hide Items from Inventory
 (by Rena)
@@ -323,7 +323,7 @@ E2000002 80000000
 ```
 0400BEA8 38600026
 ```
-(last 4 digits are a [Sound Effect ID](Audio#Sound Effect IDs))
+(last 4 digits are a [Sound Effect ID](Audio#sound-effect-ids))
 
 ### Character Blink Frequency
 (by Rena)

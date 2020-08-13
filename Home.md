@@ -10,7 +10,7 @@ Most of this research is being done on v1.00.
 * [Gecko Codes for v1.00](GeckoCodes10)
 * [AR Codes for v1.00](ARCodes10)
 * [AR Codes for v1.01](ARCodes11)
-* Most AR codes beginning with 00, 02, or 04 will also work as Gecko codes and vice-versa.
+* Most AR codes beginning with 00, 01, 02, 03, 04, or 05 will also work as Gecko codes and vice-versa.
 
 ## Code
 * [DLLs](DLLs) - Code submodules within the main executable.
