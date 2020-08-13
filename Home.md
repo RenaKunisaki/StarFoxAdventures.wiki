@@ -6,6 +6,12 @@ Most of this research is being done on v1.00.
 * [Audio](Audio) - Music and sound effect data.
 * [AudioStreams](AudioStreams) - Cutscene dialogue.
 
+## Cheats
+* [Gecko Codes for v1.00](GeckoCodes10)
+* [AR Codes for v1.00](ARCodes10)
+* [AR Codes for v1.01](ARCodes11)
+* Most AR codes beginning with 00, 02, or 04 will also work as Gecko codes and vice-versa.
+
 ## Code
 * [DLLs](DLLs) - Code submodules within the main executable.
 
@@ -34,7 +40,6 @@ Most of this research is being done on v1.00.
 
 ## Misc
 * [Amethyst Edition](http://segment6.net/sfa/amethyst) - Makes many improvements, adds new features.
-* [Cheats](Cheats) - AR/Gecko codes to improve or mess with the game. Includes a few quality-of-life improvements.
 * [Shop](Shop) - Prices of all shop items, including some unused ones.
 * [Unused Things](UnusedThings) - Leftover stuff in the game.
 * [Versions](Versions) - Table of ISO versions and hashes.
