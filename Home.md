@@ -6,6 +6,9 @@ Most of this research is being done on v1.00.
 * [Audio](Audio) - Music and sound effect data.
 * [AudioStreams](AudioStreams) - Cutscene dialogue.
 
+## Code
+* [DLLs](DLLs) - Code submodules within the main executable.
+
 ## Files
 * [Files](Files) - Overview of file structure.
 * [Formats](Formats) - Common file formats.
