@@ -15,7 +15,7 @@ Offset|Type                    |Name              |Description
 000020|pointer                 |pEvent            |[OPTIONAL] offset into the file. changed to pointer on load
 000024|pointer                 |pHits             |[OPTIONAL]
 000028|pointer                 |pWeaponDa         |[OPTIONAL]
-00002c|Hitbox*                 |hitboxes          |
+00002c|AttachPoint*            |attachPoints      |
 000030|short*                  |pModLines         |ignored in file (zeroed on load)
 000034|int                     |                  |ignored in file (zeroed on load)
 000038|int                     |                  |
@@ -34,7 +34,7 @@ Offset|Type                    |Name              |Description
 000055|byte                    |nModels           |
 000056|byte                    |numPlayerObjs     |if > 0, objAddObjectType(obj, 8)
 000057|u8                      |                  |never read?
-000058|u8                      |nHitboxes         |
+000058|u8                      |nAttachPoints     |
 000059|byte                    |count59           |count of sth 0x10 bytes
 00005a|u8                      |numVecs           |count of something 0x12 bytes; crashes if reduced
 00005b|?                       |                  |
@@ -118,3 +118,19 @@ Val |Description
 Four text IDs, one for each of the object's model. If the ID for the current
 model is not `0xFFFF`, standing next to the object will display that text
 on the PDA.
+
+## AttachPoint
+Offset|Type  |Name  |Description
+------|------|------|-----------
+000000|vec3f |pos   |Position offset from bone
+00000C|vec3s |rot   |Rotation offset from bone
+000012|s8    |bone  |Bone index, or -1
+000013|s8    |?     |Always equals bone index? Changing has no effect?
+000014|s8    |?     |Always equals bone index? Changing has no effect?
+000015|s8    |?     |Always 0xCD?
+000016|s8    |?     |Always 0xCD?
+000017|s8    |?     |Always 0xCD?
+
+These define points on the object's model that can be referenced by animations. For example, the staff is placed at point 2 when on Fox's back, and point 0 when in his hand. The position and rotation of the point is added to those of the bone to determine the staff's position and rotation.
+
+The bone index can be -1; in that case, the point isn't attached to a bone, and is offset from the model's origin instead.
