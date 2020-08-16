@@ -29,6 +29,7 @@ Most of this research is being done on v1.00.
 * [Animation](Animation) - Animation data format.
 * [Models](Models) - Model file format.
 * [Objects](Objects) - List of all object IDs.
+* [ObjectFileStruct](ObjectFileStruct) - `OBJECTS.bin` file format.
 * [Scripting](Scripting) - Sequences that control cutscenes and interactions.
 * [Textures](Textures) - Texture, material, and shader files.
 
