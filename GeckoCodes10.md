@@ -21,6 +21,12 @@ E2000002 80000000
 ```
 (touching fire still hurts, but you don't get set on fire)
 
+### Stop Cursor in Test of Fear
+(by unknown, ported by Rena)
+```
+041C4AB4 60000000
+```
+
 ## Visual Tweaks
 ### Fur Effect Always On
 (by retroben)
@@ -56,6 +62,49 @@ Makes lighting stronger in good and bad ways while preventing loss of fur effect
 ```
 
 Somehow looks great with the adjusted Y axis for correct looking visual representation.
+
+### Disable All HUD Elements + Fade Effects
+(by Rena)
+```
+040753B8 4E800020
+04075684 4E800020
+04075A1C 4E800020
+04075FC8 4E800020
+04076510 4E800020
+0407681C 4E800020
+04076D78 4E800020
+0407719C 4E800020
+04079A64 4E800020
+04079E64 4E800020
+```
+
+### Disable Blur/Color Filters
+(by Rena)
+```
+04070ED4 4E800020
+0407A71C 4E800020
+0407AD10 4E800020
+0407B01C 4E800020
+040717FC 4E800020
+04071D54 4E800020
+040722B0 4E800020
+```
+
+### Disable Most Text
+(by Rena)
+```
+04075E8C 4E800020
+```
+
+### Force Time of Day
+(by Rena)
+```
+48000000 803DD12C
+CE000000 80008400
+1400020C xxxxxxxx
+E2000001 00000000
+```
+`xxxxxxxx` is a float from 0 (00:00:00) to 86399 (23:59:59). Use `4728C000` for noon.
 
 
 ## Debug
