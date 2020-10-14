@@ -13,7 +13,7 @@ The table contains one u32 for each texture ID, which is a bitfield:
 
 (XXX the unknown bits are probably table override like in other tabs)
 
-At the given offset in the corresponding `TEXn.bin` is `C` integers followed by a [ZLB archive](Formats#zlb). These integers seem to always be increasing by a set amount; eg:
+At `Offset * 2` in the corresponding `TEXn.bin` is `C+1` integers followed by a [ZLB archive](Formats#zlb). These integers seem to always be increasing by a set amount; eg:
 
 * 0x0040, 0x0100, 0x01C0... (increasing by 0xC0)
 * 0x0024, 0x00E4, 0x01A4... (increasing by 0xC0)
