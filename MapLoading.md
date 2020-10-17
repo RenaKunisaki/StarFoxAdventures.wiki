@@ -5,7 +5,7 @@ All maps in the game are laid out on a giant grid. Typically, to load a map, the
 
 The grid is divided into cells, and each cell can be assigned a map ID. One cell is 640 units wide on the X and Z axes.
 
-Rather than a true 3D grid, there are effectively five "layers". Each layer is a 2D grid covering the X and Z axes. The destination Y position is ignored when looking up the map ID. Instead, the destination coordinates include a layer ID, which ranges from -2 to 2 inclusive. There is presumably no way to move between layers other than by warps.
+Rather than a true 3D grid, there are effectively five "layers". Each layer is a 2D grid covering the X and Z axes. The destination Y position is ignored when looking up the map ID. Instead, the destination coordinates include a layer ID, which ranges from -2 to 2 inclusive. You can move between layers by warps or by loading zones (eg crawling through the tunnel to the ThornTail Well).
 
 
 ## globalma.bin
