@@ -12,3 +12,5 @@ The file `CHAPBITS.bin` in the disc root is 0x14000 bytes, all of which are zero
 - 0x42D = 1069
 
 TODO investigate this file
+
+- about 5 ints per GameBit - one per chapter?

@@ -74,7 +74,7 @@ CHAPBITS.bin     |   81920|[almost all zeros](ChapBits), never accessed
 DLLS.tab         |      32|4 entries: 0x58, 0xAB, 0, 0xC3
 ENVFXACTIONS.bin |   98304|many differences
 globalmap.bin    |     608|different format?
-LACTIONS.bin     |   40960|
+LACTIONS.bin     |   40960|A table of 0x28-byte items, possibly light-related?
 OBJECTS.bin2     |  301952|many differences - incompatible with existing table
 splashScreen.bin |  614400|[Unused splash screen](https://tcrf.net/File:Starfoxadv-splashscreen.png)
 SPRITES.bin      |     176|
@@ -94,8 +94,8 @@ GAMETEXT.bin     |   69376|Old version of gametext, has unused dialogue
 GAMETEXT.tab     |   20672|
 SAVEGAME.bin     |    6144|vaguely similar to an actual savegame file
 SAVEGAME.tab     |      32|
-SCREENS.bin      |  307232|not accessed, but SCREENS.tab is, so maybe used somewhere
-SCREENS.tab      |      32|looks like u16 width, height, pixels[] (but isn't?)
+SCREENS.bin      |  307232|contains two unused images, never accessed
+SCREENS.tab      |      32|offsets into SCREENS.bin
 
 
 # Non-map directories in the disc root
@@ -148,9 +148,11 @@ savegame|save game files used for debug chapter select
 * [/CHAPBITS.bin](ChapBits) - almost all zeros
     * is it used? what is it?
     * related to debug chapter select?
+    * Seems like 5 entries per GameBit
 * /DLLS.tab - almost empty
     * is it used? what is it?
 * /LACTIONS.bin
+    * The game reads 0x28-byte entries from it, but does nothing with them.
 * /SAVEGAME.bin,tab - used?
     * maybe related to debug chapter select? or old demo code?
 * /TABLES.bin,tab - used?

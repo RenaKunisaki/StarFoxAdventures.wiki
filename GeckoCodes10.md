@@ -27,6 +27,12 @@ E2000002 80000000
 041C4AB4 60000000
 ```
 
+### Enemies Always Frozen
+```
+0402B048 38600001
+```
+(applies to mushrooms, bomb plants, etc as well; you will not be able to detonate bomb plants)
+
 ## Visual Tweaks
 ### Fur Effect Always On
 (by retroben)
@@ -88,6 +94,12 @@ Somehow looks great with the adjusted Y axis for correct looking visual represen
 040717FC 4E800020
 04071D54 4E800020
 040722B0 4E800020
+```
+
+### Disable Particle Effects
+(by Rena)
+```
+040A4DF4 4E800020
 ```
 
 ### Disable Most Text
@@ -419,3 +431,39 @@ E2000002 80000000
 04171BAC 4E800020
 ```
 (Tricky will never spawn. No effect if he's already present. Makes the game impossible to complete, since he's needed in some places.)
+
+### Nuclear Bomb Plants
+(by Rena)
+```
+043E5378 42FF0000
+```
+
+### All Bomb Plants Throw Spores and Regrow
+(by Rena)
+```
+021D2C0A 00007511
+```
+
+### How Many Spores are Thrown by Bomb Plants
+(by Rena)
+```
+021D2C32 0000xxxx
+```
+
+### Throw Backward
+(by Rena)
+```
+003E3974 00000040
+```
+
+### Throw Super Far
+(by Rena)
+```
+003E3974 000000C1
+```
+
+### Throw Super High
+(by Rena)
+```
+003E3958 00000041
+```

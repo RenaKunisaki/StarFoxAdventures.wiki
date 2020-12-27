@@ -28,7 +28,7 @@ ID|Romlist        |Directory Name|Name from MAPINFO.bin       |Tp|P2|P3|P4|Note
 0c|fortress       |crfort        |CloudRunner Fortress        |00|06|00|00|
 0d|wallcity       |wallcity      |Walled City                 |00|06|00|00|
 0e|swapcircle     |lightfoot     |LightFoot Village           |00|06|00|00|
-0f|cloudtreasure  |cloudtreasure |ZNot Used - CloudRunner - T |00|06|00|00|
+0f|cloudtreasure  |cloudtreasure |ZNot Used - CloudRunner - T |00|06|00|00|directory missing
 10|clouddungeon   |clouddungeon  |CloudRunner - Dungeon       |00|06|00|00|
 11|cloudtrap      |animtest      |ZNot Used - CloudRunner - T |00|06|00|00|
 12|moonpass       |mmpass        |Moon Mountain Pass          |00|06|00|00|
@@ -43,12 +43,12 @@ ID|Romlist        |Directory Name|Name from MAPINFO.bin       |Tp|P2|P3|P4|Note
 1b|snowmines2     |darkicemines2 |DarkIce Mines - Bottom      |00|06|00|00|
 1c|snowmines3     |bossgaldon    |BOSS DarkIce                |00|06|00|00|
 1d|capeclaw       |capeclaw      |Cape Claw                   |00|06|00|00|
-1e|insidegal      |insidegal     |ZNot Used - Inside Galleon  |00|06|00|00|
+1e|insidegal      |insidegal     |ZNot Used - Inside Galleon  |00|06|00|00|directory missing
 1f|dfshrine       |dfshrine      |Test Of Combat              |00|06|00|00|
 20|mmshrine       |mmshrine      |Test Of Fear                |00|06|00|00|
 21|ecshrine       |ecshrine      |Test Of Skill               |00|06|00|00|
 22|gpshrine       |gpshrine      |Test Of Knowledge           |00|06|00|00|
-23|diamondbay     |dbay          |ZNot Used - Diamond Bay     |00|06|00|00|
+23|diamondbay     |dbay          |ZNot Used - Diamond Bay     |00|06|00|00|directory missing
 24|earthwalker    |animtest      |ZNot Used - EarthWalker Tem |00|06|00|00|
 25|willow         |animtest      |ZNot Used - Willow Grove    |00|06|00|00|
 26|arwing         |arwing        |ArWing Level - Andross      |04|06|00|00|
@@ -68,7 +68,7 @@ ID|Romlist        |Directory Name|Name from MAPINFO.bin       |Tp|P2|P3|P4|Note
 34|dragbot        |dragrockbot   |Dragon Rock - Bottom        |00|06|00|00|
 35|kamdrag        |animtest      |ZNot Used - BOSS Kamerian D |00|06|00|00|
 36|magicave       |magiccave     |Magic Cave - Small\Big      |00|06|00|00|caves where staff upgrades are found - has backslash
-37|duster         |cloudjoin     |ZNot Used - Duster Cave     |00|06|00|00|
+37|duster         |cloudjoin     |ZNot Used - Duster Cave     |00|06|00|00|directory missing
 38|linkb          |linkb         |LinkB - Ice2Wastes          |00|06|00|00|
 39|cloudjoin      |animtest      |ZNot Used - CloudRunner2Rac |00|06|00|00|
 3a|arwingtoplanet |arwingtoplanet|Arwing to Planet            |04|06|00|00|flying to Dino Planet
@@ -77,7 +77,7 @@ ID|Romlist        |Directory Name|Name from MAPINFO.bin       |Tp|P2|P3|P4|Note
 3d|arwingcity     |arwingcity    |Arwing City                 |04|06|00|00|
 3e|arwingdragon   |arwingdragon  |Arwing Dragon               |04|06|00|00|
 3f|gamefront      |gamefront     |Game Front                  |04|06|00|00|title screen
-40|linklevel      |linklevel     |LinkK - Nik Test            |00|06|00|00|
+40|linklevel      |linklevel     |LinkK - Nik Test            |00|06|00|00|directory missing
 41|greatfox       |greatfox      |Great Fox                   |00|06|00|00|probably first scene where Fox receives mission
 42|linka          |linka         |LinkA - Warpstone to Others |00|06|00|00|
 43|linkc          |linkc         |LinkC - Wastes to Hollow    |00|06|00|00|
@@ -340,7 +340,7 @@ A few directories aren't used, or don't match up with the actual map:
 ## Parent Maps
 At `0x802cbdfc` is a table assigning some map directories a "parent".
 If a map has a parent listed here, the parent is loaded at the same
-time as the map.
+time as the map. (Note that `Idx` here is a directory ID, not a map ID.)
 
 Idx|ID|Directory   |Parent       |
 ---|--|------------|-------------|

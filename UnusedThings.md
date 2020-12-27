@@ -17,6 +17,64 @@ Documented on [TCRF](https://tcrf.net/Star_Fox_Adventures#Chapter_Select).
 
 Of note, `save1.bin` is not used at all; selecting Chapter 1 just begins a new game, but swapping `save1` with `save2` reveals a save in the Walled City.
 
+# Unused Objects
+
+- In Moon Mountain Pass, there is a fuel cell (ID `0004BE3B`) which is assigned the same GameBit as another (ID `0004BE3E`), but set to only appear in acts 9, 10, and 12, none of which are used.
+
+## Bugged Objects
+
+- When standing at the entrance to the cave containing the shrine warp in SnowHorn Wastes, there are two fuel cells; collecting the rightmost one prevents a Bafomdad from appearing in the Walled City (buried near the landing pad) and vice versa, since both are assigned the same GameBit.
+- Also in SnowHorn Wastes, there's a secret tunnel near the BribeClaw (use Tricky to open it) leading to two fuel cells, and another pair of fuel cells near the floating platforms above. Two of these cells share the same flag, so collecting one will cause the other to disappear.
+
+
+# LACTIONS.bin
+- probably Light Actions
+- the game reads entries, then immediately discards them without using them
+- from that we can tell the entries are 0x28 bytes each
+
+# GAMETEXT.bin
+- old version of Gametext
+- lots of old dialogue
+- GAMETEXT.tab appears to be array of u16 offsets
+  - presumably need to be multiplied by something
+  - first few entries:
+  0006 02B0 0000 0000  0502 0370 0404 0602
+  0402 0201 0101 0000  0802 0802 020E 0203
+  050E 0702 0202 0202  0203 0202 0202 0202
+  0202 0202 0203 0209  0217 0107 0202 0204
+  up to 2C0 is like this, maybe different format like how the final version has the character definitions.
+  from 2C0:
+  0026 009E 0096 0028  006A 0034 0028 0020
+  0030 000E 0000 0000  00A4 0016 00AA 0048
+  0022 0190 002A 004C  0074 0120 009E 002C
+  0048 0026 0018 0036  0042 0050 0020 002A
+  these look more like lengths than offsets
+  this pattern repeats through the entire file
+- first few texts in .bin:
+  - 0000 - 0009: all zeros
+  - 000A: CONTINUE
+  - 0013: SAVE
+  - 0018: Game Time
+  - 0022: Complete
+  - [...] probably same phrases system as final...
+  - 003A: THE GREAT BATTLE
+  - 0061: Chomp Chomp...
+  - 0194: HEEL
+  from 00B2 to 0193 is 00CD 0000 0001 0002... 006F, then more texts
+  the texts look like they might have a header?
+  0194 and 00B4 aren't in GAMETEXT.tab at all
+  at 0C42: 05 DC FF 2D 04 97 FF 19 00 "(Queen moan)"
+  - GameText ID 05DC doesn't seem to exist in final; 0497 is completely unrelated
+  - these could just be control codes
+    - 05 rr gg bb, 04 rr gg bb, 19 ??, text
+
+# SCREENS.bin
+- contains images that would have once been shown in fullscreen
+- two images, with text "Krystal's Adventure" and "Sabre's Adventure"
+- format: u16 width, u16 height, 12 bytes unknown, raw pixel data (probably YUYV 16bit)
+- SCREENS.tab gives their offset and size
+- DLL 0x11 was responsible for loading and displaying them, but no longer displays them
+
 # misc unsorted notes
 
 - the map `dbay` has `animtest` as its parent

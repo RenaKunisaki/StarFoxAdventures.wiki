@@ -9,6 +9,8 @@ Tbl|Offset  |Size|Note
 
 Table 0 is temporary (offset is a RAM address); the other three are saved (offset is within the save file).
 
+The difference between the three non-temporary tables seems arbitrary. Table 1 contains most of the map act values; table 2 contains most item and progression states; table 3 is very small and mostly contains object group states. Many different types of value are spread across all three, though.
+
 "Size" is number of bytes. Each "bit" (as the game calls them) is a variable number of (binary) bits wide (1 to 32) packed in the table.
 
 The file `BITTABLE.bin` defines the location of each Bit:
@@ -16,29 +18,47 @@ The file `BITTABLE.bin` defines the location of each Bit:
 Offset|Type |Description
 ------|-----|-----------
 000000|u16  |Bit (not byte) offset into table
-000002|u8   |High 2 bits: table index; low 6 bits: unknown
-000003|u8   |unknown
+000002|u8   |Flags and table index
+000003|u8   |Hint text index
+
+Flags are a bitfield: `TTHSSSSS`
+- S: Size (number of binary bits)
+- H: Whether this bit has an associated hint text
+- T: Which table this bit belongs to
+
+If the bit has a hint text, the hint text index + 0xF4 gives the GameText ID. The first phrase of this text is the description that shows on the save select screen when the task is cleared; the rest are Slippy's hint for when the task isn't cleared.
 
 Curiosities:
-* Bits 0x95, 0x96 are forced to always be 1 and 0 respectively. These are used to mark items in the [shop](Shop) as always or never available. They're apparently also referenced by the Egg Stealers and scrolling textures, but changing them seems to have no effect there.
+* Bits 0x95, 0x96 are forced to always be 1 and 0 respectively. These are used to mark items in the [shop](Shop) as always or never available.
+  * Many objects' parameters include GameBit IDs, eg to make the object's state or visibility depend on a GameBit. These are often set to 0x95 or 0x96, even though the objects usually also accept 0xFFFF to mean "always".
+* A GameBit's value can be inverted by setting bit 15 of its ID. eg reading bit 0x8095 always returns 0. This capability seems to only be used by a single object. If used on a Bit whose size is greater than 1, the value is masked with 0x1 and then inverted.
 * Although there are only 0xF58 bits, the max bit ID is 0x1EA0 (which is 0xF50 * 2).
 * Bit 0x1BE tracks how many scarabs you have, and is displayed in the C menu under Give Scarabs. However, a separate variable tracks how many you have for spending, and is shown in the HUD.
 * Most items use the same bit for "have item" and "bought item"; however, there are a few exceptions, such as Tricky's Ball.
+* Some bits in table 0 have a hint text. Since table 0 isn't saved to the save file, the descriptions can never be seen. This is probably a bug.
 
 Map Bits:
-* Each map can have a "state" ("MapBits") bit, which ranges from 0 to 15 and tracks what "chapter" the map is in. Zero means every object will load, otherwise only certain objects.
-* Each map can also have a "flags" bit, which is 32 (binary) bits used for whatever purpose by objects in the map.
-* Some maps have only flag bits, some have only state bits, some have both, and some have neither. The same entries are shared by related maps.
+* Some maps have an Act Number, which is a GameBit that ranges from 0 to 15. Objects can be set to only appear during certain acts.
+  * Previously these have been called state or chapter, but debug message refer to them as act number.
+  * Act 0 is never used. It causes *all* objects to appear, which often crashes the game due to memory shortage.
+* Some maps have an Object Groups value, which is a GameBit whose value is 32 binary bits, each tracking the state of an object group.
+  * Some messages also refer to this as "MapBits" or "Flags".
+  * This is independent from the Act Number. Objects' scripts can modify these bits, and use them to determine whether a given object should appear.
+  * It's not clear what determines whether an object is assigned a bit in this field, or its own GameBit.
+* The same Act Number and Object Groups are shared by related maps. Some maps have only one or neither of these values.
 
 Items:
 * Items can have three bits:
   * A "have item" bit, which tells if you obtained the item
   * A "used item" bit, which tells if you used up the item and it should no longer appear in your inventory
   * A "can't use item" bit, which dims the item in the inventory
+* Curiously, Krazoa Spirits and SpellStones don't work this way. Setting the "used" bit does not remove them from your HUD; instead, the game clears the "have" bit when they're used.
+* The C menu contents are a list of these GameBits, except for Tricky's, which are binary bit masks for the unlocked skills.
 
 The following lists all known bits by ID.
 * Name: a name I've made up
-* ?: Unknown (fields 0x03, 0x13)
+* HT: Hint text ID
+* H: Has hint text (otherwise HT is ignored)
 * MaxValue: the largest possible value (size of this field)
 * NewGame: value at the very beginning of the game
 * ChapterN: value in Chapter N (from the hidden chapter select)
@@ -52,7 +72,7 @@ Bits 0x95 and 0x96 are overridden in the function that checks bits, ignoring the
 The full table is too large for the wiki, so only known entries are shown. Refer to `notes/gamebits/gamebits.txt` in the main repository for the full list.
 
 # Table 0 (temporary)
-Bit#|Name                    |??|?|MaxValue|NewGame |Chapter2|Chapter3|Chapter4|Chapter5|EndGame |Note
+Bit#|Name                    |HT|H|MaxValue|NewGame |Chapter2|Chapter3|Chapter4|Chapter5|EndGame |Note
 ----|------------------------|--|-|--------|--------|--------|--------|--------|--------|--------|----
 0000|CantCallTricky          |00|0|       1|       1|       0|       0|       0|       0|       0|
 0001|HaveTrickyFind          |00|0|       1|       0|       0|       0|       0|       0|       0|
