@@ -1,50 +1,160 @@
-This game employs multiple simple scripting systems, making it difficult to grasp how they're all put together.
+Although most object behaviours are hardcoded, this game employs an intricate scripting system. While mainly used for animation, it's capable of manipulating game state, warping the player to other maps, etc.
+
+Reverse engineering this system is complicated by its code being spread across many different functions, and the existence of at least six different instruction sets.
+
+# Starting a Sequence
+The game code - usually an object's DLL - passes three parameters to function `0x80080de8` (`ObjSeq_start`; function 0x12 of DLL 0x02):
+* The object itself (`ObjInstance*`)
+* A sequence number
+* A set of flags (XXX what are these for?)
+
+(often, but not always, this sequence number comes from field 0x18 (s16) of the ObjDef.)
+
+Each object's `ObjectFileStruct` (its entry in `OBJECTS.bin`) has an array of sequence IDs (s16), whose offset is given by field 0x1C and whose count is in field 0x5E. This array is indexed with the given sequence number to obtain the sequence ID.
+
+The sequence ID is used in at least three ways:
+
+1. Used to look up a GameText (passed to `0x8001bbd8 gameTextLoadTaskText`)
+2. Used to look up a curve in ANIMCURV
+3. Used to look up a sequence in OBJSEQ
+
 
 # ANIMCURV
-This system is used for some scripted animations, such as the "got new item" animation.
+This system is primarily used to control animations using sets of curves.
 
-1. Sequence number is looked up in `OBJSEQ2C.tab` ("Object Sequence to Curve"). This file is one u16 per sequence number, and gives the corresponding curve number.
-2. The curve number is looked up in `ANIMCURV.tab`, which is one u32 per curve number, and gives the curve's offset within `ANIMCURV.bin`.
-3. Each curve in `ANIMCURV.bin` has the following structure:
+The sequence ID from the `ObjectFileStruct` is used to look up a curve:
+- If the ID is negative, its absolute value is the curve ID
+- Otherwise, it's used as an index into `OBJSEQ2C.tab` ("Object Sequence to Curve") to look up the curve ID.
+
+The curve ID is then used as an index into `ANIMCURV.tab` to obtain the offset of an entry in `ANIMCURV.bin`. These entries begin with a header:
 
 * char[4] signature; //always "SEQA" or "SEQB" - difference unknown
 * s16 size; //in bytes
 * s16 nActions;
 
 Following this header is the sequence actions, each of which are:
-
 * u8 command;
-* u8 unknown;
+* u8 time; //duration?
 * s16 param;
 
-After this comes a block of data which is somehow used by the sequence, and appears to be either double-precision floating point values, or sets of interleaved single-precision floats and integers.
+After the actions is an array of control points in the format:
+* float point;  //Y coordinate
+* u8 flags;     //XXX elaborate
+* u8 field;
+* s16 position; //X coordinate
 
-## Commands
+The low two bits of the `flags` field define the curve type:
+* 0: bezier
+* 1: linear
+* 2: single point (no interpolation)
+* 3: invalid? (seems to be treated same as 2)
 
-* 0x00: Relates to repetition or flow control
-    * If field_58 < param, stop here.
-    * Otherwise, set field_68 to param.
-* 0x02: Play animation `param`. (Affects object currently running the sequence.)
-* 0x03: Relates to animations.
+The game outputs the message `<objLoadAnimdata>  Warning ACRomTab is NULL` if nActions = 0 or if the sequence doesn't begin with `SEQA` or `SEQB`; ACRomTab is presumed to stand for Animation Curve ROM Table.
+
+## Curves
+Each curve controls one attribute of an object.
+
+The `field` field of points is a bitmask:
+* field & 0x1F: field ID
+* field & 0xE0: unknown
+
+The field ID is used to assign each curve to an attribute: (pseuducode)
+```
+    fieldId = 0
+    pointId = 0
+    while(fieldId < number of attributes) {
+        startPoint = pointId
+        while(points[pointId].field == fieldId) {
+            pointId = pointId + 1
+            if(pointId >= number of points) abort
+        }
+        attribute[fieldId].firstPoint = startPoint
+        attribute[fieldId].lastPoint  = pointId - 1
+        fieldId = fieldId + 1
+    }
+```
+This means the attributes' points must be ordered - first the points for attribute 0, then for attribute 1, and so on.
+* 0x00: unknown rotation, Z axis (possibly camera?)
+* 0x01: unknown rotation, X axis
+* 0x02: unknown rotation, Y axis
+* 0x03: Opacity
+* 0x04: Time of day (unused)[^1]
+* 0x05: Scale
+* 0x06: Object's rotation, Z axis
+* 0x07: Object's rotation, X axis
+* 0x08: Object's rotation, Y axis
+* 0x09: Object's animation timer (how far along in its current animation)
+* 0x0A: pointSound (XXX what?)
+* 0x0B: Object's position, Z axis
+* 0x0C: Object's position, Y axis (XXX X/Y swapped?)
+* 0x0D: Object's position, X axis
+* 0x0E: Unknown
+* 0x0F: Eye X rotation (left/right)
+* 0x10: Eye Y rotation (up/down)
+* 0x11: Unknown rotation, X axis
+* 0x12: Unknown sound-related variable
+
+[^1]: This curve's value is passed to a function which normally receives the in-game time of day, but does nothing.
+
+
+## Actions
+The sequence actions list is a script used to control the curve animation further and trigger events at certain points along the curve.
+
+Commands:
+* 0x00: Set curve time position to `param`.
+    * Since actions are tied to time, this effectively acts as a jump/stop command.
+* 0x01: Relates to camera animation.
+* 0x02: Play animation. (Affects object currently running the sequence.)
+    * `param & 0xFFF`: anim ID.
+    * `param >> 12`: anim duration (multiplied by 16).
+    * If object defNo is 1 (XXX what is this?) and anim ID is < 4, add 0x531 to anim ID.
+* 0x03: Relates to animations, moving mouth (probably to start an animation that will loop while text is displayed)
 * 0x04: Relates to models.
 * 0x06: Play sound `param`, emanating from current object.
-* 0x0B: Condition. If (unknown condition), skip the next `param` actions.
-* 0x0D: Subcommand. High 4 bits of `param` are command, low 12 are parameter:
+* 0x07: Toggle whether the Y coordinate is animated.
+* 0x09: Set the curve time position to `param` after this script finishes.
+    * some routines seem to expect this to come immediately after command 0x0B,
+      and mask off the two high bits of the command.
+* 0x0B: Enqueue some background commands (param=number of commands).
+    * These commands are run in the background from the game's main loop.
+* 0x0D: Enqueue a different background command. High 4 bits of `param` are command, low 12 are parameter:
     * 0x0: Play song `param` (maybe only certain songs?)
     * 0x2: Passes `param` to `getEnvFxAct`
-    * 0x6: Warp to map `param`
+    * 0x3: Do a particle effect.
+    * 0x4: Do nothing. (XXX is this used?)
+    * 0x5: Load DLL `param+0xAB`, call a function in it, and unload it.
+    * 0x6: Warp to map `param`, plus play sound `param`?
+        * High 4 bits of `param` means something for the sound
     * 0x7: Do nothing
         * Possibly a removed debug command, as this does appear in sequences with various parameters.
-    * 0x8: Set current object's eyelid state and texture 5 state. (XXX what is texture 5?)
-    * 0xE: Set current object's texture 5 state.
-    * 0xF: Set current object's eyelid state. (Eyelids are texture 4.)
-* 0x0E: Show NPC dialogue (gametext `param`).
-* 0x0F: Unknown. For all commands except this one, the unknown second byte of the action is added to field_68.
-* 0xFF: Possibly related to animation looping.
+    * 0x8: Set current object's eye and eyelid state.
+    * 0xB: Set a GameBit.
+    * 0xC: Clear a GameBit.
+    * 0xD: Set input override.
+    * 0xE: Set current object's eye state. (texture 5)
+    * 0xF: Set current object's eyelid state. (texture 4)
+    * For 0xB, 0xC, the command is longer. The parameter is taken from the *next* command. This allows the parameter to be > 0xFFF (even though there's no need for it).
+* 0x0E: Show NPC dialogue (GameText `param`) and wait for the player to advance through it.
+    * Each 'phrase' of the GameText is one line, which stays visible until the player presses A. Long lines will wrap around, but only one line fits on the screen, so this isn't useful.
+* 0x0F: Queue or stop sound `param & 0x0FFF`. (XXX which is it?)
+    * This command's `time` field is ignored.
+    * `param >> 12` has some meaning
+* 0xFF: Set the maximum time of the attribute curves. Default is 1000. This must be one of the first two commands in the sequence to have any effect.
 
 field_58 seems to be "current action" and field_68 is "stop at this action".
 
-Eyelid states depend on the object; for player characters, they are:
+There is some additional conditional execution; if changing commands in memory, some will not function at certain times. XXX figure this out
+
+### Variables
+Some commands can set and test variables. These are:
+* seqGlobal1 (s16), seqGlobal2 (s16)
+* seqGlobal3 (byte, or bool?)
+* objSeqBool (one per sequence)
+
+All variables are reset to 0 when a map is loaded. For permanent variables, use GameBits.
+
+### Eye States
+Eye states depend on the object; for player characters, they are:
 
 State|Fox        |Krystal
 -----|-----------|-------
@@ -55,22 +165,126 @@ State|Fox        |Krystal
 04   |Wide open  |N/A
 05   |Confused   |N/A
 06   |Annoyed    |N/A
+(Amethyst mod adds the missing eye states for Krystal)
 
-The game outputs the message "ACRomTab is NULL" if nActions = 0 or if the sequence doesn't begin with `SEQA` or `SEQB`; ACRomTab is presumed to stand for Animation Curve ROM Table.
+### Background Commands (Subcommand 0x0B)
+interpreter: 0x80083710 seqDoSubCmd0B
+
+* s16 param
+* s16 length and op
+    * high 10 bits are len, low 6 are op
+* param is signed for ops 2 and 3, else unsigned
+* length is part of param somehow except for commands 2 and 3
+* max 20 commands
+
+* 0x01: set curve time to `param` and end script (but not always?)
+* 0x02: Subcommand using `len` as command:
+    * 0x00: Something involving a curve ID
+    * 0x01: Set state.field_60
+    * 0x02: ?
+    * 0x03: `seqGlobal1` = param
+    * 0x04: `seqGlobal2` = param
+    * 0x05: `objSeqBool[state->seqIdx]` = param
+    * 0x06: set a GameBit (specified somewhere else) to (param != 0)
+* 0x03: add param to state.field_60
+* 0x04: reset curve time to where it was at the beginning of this script, and ???, and end script
+    * Function 80084ce4 scans for this command, uses its param as a condition,
+      and returns max(0, offset-10) of the command
+    * The param is set as a condition to be evaluated later
+    * maybe "while" loop?
+* 0x05: end script?
+* 0x06: Subcommand 6 (see below)
+* 0x07: something with finding an object and/or running an animation
+* 0x08: search for something
+* 0x09: do nothing?
+* 0x0A: evaluate condition `param`
+
+#### Condition codes
+* interpreter: (80083bf0 seqEvalCondition)
+* 0x00: always true (same for all other commands, but game uses this one)
+* 0x01: state->field_60 < 1
+* 0x02: state->field_60 > 0
+* 0x03: it's daytime
+* 0x04: it's nighttime
+* 0x05: objSeqBool[state->seqIdx] == 0
+* 0x06: objSeqBool[state->seqIdx] == 1
+* 0x07: objSeqVar1[state->seqIdx] == 0
+* 0x08: objSeqVar1[state->seqIdx] != 0
+* 0x09: seqGlobal1 < 1
+* 0x0A: seqGlobal1 > 0
+* 0x0B: seqGlobal2 < 1
+* 0x0C: seqGlobal2 > 0
+* 0x0D: game timer is disabled
+* 0x0E: game timer is enabled
+* 0x0F: always true
+* 0x10: seqGlobal3 != 0
+* 0x11: seqGlobal3 == 0
+* if result is false, skip next command
+
+#### Subcommand 6
+* low byte: op, high byte: param
+* interpreter: objSeqActionFn_80082e7c
+
+* 0x00: End script
+* 0x02: Get Curve
+    * find curve of type 0x19 or 0x15 nearest this object with action `param`
+* 0x03: ?
+* 0x07: Earthquake
+* 0x09: set state flag 7F bit 1
+* 0x0A: Start a timer counting up (param=seconds, but not used?)
+* 0x0B: Start a timer counting down (param=seconds)
+* 0x0C: Set the timer to count up (and start it?)
+* 0x0D: something relating to sound
+* 0x0E: Fade from black, as if you just used a warp
+* 0x0F: Fade from black, in some way supposedly different from 0x0E
+* 0x10: set state.field_7D to param
+* 0x12: ?
+* 0x13: clear `seqFlags_80399e50[curSeq]` bitmask 0x10
+* 0x14: Set camera mode for Test of Strength
+    * param & 0x7F is something
+* 0x15: Set camera mode Static
+    * param & 0x7F is something
+* 0x17: Change current object's model index to `param`
+    * Model index is given in `ObjectFileStruct`, not a model ID
+    * this specifically checks if trying to change player to Krystal and changes to Fox instead
+* 0x18: Pull out staff (does nothing if not player object)
+* 0x19: Put away staff (does nothing if not player object)
+* 0x1A: Set camera mode Normal
+* 0x1B: gplaySetObjGroupStatus (group `param` value 1)
+* 0x1C: gplaySetObjGroupStatus (group `param` value 0)
+* 0x1D: set act number of target object's map ID to `param`
+* 0x1E: set `seqFlags_80399e50[curSeq]` bitmask 0x10
+* 0x1F: gplayClearRestartPoint
+* 0x20: gplayGotoRestartPoint (reset back to where you spawned)
+* 0x21: Set state.flag_6E bitmask 0x0400; set state.field_136 high 4 bits to param
+* 0x22: Clear state.flag_6E bitmask 0x0400; clear state.field_136 high 4 bits
+* 0x23: Set state.field_136 flag IsSavePoint
+* 0x24: SaveGame_gplaySavePoint (but don't actually save pos)
+* 0x25: Stop and disable the timer
+* 0x26: Lock the player (disable control)
+* 0x27: Play voice (stream ID specified elsewhere)
+* 0x28: Play streaming audio (param is an index into some stream ID list)
+* 0x2C: Enable motion blur filter (param = intensity)
+* 0x2D: Disable motion blur filter
+* 0x2E: Enable monochrome filter
+* 0x2F: Disable monochrome filter
+* 0x30, 0x31, 0x32: do something with envfx and player
+* 0x33: set some camera variable to param
+* 0x41: ?
 
 
 # OBJSEQ
-This system seems to be the "master" scripting system that choreographs the ANIMCURV scripts. However, these sequences are still triggered by native code.
+This system defines which objects each sequence will act on.
 
-The file `OBJSEQ.tab` contains one u16 per sequence number. (XXX how are these interpreted?)
+The file `OBJSEQ.tab` contains one u16 per sequence number. This value times 8 gives the offset of this sequence in `OBJSEQ.bin`.
 
-`OBJSEQ.bin` contains the actual sequences. These are a series of 8-byte entries:
+`OBJSEQ.bin` contains the object lists. These are a series of 8-byte entries:
 
 * u32 uniqueID;
 * u16 flags;
 * u16 objDef;
 
-`uniqueID`, if not zero, specifies a particular object to affect. If it is zero, `objDef` specifies an object type to create.
+`uniqueID`, if not zero, specifies a particular object to affect. If it is zero, `objDef` specifies an object type to create. (As usual, this ID is subject to translation by `OBJINDEX.bin` if it's positive.)
 
 These sequences tend to be very short; eg the sequence for buying Tricky's ball is only three entries:
 
@@ -80,12 +294,12 @@ UniqueID|Flags|ObjDef|ObjType
 00000000|8010 |FFFE  |AnimCamera
 00000000|C010 |0443  |VariableObj
 
-* `Override` controls the player's animation, and in fact may be a "clone" of the player object while the real player is hidden.
+* `Override` is an invisible control object used as the "host" for the sequence.
 * `AnimCamera` is the cutscene camera; deleting this object returns the camera to normal.
-* `VariableObj` seems to be a placeholder for an actual object (the ball, in this case), though it does have an entry in `OBJECTS.bin`
+* `VariableObj` is a placeholder for an object set by function `ObjSeq_SetObjs` (function 0x21 of ObjSeq DLL). It does, however, have an entry in `OBJECTS.bin`.
 * When `ObjDef` is 0xFFFF, an `Override` is used; when 0xFFFE, `AnimCamera` is used.
 
-In this case, three objects are spawned: Override (controlling player), AnimCamera, and Override (controlling ball).
+In this case, three objects are spawned: Override (controlling player), AnimCamera, and Override (controlling ball). Parameter 0x18 (s16) of the ObJDef for the Override holds the sequence ID, which will eventually be passed to `ObjSeq_start`.
 
 Flags:
 * 0x1000: Sets a flag on player object
@@ -94,8 +308,7 @@ Flags:
     * This probably means "use the object previously set by something else"
 * 0x8000: Sets bytes 0x20, 0x21 of ObjDef struct of newly created object
 * Most others are copied to various parts of the object's animstate
-
-At field 0x1C of the entry in `OBJECTS.bin` is the offset of a list of sequence numbers (u16s). These are indices into `OBJSEQ.tab`, which (when multiplied by 8) give the offset of the sequence in `OBJSEQ.bin`. (The next offset minus this one gives the length.)
+* The high 4 bits are also involved in camera mode
 
 eg for Fox, the sequence list is:
 ```
@@ -108,7 +321,7 @@ Entry 0x23E in `OBJSEQ.tab` is 0x63A, and next entry is 0x63D, meaning three 8-b
 
 
 # Romlist
-Some objects have a script beginning at field 0x18 of their [Romlist entry](Romlist).
+Some objects have a script beginning at field 0x18 of their [Romlist entry](Romlist) (aka ObjDef). (XXX which?)
 
 There appears to be a maximum of 8 entries per object.
 
@@ -124,7 +337,7 @@ Commands: (xx=param1, yy=param2)
 * 0x01: Something with player and xx
 * 0x04: Play sound effect `xxyy`
 * 0x05: Do nothing
-* 0x06: `camActFn_80102aa0(xx, yy, 0)`
+* 0x06: Trigger camera action `xx` param `yy` (`0x80102aa0 Camera_triggerAction(xx, yy, 0)`)
 * 0x08: Subcommand xx (XXX commands)
 * 0x0A: Trigger environmental effect #`xxxx`
     * 0x0000, 0x0005, 0x0008: Remove fog
@@ -132,13 +345,13 @@ Commands: (xx=param1, yy=param2)
     * 0x0004: Fade everything to red
     * 0x0007: Rain
     * ...
-* 0x0B: `ObjSeqVar_8039a45c[xx] = yy` (0 <= xx <= 0x54)
-    * Seems to trigger the execution of other scripts.
-    * 0x0000: Warpstone dialogue asking where to warp to
-    * 0x0001: Warpstone "Nobody brings me gifts"
-    * 0x0002: "My son will not even speak to me." (random NPC?)
+* 0x0B: Subcommand `xx`:
+    * 0x00: Start sequence `yy` on some nearby object (flags=0xFFFFFFFF)
+    * 0x01: `ObjSeqBool[yy] = 1` (0 <= xx <= 0x54)
+    * 0x02: `ObjSeqBool[yy] = 0` (0 <= xx <= 0x54)
+    * Seems to trigger the execution of other scripts. (maybe these are "sequence is running"?)
 * 0x0C: Recurse
-    * looks for an object whose type is 0x54, 0x230, or in range 0x4B..0x50
+    * looks for an object whose defNo is 0x54 (TrigBits), 0x230 (TrigCyl), or in range 0x4B..0x50 (TrigPnt, TrigPln, TrigArea, TrigTime, TrigButt, TrigSetp)
     * the object must have value `xxyy` at offset 0x38 in its romlist entry
     * recurses calling this script interpreter with that object in place of the current one, other parameters the same
     * repeat for all matching objects
@@ -153,18 +366,18 @@ Commands: (xx=param1, yy=param2)
         * 1: Set to maximum value
         * 2: Invert
         * 3: Do nothing
-* 0x13: Set bit `xxyy` of the map flags of `obj->mapId`
-* 0x14: Clear bit `xxyy` of the map flags of `obj->mapId`
+* 0x13: gplaySetObjGroupStatus (map `curObj.mapId` group `xx` value 1)
+* 0x14: gplaySetObjGroupStatus (map `curObj.mapId` group `xx` value 0)
 * 0x15: Load(?) the texture ID given by entry `xxyy` of `TABLES.BIN`
     * Appears to just crash deliberately if the texture isn't already loaded - `crash(0x32, 3, 0, texId, 0, 0, 0, 0)`
 * 0x16: Free texture ID given by entry `xxyy` of `TABLES.BIN`
-* 0x18: Set the "act number/state" of map `obj->mapId` to yy
-* 0x1A: Set bit `xx` of map `yy`
-* 0x1B: Ckear bit `xx` of map `yy`
-* 0x1C: Subcommand `xx`:
-    * 0x00: mainSetBits(0x3AB, countLeadingZeros(yy) >> 5)
-    * 0x01: mainSetBits(0x3AC, countLeadingZeros(yy) >> 5)
-    * 0x02: mainSetBits(0x3AF, countLeadingZeros(yy) >> 5)
+* 0x18: Set the act number of map `curObj.mapId` to `yy`
+* 0x1A: gplaySetObjGroupStatus (map `yy` group `xx` value 1)
+* 0x1B: gplaySetObjGroupStatus (map `yy` group `xx` value 0)
+* 0x1C: Subcommand `xx` (envfx related):
+    * 0x00: mainSetBits(0x3AB, yy != 0)
+    * 0x01: mainSetBits(0x3AC, yy != 0)
+    * 0x02: mainSetBits(0x3AF, yy != 0)
     * else: something with envfxact and player object and bit 0x3B0
 * 0x1D: Set bits 0x0966, 0x0967, 0x0968 to `!xx`
     * 0x0967: setting to 1 prevents using the Firefly Lantern
@@ -172,22 +385,26 @@ Commands: (xx=param1, yy=param2)
 * 0x1E: Set map `yy` act number to `xx`
 * 0x1F: Save or restore current character position:
     * xx: unused
-    * yy: flags for SaveGame:setData
+    * yy: flags for `gplaySavePoint`
         * 0x01: backup/restore
         * 0x02: set flag 0x22 after save
         * 0x04: set flag 0x22 before save
-* 0x20: Change map layer (xx: 0=next, else=prev)
+* 0x20: Change map layer (xx: 0=next (ie +1), else=prev (ie -1))
 * 0x21: Toggle a GameBit flag
     * xxyy & 0x1FFF: which GameBit
     * xxyy >> 13: bitIdx
     * `GameBit[which] ^= (1 << bitIdx)`
-* 0x22: Toggle map flag `xxyy`
+* 0x22: Toggle objgroup `xx` on `curObj.mapId`
 * 0x23: Subcommand xx:
-    * 0x00: Save player position
-    * 0x01: Free savegame
-    * 0x02: Backup savegame and load map
-    * 0x03: Save player position with one less health
-        * health will be increased by 1 on load, so not sure what the point is
+    * 0x00: gplayRestartPoint (Save player position)
+    * 0x01: gplayClearRestartPoint (Clear saved position)
+    * 0x02: gplayGotoRestartPoint (Reset to spawn point)
+    * 0x03: gplayRestartPoint (Save player position)
+        * Sets a flag intended to be used for the CloudRunner Dungeon which:
+            * Removes 1 HP from player
+            * Saves their position
+            * Re-adds 1 HP
+            * Triggers a "climbing up from ground" animation when they respawn here
 * 0x26: Do something with Tricky and bit 0x0D00 (subcommand xx)
     * 0x01: delete Tricky (he respawns immediately)
     * 0x03: clear bit 0x0D00
@@ -196,8 +413,8 @@ Commands: (xx=param1, yy=param2)
 * 0x28: Unload assets for map `xxyy`
 * 0x2A: Lock level `xx` bucket `yy` (XXX what does this mean?)
 * 0x2B: Unlock level `xx` bucket `yy`
-* 0x2C: `obj2->anim->field_0x00 = 0.1 * xxyy`
-* 0x2D: Show GameText `xxyy`
+* 0x2C: `obj2->state->field_0x00 = 0.1 * xxyy`
+* 0x2D: Show NPC dialogue (GameText `xxyy`)
 * 0x2E: `restructForMovie(0)` (texture refresh)
-* 0x2F: Do something with game timer (xx:unused, yy:seconds)
+* 0x2F: Do something with game timer (xx:unused, yy:seconds) if a certain object is nearby
     *  Does not appear to start a timer

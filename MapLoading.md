@@ -37,13 +37,15 @@ Offset|Type  |Name      |Description
 ------|------|----------|-----------
 000000|s32   |infoOffset|Offset of map info
 000004|s32   |blockTable|Offset of map block list
-000008|s32   |?         |?
-00000C|s32   |?         |?
-000010|s32   |?         |?
-000014|s32   |?         |?
-000018|s32   |?         |?
+000008|s32   |rects1    |rects that somehow define visible regions
+00000C|s32   |rects2    |?
+000010|s32   |rects3    |?
+000014|s32   |rects4    |?
+000018|s32   |listSize  |a FACEFEED header which gives the size to allocate for the romlist
 
 Each field is an offset into MAPS.bin.
+
+- In the kiosk demo version, the romlist is in MAPS.bin following the FACEFEED header. In the final version, it's moved to an external file, with only the FACEFEED header left in MAPS.bin.
 
 ### infoOffset
 Location of a structure defining the basic map geometry:
@@ -91,7 +93,12 @@ In addition to the files in each map's directory, there are also several `modXX.
 
 The list of map resource files includes `BLOCKS.bin` and `BLOCKS.tab`, but the function responsible for loading them ignores those names and loads these files instead.
 
-The .bin file begins with a header:
+The `.tab` file is an array of offsets. If an offset's high byte is 0x10, it's used, and the lower 3 bytes are the offset into the `.bin` file of that block. Otherwise, this entry is empty.
+(XXX the high byte is flags to force loading from one map or the other like with other assets. Still not sure how that works...)
+
+The file `TRKBLK.tab` contains one s16 per map directory. The value here is added to the map's block numbers. For example, ThornTail Hollow is directory `0x0C`, and the 12th value in this table is `0xFD`, so that value is added to the block indices. Indeed, in `swaphol/mod13.tab`, the first 253 entries are empty. This is probably a holdover from an older map system. (TRK here stands for track, according to some debug messages, so perhaps this dates back to Diddy Kong Racing?)
+
+At each of the given offsets in the `.bin` file is a ZLB-compressed structure defining the map geometry. It begins with a header:.
 
 Offset|Type           |Name         |Description
 ------|---------------|-------------|-----------
@@ -130,6 +137,9 @@ Offset|Type           |Name         |Description
 - changing fields 0x4C, 0x50 can cause you to fall through the ground.
 - removing `HITS.bin` doesn't prevent the game from running, but makes you unable to climb ledges.
 
+
+## VOXMAP
+Each map directory contains `VOXMAP.bin` and `VOXMAP.tab`. Their purpose is unknown. Replacing the ones in `swaphol` with those of `warlock`, or removing them entirely, doesn't have any noticeable effect.
 
 
 # Objects
