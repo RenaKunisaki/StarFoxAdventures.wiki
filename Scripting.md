@@ -1,6 +1,6 @@
 Although most object behaviours are hardcoded, this game employs an intricate scripting system. While mainly used for animation, it's capable of manipulating game state, warping the player to other maps, etc.
 
-Reverse engineering this system is complicated by its code being spread across many different functions, and the existence of at least six different instruction sets.
+Reverse engineering this system is complicated by its code being spread across many different functions, and the existence of at least six different instruction sets. Much of this information is inaccurate/incomplete.
 
 # Starting a Sequence
 The game code - usually an object's DLL - passes three parameters to function `0x80080de8` (`ObjSeq_start`; function 0x12 of DLL 0x02):
@@ -165,39 +165,81 @@ State|Fox        |Krystal
 04   |Wide open  |N/A
 05   |Confused   |N/A
 06   |Annoyed    |N/A
+
 (Amethyst mod adds the missing eye states for Krystal)
 
 ### Background Commands (Subcommand 0x0B)
 interpreter: 0x80083710 seqDoSubCmd0B
 
 * s16 param
-* s16 length and op
-    * high 10 bits are len, low 6 are op
+* s16 index (high 10 bits) and op (low 6 bits)
 * param is signed for ops 2 and 3, else unsigned
-* length is part of param somehow except for commands 2 and 3
 * max 20 commands
 
 * 0x01: set curve time to `param` and end script (but not always?)
-* 0x02: Subcommand using `len` as command:
-    * 0x00: Something involving a curve ID
-    * 0x01: Set state.field_60
-    * 0x02: ?
-    * 0x03: `seqGlobal1` = param
-    * 0x04: `seqGlobal2` = param
-    * 0x05: `objSeqBool[state->seqIdx]` = param
-    * 0x06: set a GameBit (specified somewhere else) to (param != 0)
-* 0x03: add param to state.field_60
-* 0x04: reset curve time to where it was at the beginning of this script, and ???, and end script
-    * Function 80084ce4 scans for this command, uses its param as a condition,
-      and returns max(0, offset-10) of the command
-    * The param is set as a condition to be evaluated later
-    * maybe "while" loop?
+    * possibly only if the script has looped?
+    * the game uses 0x0A `if(true)` to loop so this probably isn't simply `goto`
+* 0x02: Subcommand using `index` as command:
+    * 0x00: Enqueue a command on this object (see Player Commands)
+        * state.field_80 = param
+        * state.field_81[state.nCurveIds++] = param
+        * max 10 commands (hmmmm, max 10 events, too...)
+        * interpreter: playerObjScriptFn_802b2da4
+    * 0x01: `state->field_60 = param`
+    * 0x02: do nothing?
+    * 0x03: `seqGlobal1 = param`
+    * 0x04: `seqGlobal2 = param`
+    * 0x05: `objSeqBool[state->seqIdx] = param`
+    * 0x06: set a GameBit (specified somewhere else; `state->field_6A`) to `param != 0`
+* 0x03: `if(index == 0) state->field_60 += param`
+* 0x04: while loop?
+    * reset curve time to where it was at the beginning of this script
+    * ???
+    * end script
+    * Function `80084ce4` scans for this command, uses its param as a condition,
+      and returns `max(0, offset-10)` of the command
+    * `index` is set as a condition code to be evaluated later
 * 0x05: end script?
 * 0x06: Subcommand 6 (see below)
-* 0x07: something with finding an object and/or running an animation
-* 0x08: search for something
-* 0x09: do nothing?
-* 0x0A: evaluate condition `param`
+    * index = opcode, param = param (truncated to u8)
+* 0x07: some sort of inter-object communication
+    * `index` is used as an index into a constant table:
+        * 0, 0, 0, 0,  0, 0, 0, 0,
+        * 0, 0, 2, 2,  0, 0, 0, 1,
+        * 1, 1, 1, 1,  1, 0, 0, 0,
+    * 0: related to "got new item" animation
+    * 1: related to finding an object
+    * 2: related to finding a nearby object
+    * all three functions can produce the message `objmsg (%x): overflow in object%d defno=%d FROM: defno %d`
+* 0x08: set event type `index` to jump to label `param`
+    * Event types:
+    * 0x12: A pressed
+    * 0x13: B pressed
+    * 0x1A: Talking to NPC
+    * else: `state->testEvent(target, this) != 0`
+        * or only 0x1B?
+    * executing an event will jump to the label assigned to it and clear all event labels.
+* 0x09: define label `param`
+* 0x0A: evaluate condition `index`; if true, goto label `param`
+
+#### Example
+
+Script for talking to an NPC:
+(XXX these times are all wrong)
+
+Time|Command|Remark
+----|-------|------
+0000|00 SetCurvePos  0000 | start position
+0000|FF SetCurveLen  0109 | end position
+0028|03 AnimCmd03    0000 | animate the NPC
+000A|0B QueueActions 0001: 02 EnqueuePlayerCmd 00 001A | Make player look at NPC
+0001|0B QueueActions 0001: 09 Label 0000 | Define label 0000
+0059|0B QueueActions 0001: 08 SetEvent(Talking to NPC) 1A 0001 | When finished talking, jump to label 0001
+006E|0B QueueActions 0001: 0A If(True) Goto 0000 | Jump to label 0000 - wait until finished talking
+0005|0B QueueActions 0001: 09 Label 0001 | Define label 0001 - jump here when finished talking
+000A|0B QueueActions 0001: 02 EnqueuePlayerCmd 00 0001 | Put player back to normal
+0000|0B QueueActions 0001: 06 End
+
 
 #### Condition codes
 * interpreter: (80083bf0 seqEvalCondition)
@@ -221,9 +263,59 @@ interpreter: 0x80083710 seqDoSubCmd0B
 * 0x11: seqGlobal3 == 0
 * if result is false, skip next command
 
+
+#### Player Commands
+* interpreter: playerObjScriptFn_802b2da4
+    - set as field_0xFC of the player object when it's created. called when talking to NPCs, beginning of ship battle
+* these commands are set by Subcommand 0x0B of a curve action
+* maximum 10 commands enqueued per object
+* each command is one byte, no params
+
+* 0x01: related to using items
+* 0x02: change camera focus, play music
+* 0x03: Start riding an object
+* 0x04: related to riding objects
+* 0x06: set player state to 0x17 (unknown)
+* 0x07: set player state to 0x3E (does nothing)
+* 0x08: set player state to 0x01 (idle)
+* 0x0A: pull out staff
+* 0x0B: related to riding objects
+* 0x0D: start a sequence
+* 0x0F: something with hit detection
+* 0x10: do hit detection with an object within 400 units of the player
+* 0x12: set player state flags_360 | 0x00008000
+* 0x13: load UI DLL 0x16
+* 0x14: set player state flags_360 | 0x00040000
+* 0x15: clear player state flags_360 | 0x00040000
+* 0x16: set player state flags_360 | 0x00020000
+* 0x17: make player jump or throw or something
+* 0x18: put away staff
+* 0x19: gplayGotoRestartPoint
+* 0x1A: show some NPC dialogue and/or look at the speaking NPC
+* 0x1C: toggle staff (put away/take out)
+* 0x1D: set player state to 0x01 (idle) and throw held object
+* 0x1E: set player state to 0x1A (unknown)
+* 0x1F: something with player
+* 0x20: something with player
+* 0x21: make player's tail start flicking
+* 0x22: reset player's tail to normal behaviour
+* 0x25: toggle bit player state_8D8 | 1
+* 0x26: toggle bit player state_8D8 | 2
+* 0x27: do something to the HUD
+* 0x28: do something with the map cell of an object
+* 0x29: do something to the HUD (opposite of 0x27)
+* 0x2A: do something with envfxact depending if warlock act number is 7 or not
+* 0x2B: clear flag 4 of object's shadow
+* 0x2C: set flag 4 of object's shadow
+* 0x2D: enable spirit vision filter
+* 0x2E: disable spirit vision filter
+* 0x31: set viewfinder zoom to 50
+* 0x32: reset viewfinder zoom
+
+
 #### Subcommand 6
-* low byte: op, high byte: param
 * interpreter: objSeqActionFn_80082e7c
+    * low byte: op, high byte: param
 
 * 0x00: End script
 * 0x02: Get Curve
