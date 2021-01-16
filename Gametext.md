@@ -57,10 +57,22 @@ typedef struct {
 
 Within the messages, some control codes are supported:
 
-* 0xEE aa bb cc dd: ???
-* 0xEF 0xA3 0xB4 aa bb: Set style - used for area names, "no controller" message
+* 0xEE 0x80 0x80 nn nn: unknown, but nnnn = the sequence ID used to show this text
+* 0xEE 0x80 0x98 aa bb cc dd ee ff: unknown
+    * seems to be used only by sequence texts. probably related to timing.
+    * ccdd, eeff look like time and length/speed?
+    * aabb is 0000 or 0001
+    * general pattern is ccdd increases with each phrase unless aabb=1
+    * these aren't curve times, though; unless they're in seconds?
+* 0xEE aa bb cc dd: unknown
+* 0xEF 0xA3 0xB4 aa bb: Set scale to aabb (0x0100 = normal)
 * 0xEF 0xA3 0xB7 aa bb: Switch font texture - used to display buttons and faces
     * 2: buttons, 4: default, 5: faces (XXX where are these numbers?)
+* 0xEF 0xA3 0xB8: set justification to left
+* 0xEF 0xA3 0xB9: set justification to right
+* 0xEF 0xA3 0xBA: set justification to center
+* 0xEF 0xA3 0xBB: set justification to full
+* 0xEF 0xA3 0xBF rr gg bb aa RR GG BB AA: set text color to rrggbbaa, shadow color to RRGGBBAA
 
 These resemble UTF-8 private use characters, but the strings don't have to be valid UTF-8; eg the parameter bytes can be zero.
 
@@ -77,3 +89,10 @@ The following might only be supported for debug messages:
 * only 0xB1 is used.
 
 There's also `GAMETEXT.bin` and `GAMETEXT.tab` in the disc root which seem to be unused and are in an older format, containing some unused dialogue.
+
+# Sequences
+Under `gametext/Sequences/` is GameText files used by [sequences](Scripting). These are in the same format as the others, except that some additional information is present before the actual strings. (The offsets still point directly to the strings, so parsing works the same as the other files.) This information contains, among other things, the string's length in bytes.
+
+Each file's name is an ID number (in decimal) and a language, eg `4_English.bin`. At 0x802c8860 (US v1.0) is a lookup table that translates a sequence ID to a text ID and file ID.
+* If the file ID is 0x29, the text ID is the number in the filename.
+* Otherwise, ???
