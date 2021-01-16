@@ -130,10 +130,10 @@ Commands:
 * 0x07: Toggle whether the Y coordinate is animated.
 * 0x09: Set the curve time position to `param` after this script finishes.
 * 0x0A: ?
-* 0x0B: Enqueue some [background commands](Scripting#SubCommand 0x0B) (param=number of commands).
+* 0x0B: Enqueue some [background commands](Scripting#subcommand-0x0b) (param=number of commands).
     * These commands are run in the background from the game's main loop.
 * 0x0C: ?
-* 0x0D: Enqueue a different [background command](Scripting#SubCommand 0x0D). High 4 bits of `param` are command, low 12 are parameter.
+* 0x0D: Enqueue a different [background command](Scripting#subcommand-0x0d). High 4 bits of `param` are command, low 12 are parameter.
 * 0x0E: Show NPC dialogue (GameText `param`) and wait for the player to advance through it.
     * Each 'phrase' of the GameText is one line, which stays visible until the player presses A. Long lines will wrap around, but only one line fits on the screen, so this isn't useful.
 * 0x0F: Do some weird shit with sounds.
@@ -216,7 +216,7 @@ interpreter: 0x80083710 seqDoSubCmd0B
 * 0x05: end script
 * 0x06: Subcommand 6 (see below)
     * index = opcode, param = param (truncated to u8)
-* 0x07: send a [message](Objects#Message Queue) to an object
+* 0x07: send a [message](Objects#message-queue) to an object
     * `index` is used as an index into a message table (see below). The message parameter is the object executing the command.
 * 0x08: set event type `index` to jump to label `param`
     * Event types:
