@@ -130,7 +130,7 @@ Commands:
 * 0x07: Toggle whether the Y coordinate is animated.
 * 0x09: Set the curve time position to `param` after this script finishes.
 * 0x0A: ?
-* 0x0B: Enqueue some [background commands](Scripting#subcommand-0x0b) (param=number of commands).
+* 0x0B: Enqueue some [background commands](Scripting#background-commands-subcommand-0x0b) (param=number of commands).
     * These commands are run in the background from the game's main loop.
 * 0x0C: ?
 * 0x0D: Enqueue a different [background command](Scripting#subcommand-0x0d). High 4 bits of `param` are command, low 12 are parameter.
