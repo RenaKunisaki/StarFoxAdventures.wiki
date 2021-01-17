@@ -56,7 +56,7 @@ After the actions is an array of control points in the format:
 
 The low two bits of the `typeAndScale` field define the point type, which tells how it's interpolated. (Type 3 is invalid, but behaves the same as type 2.) Refer to `AnimCurve.js` for the interpolation algorithm.
 
-The high 6 bits, divided by 16 (ie `(flags >> 2) / 16`), are used as a scale for type 0, and ignored for other types.
+The high 6 bits, divided by 16 (ie `(typeAndScale >> 2) / 16`), are used as a scale for type 0, and ignored for other types.
 
 The game outputs the message `<objLoadAnimdata>  Warning ACRomTab is NULL` if nActions = 0 or if the sequence doesn't begin with `SEQA` or `SEQB`; ACRomTab is presumed to stand for Animation Curve ROM Table.
 
@@ -124,6 +124,7 @@ Commands:
     * Only low byte of param is used.
     * if param < 0xF, a different index is used (2 instead of 0)
     * param - 1 is passed to an animation function as the 'start' or 'end' param (unsure which)
+    * seems related to mouth movements
 * 0x05: ?
 * 0x06: Play sound `param & 0x0FFF`, emanating from current object.
     * if `param >> 12 == 0xF` the sound ID is also saved. probably this means something like "until stopped"
