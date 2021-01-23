@@ -63,11 +63,15 @@ Within the messages, some control codes are supported:
     * ccdd, eeff look like time and length/speed?
     * aabb is 0000 or 0001
     * general pattern is ccdd increases with each phrase unless aabb=1
+        * could be that aabbccdd is all one value but that would mean oddly huge jumps
     * these aren't curve times, though; unless they're in seconds?
+    * some texts have all params 0 at the beginning, so not likely a length unless 0 has special meaning
 * 0xEE aa bb cc dd: unknown
-* 0xEF 0xA3 0xB4 aa bb: Set scale to aabb (0x0100 = normal)
+    * are there any others besides the ones above?
+* 0xEF 0xA3 0xB4 aa bb: Set scale to aabb (0x0100 = normal, 0x0200 = double)
 * 0xEF 0xA3 0xB7 aa bb: Switch font texture - used to display buttons and faces
-    * 2: buttons, 4: default, 5: faces (XXX where are these numbers?)
+    * aabb=which texture: 2: buttons, 4: default, 5: faces
+    * the icon/face textures are arranged such that the corresponding character matches. eg 'C' in the icon font is the C stick icon, 'J' is the joystick icon; 'T' in the faces font is Tricky...
 * 0xEF 0xA3 0xB8: set justification to left
 * 0xEF 0xA3 0xB9: set justification to right
 * 0xEF 0xA3 0xBA: set justification to center

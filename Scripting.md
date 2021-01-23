@@ -7,15 +7,13 @@ Reverse engineering this system is complicated by its code being spread across m
 # What Still Needs Figuring Out
 - why is sequence 0x009F (Player_TalkToNpc) not in swaphol?
 - remaining object-specific commands
-- why do some sequences have a single value for some attributes?
-- why do some sequences have way too many attribute curves?
 
 # Starting a Sequence
 The game code - usually an object's DLL - passes three parameters to function `0x80080de8` (`ObjSeq_start`; function 0x12 of DLL 0x02):
 * The object itself (`ObjInstance*`)
 * A sequence number
 * A set of flags (XXX what are these for?)
-    * they might be used to tell whether each object in the OBJSEQ list is used?
+    * They control whether each object in the sequence list will be used, but why? Seems like this is always 0xFFFFFFFF anyway.
 
 (often, but not always, this sequence number comes from field 0x18 (s16) of the ObjDef.)
 
@@ -25,8 +23,10 @@ The sequence ID is used in at least four ways:
 
 1. Used to look up a GameText (passed to `0x8001bbd8 gameTextLoadTaskText`)
     * function `0x80015d70` looks up the sequence ID in a table at `0x802c8860`
-2. Used to look up a curve in ANIMCURV
-3. Used to look up a sequence in OBJSEQ
+    * if a text is found, it's displayed while the sequence runs
+2. Used to look up a curve in [ANIMCURV](Scripting#animcurv)
+3. Used to look up a sequence in [OBJSEQ](Scripting#objseq)
+    - The list found here is also used to start additional sequences
 4. Used to look up an audio stream
 
 
@@ -35,7 +35,9 @@ This system is primarily used to control animations using sets of curves.
 
 The sequence ID from the `ObjectFileStruct` is used to look up a curve:
 - If the ID is negative, its absolute value is the curve ID
-- Otherwise, it's used as an index into `OBJSEQ2C.tab` ("Object Sequence to Curve") to look up the curve ID.
+- Otherwise, it's used as an index into `OBJSEQ2C.tab` ("Object Sequence to Curve") to look up the curve ID as follows:
+    - Look up entry `(ID & 0x7FF0) >> 4` in `OBJSEQ2C.tab`
+    - Add `ID & 0xF` to the result
 
 The curve ID is then used as an index into `ANIMCURV.tab` to obtain the offset of an entry in `ANIMCURV.bin`. These entries begin with a header:
 
@@ -54,7 +56,7 @@ After the actions is an array of control points in the format:
 * u8 field;
 * s16 position; //X coordinate
 
-The low two bits of the `typeAndScale` field define the point type, which tells how it's interpolated. (Type 3 is invalid, but behaves the same as type 2.) Refer to `AnimCurve.js` for the interpolation algorithm.
+The low two bits of the `typeAndScale` field define the point type, which tells how it's interpolated. (Type 3 is invalid, but behaves the same as type 2.) Refer to [AnimCurve.js](https://github.com/RenaKunisaki/StarFoxAdventures/blob/master/data/r/js/AnimCurve.js) for the interpolation algorithm.
 
 The high 6 bits, divided by 16 (ie `(typeAndScale >> 2) / 16`), are used as a scale for type 0, and ignored for other types.
 
@@ -110,8 +112,9 @@ This means the attributes' points must be ordered - first the points for attribu
 The sequence actions list is a script used to control the curve animation further and trigger events at certain points along the curve.
 
 Commands:
-* 0x00: Set curve time position to `param`.
-    * If less than current time, stop here.
+* 0x00: Wait until curve time >= `param`.
+    * If less than current time, wait until next frame.
+    * Most scripts begin with this command with param 0, presumably just to set the start time.
 * 0x01: Relates to camera animation.
 * 0x02: Play animation. (Affects object currently running the sequence.)
     * `param & 0xFFF`: anim ID.
@@ -120,6 +123,7 @@ Commands:
 * 0x03: Toggle whether the target object is attached to this one.
     * When attached, it will copy this object's transformation matrix every frame.
     * Param 0x1C (s16) of this object's ObjDef specifies the target object: 0=None, 1=Player, 2=Tricky, else=?
+    * This also activates the letterbox mode.
 * 0x04: Relates to models.
     * Only low byte of param is used.
     * if param < 0xF, a different index is used (2 instead of 0)
@@ -131,7 +135,7 @@ Commands:
 * 0x07: Toggle whether the Y coordinate is animated.
 * 0x09: Set the curve time position to `param` after this script finishes.
 * 0x0A: ?
-* 0x0B: Enqueue some [background commands](Scripting#background-commands-subcommand-0x0b) (param=number of commands).
+* 0x0B: Enqueue some [background commands](Scripting#background-commands-subcommand-0x0b) (param+1=number of commands).
     * These commands are run in the background from the game's main loop.
 * 0x0C: ?
 * 0x0D: Enqueue a different [background command](Scripting#subcommand-0x0d). High 4 bits of `param` are command, low 12 are parameter.
@@ -497,7 +501,7 @@ UniqueID|Flags|ObjDef|ObjType
     * 0xFFFF: Override
     * 0xFFFE: AnimCamera
 
-In this case, three objects are spawned: Override (controlling player), AnimCamera, and Override (controlling ball). Parameter 0x18 (s16) of the ObJDef for the Override holds the sequence ID, which will eventually be passed to `ObjSeq_start`. (XXX where? isn't it the other way around?)
+In this case, three objects are spawned: Override (controlling player), AnimCamera, and Override (controlling ball). Parameter 0x18 (s16) of the ObJDef for the Override holds the sequence ID, which will eventually be passed to `ObjSeq_start` to start additional sequences.
 
 Flags:
 * 0x0001: Don't let the object move
@@ -515,6 +519,14 @@ Flags:
 * 0x8000: Sets bytes 0x20, 0x21 of ObjDef struct of newly created object (no idea what these do)
     * set at runtime if ObjDef is 0xFFFF
 
+In addition, each entry in this list may start another sequence. The new sequence ID is calculated as:
+`ID = ((thisID & 0x07FF) << 4) | 0x8000 | (idx & 0xF)`
+where `thisID` is the ID of this sequence, `idx` is the index of the list item, and `ID` is the resulting sequence ID.
+
+eg sequence 0x180 will also start sequence IDs 0x9800, 0x9801, 0x9802...
+
+
+## Example
 
 eg for Fox, the sequence list is:
 ```
