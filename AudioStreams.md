@@ -25,7 +25,7 @@ MC   |Magic Cave? or Maze Cave?
 MMP  |Moon Mountain Pass
 OFP  |Ocean Force Point
 SK   |ShopKeeper
-SSH  |WarpStone
+SSH  |WarpStone ("SwapStone Hollow"?)
 SSS  |
 SW   |SnowHorn Wastes
 TOSKL|Test of Skill?

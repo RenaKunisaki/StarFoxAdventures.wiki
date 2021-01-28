@@ -6,7 +6,9 @@ Reverse engineering this system is complicated by its code being spread across m
 
 # What Still Needs Figuring Out
 - why is sequence 0x009F (Player_TalkToNpc) not in swaphol?
+    - check again now that we rewrote the interpreter
 - remaining object-specific commands
+- sometimes command 0 (WaitUntil) has a nonzero Time field... why?
 
 # Starting a Sequence
 The game code - usually an object's DLL - passes three parameters to function `0x80080de8` (`ObjSeq_start`; function 0x12 of DLL 0x02):
@@ -29,6 +31,8 @@ The sequence ID is used in at least four ways:
     - The list found here is also used to start additional sequences
 4. Used to look up an audio stream
 
+# Overview
+![Flow Chart](SFA Sequence Exec.png)
 
 # ANIMCURV
 This system is primarily used to control animations using sets of curves.
@@ -85,9 +89,9 @@ The field ID is used to assign each curve to an attribute: (pseuducode)
     }
 ```
 This means the attributes' points must be ordered - first the points for attribute 0, then for attribute 1, and so on.
-* 0x00: unknown rotation, Z axis (possibly camera?)
-* 0x01: unknown rotation, X axis
-* 0x02: unknown rotation, Y axis
+* 0x00: Head rotation, Z axis
+* 0x01: Head rotation, X axis
+* 0x02: Head rotation, Y axis
 * 0x03: Opacity
 * 0x04: Time of day (unused)[^1]
 * 0x05: Scale
@@ -99,13 +103,15 @@ This means the attributes' points must be ordered - first the points for attribu
 * 0x0B: Object's position, Z axis
 * 0x0C: Object's position, Y axis (XXX X/Y swapped?)
 * 0x0D: Object's position, X axis
-* 0x0E: Unknown
+* 0x0E: Camera FOV
 * 0x0F: Eye X rotation (left/right)
 * 0x10: Eye Y rotation (up/down)
-* 0x11: Unknown rotation, X axis
+* 0x11: Mouth open (X rotation)
 * 0x12: Unknown sound-related variable
 
 [^1]: This curve's value is passed to a function which normally receives the in-game time of day, but does nothing.
+
+(XXX what happens for attributes that don't apply? eg FOV on a non-camera, or head rotation on an object with no head?)
 
 
 ## Actions
@@ -519,11 +525,11 @@ Flags:
 * 0x8000: Sets bytes 0x20, 0x21 of ObjDef struct of newly created object (no idea what these do)
     * set at runtime if ObjDef is 0xFFFF
 
-In addition, each entry in this list may start another sequence. The new sequence ID is calculated as:
+For each item in this list, another sequence is started. This sequence's ID is calculated as:
 `ID = ((thisID & 0x07FF) << 4) | 0x8000 | (idx & 0xF)`
-where `thisID` is the ID of this sequence, `idx` is the index of the list item, and `ID` is the resulting sequence ID.
+where `thisID` is the ID of this sequence, `idx` is the **1-based** index of the list item, and `ID` is the resulting sequence ID.
 
-eg sequence 0x180 will also start sequence IDs 0x9800, 0x9801, 0x9802...
+eg for the sequence 0x180, this formula will produce IDs 0x9801, 0x9802, 0x9803... These are passed to function `ObjSeq_objLoadAnimdata` (0x8008224c) which starts additional sequences. Since the high bits of these IDs are set, they're translated using `OBJSEQ2C` as described in the AnimCurv section. Note that `(0x0180 << 4) | 0x8000 == 0x9800`, so this loads up to 15 curves listed after the initial one. (eg 0x180 maps to cuvre ID 0x60E, so this will load curves 0x60F, 0x610...)
 
 
 ## Example

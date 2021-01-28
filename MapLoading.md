@@ -38,14 +38,14 @@ Offset|Type  |Name      |Description
 000000|s32   |infoOffset|Offset of map info
 000004|s32   |blockTable|Offset of map block list
 000008|s32   |rects1    |rects that somehow define visible regions
-00000C|s32   |rects2    |?
-000010|s32   |rects3    |?
-000014|s32   |rects4    |?
+00000C|s32   |rects2    |more rects
+000010|s32   |rects3    |more rects
+000014|s32   |rects4    |more rects
 000018|s32   |listSize  |a FACEFEED header which gives the size to allocate for the romlist
 
 Each field is an offset into MAPS.bin.
 
-- In the kiosk demo version, the romlist is in MAPS.bin following the FACEFEED header. In the final version, it's moved to an external file, with only the FACEFEED header left in MAPS.bin.
+- In the kiosk demo version, the romlist is in MAPS.bin following the FACEFEED header. In the final version, it's moved to an external file, with only the FACEFEED header left in MAPS.bin. The header's uncompressed size tells the game how much memory to allocate before it loads the file.
 
 ### infoOffset
 Location of a structure defining the basic map geometry:
@@ -70,8 +70,6 @@ Each entry is 32 bits: `?mmmmmmm sssssss? ???????? ????????`
 If `m` is 0xFF, the cell is empty. Otherwise, it's used as the index into the directory table to locate the [modXX](MapLoading#modxxzlbbin-and-modxxtab) file for this block.
 
 `s` is somehow used to select a sub-block from within the `modXX` file. eg if m=1, s=2, the block name is `mod1.2`.
-
-XXX there can be FACEFEED entries here, but they aren't compressed!?
 
 
 ## modXX.zlb.bin and modXX.tab
@@ -150,9 +148,11 @@ Each map has a [romlist file](Romlist) used to define the objects found on the m
 
 
 ## OBJINDEX.bin
-An array of one s16 per object ID. This maps the IDs given in `romlist` files to indices into `OBJECTS.bin`. The purpose of this mapping is unknown. Many entries map to `-1`.
+An array of one s16 per object ID. This maps the IDs given in `romlist` files to indices into `OBJECTS.bin`. Unused entries map to `-1`.
 
-A `romlist` can use negative object IDs to bypass this mapping. (This is not a bug; the game explicitly checks for this case.)
+A `romlist` can use negative object IDs to bypass this mapping. (This is not a bug; the game explicitly checks for this case. This applies to most such index mapping, not only objects.)
+
+It's not clear why this mapping is done. It makes sense for other assets such as models, where each map has its own copy (the mapping tells which asset ID is at which entry in the map's file); perhaps at one time, each map had a copy of `OBJECTS.bin` as well?
 
 
 ## MODELIND.bin
@@ -164,7 +164,7 @@ This file contains the name, type, and some unknown parameters for each map.
 
 Offset|Type    |Name |Note
 ------|--------|-----|----
-000000|char[28]|name |Null-padded but not terminated
+000000|char[28]|name |Null-padded but not terminated; unused
 00001C|u8      |type |Map type
 00001D|u8      |?    |Always 6
 00001E|u16     |?    |

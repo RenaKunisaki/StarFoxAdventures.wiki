@@ -52,10 +52,10 @@ Offset|Type  |Name       |Description
 000002|u8    |baseVolume |
 000003|u8    |volumeRand |volume = rand(baseVolume - volumeRand, baseVolume + volumeRand)
 000004|u8    |basePan    |127=center
-000005|u8    |panRand    |never used
+000005|u8    |panRand    |never used, works same as volumeRand
 000006|u16	 |?          |
 000008|u16   |range      |how far from source object to silence
-00000a|u16[6]|fxIds      |actual sound to play (not same as id)
+00000a|u16[6]|fxIds      |actual sound to play (not same as id) (XXX are these the IDs in starfox.h.bak?)
 000016|u8[6] |fxChance   |chance to pick each sound
 00001c|ushort|randMax    |sum of fxChance
 00001e|u8    |?          |maybe queue slot? high 4bits are idx into sfxTable_803db248

@@ -58,14 +58,17 @@ typedef struct {
 Within the messages, some control codes are supported:
 
 * 0xEE 0x80 0x80 nn nn: unknown, but nnnn = the sequence ID used to show this text
-* 0xEE 0x80 0x98 aa bb cc dd ee ff: unknown
+    * Changing it doesn't seem to have any effect
+* 0xEE 0x80 0x98 aaaa bbbb cccc: set timing for text displayed in a sequence
     * seems to be used only by sequence texts. probably related to timing.
-    * ccdd, eeff look like time and length/speed?
-    * aabb is 0000 or 0001
-    * general pattern is ccdd increases with each phrase unless aabb=1
-        * could be that aabbccdd is all one value but that would mean oddly huge jumps
-    * these aren't curve times, though; unless they're in seconds?
+    * aaaa: unknown, usually 0, sometimes 1
+        * setting it to 1 prevents the text from appearing
+    * bbbb: when to display - number of seconds(?) from beginning of sequence
+    * cccc: how fast to appear?
+    * general pattern is bbbb increases with each phrase unless aaaa=1
     * some texts have all params 0 at the beginning, so not likely a length unless 0 has special meaning
+    * the text stays until replaced by another; the game removes texts by replacing them with a single space
+        * sequences also begin with a single-space text with all params set to 0
 * 0xEE aa bb cc dd: unknown
     * are there any others besides the ones above?
 * 0xEF 0xA3 0xB4 aa bb: Set scale to aabb (0x0100 = normal, 0x0200 = double)

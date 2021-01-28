@@ -148,6 +148,7 @@ While message IDs are always treated as an opaque u32, they appear to be compose
 ### Category 0x0007: Collectibles
 * 0007 000A: related to collectibles; triggers "got new item" anim on player
     * sent from fuel cell to player
+    * sent from magic gem to player if they've never picked one up before
     * param: unknown pointer
 * 0007 000B: sent to a collectible when it's picked up; no parameter.
     * Triggers the actual collectible action. eg when sent to a Scarab, plays the sound effect and adds to the player's money.
