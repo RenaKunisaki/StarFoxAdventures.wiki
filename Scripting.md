@@ -516,6 +516,8 @@ Flags:
 * 0x0008: Disable animation of one of the curves
 * 0x0010: Related to camera
 * 0x0020: Enable the use of sound commands in the sequence
+    * Setting this doesn't always mean sound commands will work...
+    * It looks like you can't play any sound effect while an audio stream is playing.
 * 0x0040: Disable the gamepad
 * 0x0080: Keep this object stuck to the camera
 * 0x0F00: Mask for camera focus index
