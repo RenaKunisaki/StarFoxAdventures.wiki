@@ -32,8 +32,8 @@ The sequence ID is used in at least four ways:
 4. Used to look up an audio stream
 
 # Overview
-![Flow Chart](SFA Sequence Exec.png)
-Or click [here](SFA Sequence Exec.png) if Github is being too much of a butt to display it.
+![Flow Chart](SFA%20Sequence%20Exec.png)
+Or click [here](SFA%20Sequence%20Exec.png) if Github is being too much of a butt to display it.
 
 # ANIMCURV
 This system is primarily used to control animations using sets of curves.
