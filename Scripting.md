@@ -33,6 +33,7 @@ The sequence ID is used in at least four ways:
 
 # Overview
 ![Flow Chart](SFA Sequence Exec.png)
+Or click [here](SFA Sequence Exec.png) if Github is being too much of a butt to display it.
 
 # ANIMCURV
 This system is primarily used to control animations using sets of curves.
@@ -562,6 +563,7 @@ ObjDef #0x4C8 `Override` is an invisible control object used as a "host" for a s
 
 # Romlist
 Some objects have a script beginning at field 0x18 of their [Romlist entry](Romlist) (aka ObjDef). (XXX which?)
+- TrigPln is one
 
 There appears to be a maximum of 8 entries per object.
 
@@ -655,6 +657,6 @@ Commands: (xx=param1, yy=param2)
 * 0x2B: Unlock level `xx` bucket `yy`
 * 0x2C: `obj2->state->field_0x00 = 0.1 * xxyy`
 * 0x2D: Show NPC dialogue (GameText `xxyy`)
-* 0x2E: `restructForMovie(0)` (texture refresh)
+* 0x2E: Defrag textures
 * 0x2F: Do something with game timer (xx:unused, yy:seconds) if a certain object is nearby
     *  Does not appear to start a timer
