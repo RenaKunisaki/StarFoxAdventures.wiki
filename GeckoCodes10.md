@@ -43,7 +43,7 @@ E2000002 80000000
 #### Finish Instantly
 (by Rena)
 ```
-043e70e8 44098000
+043E70E8 44098000
 ```
 (use with Always Have 10 Gold Rings)
 
