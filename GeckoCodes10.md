@@ -33,6 +33,20 @@ E2000002 80000000
 ```
 (applies to mushrooms, bomb plants, etc as well; you will not be able to detonate bomb plants)
 
+### Arwing Levels
+#### Always Have 10 Gold Rings
+(by Rena)
+```
+0422D518 3860000A
+```
+
+#### Finish Instantly
+(by Rena)
+```
+043e70e8 44098000
+```
+(use with Always Have 10 Gold Rings)
+
 ## Visual Tweaks
 ### Fur Effect Always On
 (by retroben)
@@ -332,6 +346,7 @@ default is `42700000`, meaning 60.0
 0231B530 00000096 Open Portal spell
 0231B540 00000096 Staff Booster spell
 ```
+(all except fuel cells are necessary at some point in the game)
 
 ### Faster Snow Bikes
 (by Rena)
@@ -359,6 +374,7 @@ default is `42700000`, meaning 60.0
 0407EEF4 60000000
 ```
 (this lets you load a hacked save file)
+
 
 ## Silly Things
 ### Always On Fire
