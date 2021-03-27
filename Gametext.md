@@ -81,6 +81,22 @@ This section contains multiple texture graphics, which are referenced by the cha
 The distance from the beginning of one texture to the beginning of the next is given by:
 `length = (((width * height * pixFmt) >> 4) * 2) + 4`
 
+The texture format is mapped: 2 => 0, 1 => 5; the result is a standard GameCube texture format ID:
+
+Fmt|Name
+---|-----
+00 |I4      
+01 |I8      
+02 |IA4     
+03 |IA8     
+04 |RGB565  
+05 |RGB5A3  
+06 |RGBA32  
+08 |C4      
+09 |C8      
+0A |C14X2   
+0E |BC1     
+
 # Control Codes
 Within the messages, some control codes are supported:
 
