@@ -10,6 +10,7 @@ Tbl|Offset  |Size|Note
 Table 0 is temporary (offset is a RAM address); the other three are saved (offset is within the save file).
 
 The difference between the three non-temporary tables seems arbitrary. Table 1 contains most of the map act values; table 2 contains most item and progression states; table 3 is very small and mostly contains object group states. Many different types of value are spread across all three, though.
+- Table 3 is excluded from being backed up when making certain respawn points.
 
 "Size" is number of bytes. Each "bit" (as the game calls them) is a variable number of (binary) bits wide (1 to 32) packed in the table.
 
@@ -69,7 +70,7 @@ values are in hex.
 
 Bits 0x95 and 0x96 are overridden in the function that checks bits, ignoring the actual values shown here.
 
-The full table is too large for the wiki, so only known entries are shown. Refer to `notes/gamebits/gamebits.txt` in the main repository for the full list.
+The full table is too large for the wiki, so only known entries are shown. Refer to `data/U0/gamebits.xml` in the main repository for the full list.
 
 # Table 0 (temporary)
 Bit#|Name                    |HT|H|MaxValue|NewGame |Chapter2|Chapter3|Chapter4|Chapter5|EndGame |Note
