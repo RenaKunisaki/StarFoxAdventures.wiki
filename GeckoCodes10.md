@@ -27,6 +27,13 @@ E2000002 80000000
 041C4AB4 60000000
 ```
 
+### Easier Test of Fear
+(by Rena)
+```
+023DBA58 0000FFFF
+```
+(makes the meter much bigger; also affects LightFoot Village tied-up event)
+
 ### Enemies Always Frozen
 ```
 0402B048 38600001
@@ -63,16 +70,6 @@ E2000002 80000000
 ```
 040414E0 2C001312
 ```
-
-### Increase LoD Range
-(by retroben)
-```
-423428F8 00544330
-```
-
-Makes lighting stronger in good and bad ways while preventing loss of fur effects so easily such as when at a large distance in a semi-cutscene moment in which the effect isn't being used normally.
-
-(XXX this code is wrong. 42 isn't a code type that does anything on its own as either Gecko or Action Replay code. 803428F8 is the pointer to the player object.)
 
 ### Ice Mountain Bike Tricky
 (by retroben)

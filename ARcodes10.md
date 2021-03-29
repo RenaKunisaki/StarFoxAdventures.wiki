@@ -25,3 +25,12 @@
 ```
 043A31D4 FFFFFFFF
 ```
+
+## Visual Tweaks
+### Increase LoD Range
+(by retroben)
+```
+423428F8 00544330
+```
+
+Makes lighting stronger in good and bad ways while preventing loss of fur effects so easily such as when at a large distance in a semi-cutscene moment in which the effect isn't being used normally.

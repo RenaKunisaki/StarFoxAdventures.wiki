@@ -79,6 +79,7 @@ This block begins with its length as a u32, and seems to be just filled with `0x
 This section contains multiple texture graphics, which are referenced by the character data.
 
 The distance from the beginning of one texture to the beginning of the next is given by:
+
 `length = (((width * height * pixFmt) >> 4) * 2) + 4`
 
 The texture format is mapped: 2 => 0, 1 => 5; the result is a standard GameCube texture format ID:
