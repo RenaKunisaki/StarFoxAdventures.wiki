@@ -63,13 +63,17 @@ The origin is used when placing this map on the global grid. For example if a ma
 ### blockTable
 Location of the list of blocks that make up this map.
 
-Each entry is 32 bits: `?mmmmmmm sssssss? ???????? ????????`
-- m: mod index
-- s: submod index
+Each entry is 32 bits:
+```
+unk1  = block >> 31;
+mod   = (block >> 23) & 0xFF; //mod index
+sub   = (block >> 17) & 0x3F; //submod index
+unk2  = block & 0x1FF;
+```
 
-If `m` is 0xFF, the cell is empty. Otherwise, it's used as the index into the directory table to locate the [modXX](MapLoading#modxxzlbbin-and-modxxtab) file for this block.
+If `mod` is 0xFF, the cell is empty. Otherwise, it's used as the index into the directory table to locate the [modXX](MapLoading#modxxzlbbin-and-modxxtab) file for this block.
 
-`s` is somehow used to select a sub-block from within the `modXX` file. eg if m=1, s=2, the block name is `mod1.2`.
+`sub` is somehow used to select a sub-block from within the `modXX` file. eg if mod=1, sub=2, the block name is `mod1.2`.
 
 
 ## modXX.zlb.bin and modXX.tab
