@@ -16,7 +16,7 @@ MODELS.bin    |MODELS.tab  |[Character models](Models)
 OBJSEQ.bin    |OBJSEQ.tab  |[Object sequences](Scripting#OBJSEQ)
 TEX0.bin      |TEX0.tab    |[Textures](Textures), eg environment
 TEX1.bin      |TEX1.tab    |[Textures](Textures), eg characters
-VOXMAP.bin    |VOXMAP.tab  |ZLB archives; related to map? (voxel?)
+VOXMAP.bin    |VOXMAP.tab  |Voxel data, relates to camera
 
 Each of these names are also present in the disc root. Not sure if they're used.
 Not every `modXX.zlb.bin` has a corresponding `modXX.tab` in the root.
@@ -33,10 +33,10 @@ CAMACTIO.bin|    2048|(none)      |       -|Defines camera movements
 ENVFXACT.bin|   98304|(none)      |       -|Defines fog, etc
 globalma.bin|     768|(none)      |       -|Defines the global coordinates of each map
 HITS.bin    |  392544|HITS.tab    |    6400|related to map hit detection
-MAPINFO.bin |    3744|(none)      |       -|name, type, params for each map - [Map List](MapList)
+MAPINFO.bin |    3744|(none)      |       -|name, type, params for each map - [Map List](MapList) - mostly unused in final version
 MAPS.bin    |  111648|MAPS.tab    |    3296|Defines the blocks that make up each map
 MODANIM.BIN |   11232|MODANIM.TAB |    2528|? related to [Animation](Animation)
-MODLINES.bin|    7424|MODLINES.tab|     192|?
+MODLINES.bin|    7424|MODLINES.tab|     192|? related to models
 OBJECTS.bin |  301696|OBJECTS.tab |    5920|[Object definitions](Objects)
 OBJEVENT.bin|    9568|(none)      |       -|? may not be used
 OBJHITS.bin |   27584|(none)      |       -|hitboxes? looks like a sparse table
@@ -124,7 +124,7 @@ savegame|save game files used for debug chapter select
 * /TEXTABLE.bin - textures?
 
 ## Map related
-* /[mapname]/VOXMAP.bin,tab - Voxel map?
+* /[mapname]/VOXMAP.bin,tab
 * /HITS.bin,tab
     * must be related to map hit boxes
     * modXX files refer to these
