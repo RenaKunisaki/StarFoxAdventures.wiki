@@ -15,12 +15,12 @@ u32 strOffset[numStrings]; //offsets into `strings`
 char[] strings[strDataLen];
 
 u32 unknownLen;
-u8 unknownData[unknownLen]; //just full of 0xEE? skipped over by game?
-//this might be referenced later by the font code
+u8 unknownData[unknownLen]; //all bytes are 0xEE in every file
+//this might be referenced later by the font code?
 
 struct {
     u16 texFmt; //destination texture format
-    u16 pixFmt; //pixel format of this image
+    u16 pixFmt; //bits per pixel of font image
     u16 width;
     u16 height;
     byte pixels[];
@@ -73,7 +73,7 @@ The total size of the string data (excluding the offset table) is given by the `
 Each offset is relative to the beginning of `strings`. Each string is null-terminated, but may contain control codes that include null bytes, so it's necessary to parse those to read the entire string.
 
 ## Unknown
-This block begins with its length as a u32, and seems to be just filled with `0xEE`. The game skips this section when parsing the file, but appears to copy it elsewhere as well.
+This block begins with its length as a u32, and is just filled with `0xEE`. The game skips this section when parsing the file, but appears to copy it elsewhere as well.
 
 ## Font Textures
 This section contains multiple texture graphics, which are referenced by the character data.
@@ -86,44 +86,85 @@ The texture format is mapped: 2 => 0, 1 => 5; the result is a standard GameCube 
 
 Fmt|Name
 ---|-----
-00 |I4      
-01 |I8      
-02 |IA4     
-03 |IA8     
-04 |RGB565  
-05 |RGB5A3  
-06 |RGBA32  
-08 |C4      
-09 |C8      
-0A |C14X2   
-0E |BC1     
+00 |I4
+01 |I8
+02 |IA4
+03 |IA8
+04 |RGB565
+05 |RGB5A3
+06 |RGBA32
+08 |C4
+09 |C8
+0A |C14X2
+0E |BC1
 
 # Control Codes
-Within the messages, some control codes are supported:
+Within the messages, some control codes are supported. Each code is a UTF-8 Private Use character, followed by some number of 16-bit parameters. Note that the parameters can contain null bytes, so it's necessary to decode these to find the actual end of the string.
 
-* 0xEE 0x80 0x80 nn nn: unknown, but nnnn = the sequence ID used to show this text
-    * Changing it doesn't seem to have any effect
-* 0xEE 0x80 0x98 aaaa bbbb cccc: set timing for text displayed in a sequence
-    * aaaa: unknown, usually 0, sometimes 1
-        * setting it to 1 prevents the text from appearing
-    * bbbb: when to display - number of seconds(?) from beginning of sequence
-    * cccc: how fast to appear?
+Code|UTF-8 Encoding|Description   |# Params
+----|--------------|--------------|--------
+E000| EE 80 80     |Seq Id        |1
+E018| EE 80 98     |Seq Time      |3
+E020| EE 80 A0     |? unused      |1
+F8F2| EF A3 B2     |? unused      |2
+F8F3| EF A3 B3     |? unused      |0
+F8F4| EF A3 B4     |Set Scale     |1
+F8F5| EF A3 B5     |? unused      |1
+F8F6| EF A3 B6     |? unused      |1
+F8F7| EF A3 B7     |Set Font      |1
+F8F8| EF A3 B8     |Justify Left  |0
+F8F9| EF A3 B9     |Justify Right |0
+F8FA| EF A3 BA     |Justify Center|0
+F8FB| EF A3 BB     |Justify Full  |0
+F8FC| EF A3 BC     |? unused      |0
+F8FD| EF A3 BD     |? unused      |0
+F8FE| EF A3 BE     |? unused      |0
+F8FF| EF A3 BF     |Set Color     |4
+
+* Set Scale: Set the font size. Parameter is an integer, where 256 = 100%.
+* Set Font: Select a font to use from here on. Parameter is a texture index (not a font index).
+    * 2: Icons (buttons, flags)
+    * 4: Text
+    * 5: Faces
+    * It's not clear why these don't match up with the font indexes. This mapping makes it impossible to use the Japanese flag, since both it and the joystick icon are assigned to J.
+* Justify: Set the text justification mode.
+* Set Color: Set the font and shadow colors. Params are rrgg, bbbaa, rrgg, bbaa, where the first two are text color and the next are shadow color.
+* Seq Id: Unknown purpose. Parameter is the ID of the sequence that displays this text. Changing it doesn't seem to have any effect. (Possibly leftover debug info)
+* Seq Time: Sets timing parameters for displaying this text in a sequence.
+    * Param 0: Unknown. Usually 0, sometimes 1. Changing to 1 prevents text from appearing.
+    * Param 1: When to display (number of seconds since start of sequence). (XXX verify units)
+    * Param 2: Unknown, maybe controls fade-in speed?
     * general pattern is bbbb increases with each phrase unless aaaa=1
     * the text stays until replaced by another; the game removes texts by replacing them with a single space
         * sequences also begin with a single-space text with all params set to 0
-* 0xEE aa bb cc dd: unknown
-    * XXX are there any others besides the ones above?
-* 0xEF 0xA3 0xB4 aa bb: Set scale to aabb (0x0100 = normal, 0x0200 = double)
-* 0xEF 0xA3 0xB7 aa bb: Switch font texture - used to display buttons and faces
-    * aabb=which texture: 2: buttons, 4: default, 5: faces
-    * the icon/face textures are arranged such that the corresponding character matches. eg 'C' in the icon font is the C stick icon, 'J' is the joystick icon; 'T' in the faces font is Tricky...
-* 0xEF 0xA3 0xB8: set justification to left
-* 0xEF 0xA3 0xB9: set justification to right
-* 0xEF 0xA3 0xBA: set justification to center
-* 0xEF 0xA3 0xBB: set justification to full
-* 0xEF 0xA3 0xBF rr gg bb aa RR GG BB AA: set text color to rrggbbaa, shadow color to RRGGBBAA
 
-These resemble UTF-8 private use characters, but the strings don't have to be valid UTF-8; eg the parameter bytes can be zero.
+## Icons
+Icons are used by selecting the font and printing the corresponding character:
+Font|Char|Icon
+----|----|----
+   2|   A|A Button
+   2|   B|B Button
+   2|   C|C Stick
+   2|   J|Joystick
+   2|   L|L Trigger
+   2|   R|R Trigger
+   2|   S|Start Button
+   2|   X|X Button
+   2|   Y|Y Button
+   2|   Z|Z Button
+   3|   D|German flag
+   3|   F|French flag (mirrored)
+   3|   I|Italian flag
+   3|   J|Japanese flag
+   3|   S|Spanish flag
+   5|   T|Tricky face
+   5|   c|Slippy face
+   5|   n|King EarthWalker face
+   S|   y|ThornTail face
+Not all icons are available in all maps/languages. The English version, lacking the language select feature, doesn't include any flag for the English language. (European versions use a British flag, and correct the French flag.)
+Note that for whatever reason the font indexes here aren't the same as the ones actually used in strings. (See description of Set Font command.)
+
+Font #0 contains the normal text characters, and #4 contains some additional, smaller characters. None of the GameText files define a font #1.
 
 # Sequences
 Under `gametext/Sequences/` is GameText files used by [sequences](Scripting). These are in the same format as the others, except that some additional information is present before the actual strings. (The offsets still point directly to the strings, so parsing works the same as the other files.) This information contains, among other things, the string's length in bytes.
@@ -143,6 +184,8 @@ The debug text systems don't use the Gametext files at all. There's the more com
 * 0x86 aa bb: ?
 * 0x87 aa bb: ?
 * only 0x81 is used.
+
+These are literal bytes, so write eg "\x81\xFF\x00\x00\xFFpotatoes" rather than UTF-8 encoding.
 
 This uses texture IDs 1 (uppercase), 2 (lowercase), and 0x25D (digits and punctuation).
 
