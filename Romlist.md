@@ -41,6 +41,7 @@ acts1|    |  |  |  |  |  |  |  |80|40|20|10|08|04|02
 * Some object types might beusing these fields for some other purpose, since they seem to have arbitrary, strange values here, and LoadFlags allow bypassing this system.
 
 LoadFlags:
+
 Flag|Name                |Description
 ----|--------------------|-----------
 0x01|isLevelObject       |Load if act bits allow
