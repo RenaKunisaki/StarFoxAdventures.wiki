@@ -140,8 +140,6 @@ savegame|save game files used for debug chapter select
 ## Text
 * /GAMETEXT.bin,tab - used? format?
     * pretty sure this is unused, but it contains old versions of dialogue, so interesting to look into.
-* /gametext/*.bin
-    * Huge blocks of unknown data after the actual text
 
 ## Unknown
 * [/CHAPBITS.bin](ChapBits) - almost all zeros
@@ -160,3 +158,5 @@ savegame|save game files used for debug chapter select
 * /musyxbin/global, /musyxbin/starfox - empty directories
 
 Should see if these are still referenced in the code, compare to demo version, etc
+
+- Some are referenced by `default.dol`; unfortunately it expects them to be in a different format than those of any released version.

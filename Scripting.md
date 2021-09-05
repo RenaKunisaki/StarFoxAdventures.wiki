@@ -334,7 +334,7 @@ targets:
 
 ### Player Commands
 * interpreter: playerObjScriptFn_802b2da4
-    - set as field_0xFC of the player object when it's created. called when talking to NPCs, beginning of ship battle
+    - set as field_0xBC of the player object when it's created. called when talking to NPCs, beginning of ship battle
 * these commands are set by Subcommand 0x0B of a curve action
 * maximum 10 commands enqueued per object
 

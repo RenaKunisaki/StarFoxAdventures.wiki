@@ -310,6 +310,16 @@ E2000002 00000000
 022A26A6 00001A84
 ```
 First line controls speed for climbing walls. Second for climbing ladders. Third makes climbing down ladders the same speed as climbing up, since by default it uses a variable that's shared with many other animations and shouldn't be changed. You can adjust the values of the first two lines for different speeds; 3F00 will make them very fast.
+*NOTE*: This will also affect some other animations such as the staff booster, which can make them not work properly (eg the boost not lifting you high enough).
+
+### Increase Block Pushing Speeds
+(by Rena)
+```
+0229DF1A 000019E0
+0229DEF6 00001A90
+0229DEC6 00001A90
+0229DE9A 00001EC8
+```
 
 ### Set FOV
 (by Rena)
@@ -353,7 +363,19 @@ default is `42700000`, meaning 60.0
 ```
 (Increases top speed and turning. Applies to Ice Mountain, player and opponents. Increase `41` up to `4F` for more speed, but may be unplayable. Falling out of bounds will crash the game.)
 
+### Global Bike Speed Multiplier
+(by Rena)
+```
+043DE8B8 xxxxxxxx
+```
+(float value multiplied by all movement vectors. default is 0x3F000000, ie 0.5. Affects gravity, top speed, etc. 3F600000 is about the sweet spot.)
 
+
+### Faster Arwings
+(by Rena)
+```
+043E6F78 49100000
+```
 
 ## Misc
 ### Bypass "Not Same Memory Card"
@@ -451,6 +473,13 @@ E2000002 80000000
 043E5378 42FF0000
 ```
 
+### Nuclear Bomb Plants v2
+(by Rena)
+```
+021D2A1A 0000006D
+```
+(will not throw spores)
+
 ### All Bomb Plants Throw Spores and Regrow
 (by Rena)
 ```
@@ -487,4 +516,11 @@ E2000002 80000000
 042B65C4 60000000
 042B65F0 60000000
 042B661C 60000000
+```
+
+### Drunk Arwing
+(by Rena)
+```
+003E6F74 0000003F
+003E6F7C 0000003F
 ```

@@ -10,10 +10,12 @@ Offset|Type    |Name     |Description
 000004|u8      |loadFlags|Loading flags
 000005|u8      |acts1    |Bitmask of map acts to load in
 000006|u8      |bound    |Load if distance to player is less than (bound * 8)
-000007|u8      |?        |Possibly object "slot" whatever that is
+000007|u8      |cullDist |Cull object when distance to player is less than (cullDist * 8)
 000008|vec3f   |position |Object position
 000014|u32     |id       |Unique ID
 000018|varies  |-        |Parameters depending on object type
+
+(XXX is it cullDist * 80 or was that a typo?)
 
 The object type is translated:
 - If it's positive, the corresponding entry in `OBJINDEX.bin` (which is simply an array of `s16`) is used.
@@ -29,13 +31,14 @@ Each bit of `acts0` and `acts1` corresponds to an act number:
 
 Bit  |Act1| 2| 3| 4| 5| 6| 7| 8| 9|10|11|12|13|14|15
 -----|----|--|--|--|--|--|--|--|--|--|--|--|--|--|--
-acts0|01  |02|04|08|10|20|40|80|  |  |  |  |  |  |  
+acts0|01  |02|04|08|10|20|40|80|  |  |  |  |  |  |
 acts1|    |  |  |  |  |  |  |  |80|40|20|10|08|04|02
 
 * If the given bit is *not* set, the object will load in this act.
 * The lowest bit of `acts1` appears to be unused.
 * Act 0 loads *all* objects.
 * Act -1 loads no objects, but since the act number ranges from 0 to 15, this is impossible.
+* Some object types might beusing these fields for some other purpose, since they seem to have arbitrary, strange values here, and LoadFlags allow bypassing this system.
 
 LoadFlags:
 Flag|Name                |Description
