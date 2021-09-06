@@ -96,7 +96,7 @@ Fmt|Name
 08 |C4
 09 |C8
 0A |C14X2
-0E |BC1
+0E |BC1 / CMPR
 
 # Control Codes
 Within the messages, some control codes are supported. Each code is a UTF-8 Private Use character, followed by some number of 16-bit parameters. Note that the parameters can contain null bytes, so it's necessary to decode these to find the actual end of the string.
@@ -166,7 +166,16 @@ Font|Char|Icon
 Not all icons are available in all maps/languages. The English version, lacking the language select feature, doesn't include any flag for the English language. (European versions use a British flag, and correct the French flag.)
 Note that for whatever reason the font indexes here aren't the same as the ones actually used in strings. (See description of Set Font command.)
 
-Font #0 contains the normal text characters, and #4 contains some additional, smaller characters. None of the GameText files define a font #1.
+### Font Summary
+
+* Font 0: Normal characters, rendered in monochrome.
+* Font 1: Does not exist.
+* Font 2: Button icons.
+* Font 3: Flags.
+* Font 4: Smaller/additional characters.
+* Font 5: Character faces.
+
+For whatever reason the font numbers used by control codes don't map directly to these. Fonts 0 and 4 are swapped, and 2 and 3 (and 5?) are combined somehow.
 
 # Sequences
 Under `gametext/Sequences/` is GameText files used by [sequences](Scripting). These are in the same format as the others, except that some additional information is present before the actual strings. (The offsets still point directly to the strings, so parsing works the same as the other files.) This information contains, among other things, the string's length in bytes.
