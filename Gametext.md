@@ -72,6 +72,14 @@ The total size of the string data (excluding the offset table) is given by the `
 
 Each offset is relative to the beginning of `strings`. Each string is null-terminated, but may contain control codes that include null bytes, so it's necessary to parse those to read the entire string.
 
+The strings are grouped by their Decimal IDs:
+
+* 0 - 9999: Generic text.
+* 10000 - 19999: Descriptions shown in pause menu or PDA.
+* 20000 - 29999: Sequence text. In many cases, sequence N uses text (N + 20000).
+
+The highest valid ID is 21352. These groupings don't seem to serve any purpose in the game and were probably just used during development to organize them.
+
 ## Unknown
 This block begins with its length as a u32, and is just filled with `0xEE`. The game skips this section when parsing the file, but appears to copy it elsewhere as well.
 
@@ -168,14 +176,16 @@ Note that for whatever reason the font indexes here aren't the same as the ones 
 
 ### Font Summary
 
-* Font 0: Normal characters, rendered in monochrome.
+* Font 0: Japanese and some Latin characters, rendered in monochrome.
 * Font 1: Does not exist.
 * Font 2: Button icons.
 * Font 3: Flags.
-* Font 4: Smaller/additional characters.
+* Font 4: Latin characters, rendered in monochrome.
 * Font 5: Character faces.
 
-For whatever reason the font numbers used by control codes don't map directly to these. Fonts 0 and 4 are swapped, and 2 and 3 (and 5?) are combined somehow.
+For whatever reason the font numbers used by control codes don't map directly to these. Fonts 0 and 4 are swapped, and 2 and 3 (and 5?) are combined somehow. (XXX was this just our script being dumb?)
+
+While the Japanese files do contain the Latin alphabet characters (A-Za-z), they're in a different (larger, monospace) font than the other languages use for them.
 
 # Sequences
 Under `gametext/Sequences/` is GameText files used by [sequences](Scripting). These are in the same format as the others, except that some additional information is present before the actual strings. (The offsets still point directly to the strings, so parsing works the same as the other files.) This information contains, among other things, the string's length in bytes.
