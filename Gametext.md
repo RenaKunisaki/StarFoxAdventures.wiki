@@ -110,25 +110,25 @@ Fmt|Name
 # Control Codes
 Within the messages, some control codes are supported. Each code is a UTF-8 Private Use character, followed by some number of 16-bit parameters. Note that the parameters can contain null bytes, so it's necessary to decode these to find the actual end of the string.
 
-Code|UTF-8 Encoding|Description   |# Params|Param1|Param2|Param3|Param4
-----|--------------|--------------|--------|------|------|------|------
-E000| EE 80 80     |Seq Id        |1       |ID    |      |      |
-E018| EE 80 98     |Seq Time      |3       |?     |Time  |?     |
-E020| EE 80 A0     |Hint ID       |1       |ID    |      |      |
-F8F2| EF A3 B2     |? unused      |2       |?     |?     |      |
-F8F3| EF A3 B3     |? unused      |0       |      |      |      |
-F8F4| EF A3 B4     |Set Scale     |1       |Scale |      |      |
-F8F5| EF A3 B5     |? unused      |1       |?     |      |      |
-F8F6| EF A3 B6     |? unused      |1       |?     |      |      |
-F8F7| EF A3 B7     |Set Font      |1       |Font  |      |      |
-F8F8| EF A3 B8     |Justify Left  |0       |      |      |      |
-F8F9| EF A3 B9     |Justify Right |0       |      |      |      |
-F8FA| EF A3 BA     |Justify Center|0       |      |      |      |
-F8FB| EF A3 BB     |Justify Full  |0       |      |      |      |
-F8FC| EF A3 BC     |? unused      |0       |      |      |      |
-F8FD| EF A3 BD     |? unused      |0       |      |      |      |
-F8FE| EF A3 BE     |? unused      |0       |      |      |      |
-F8FF| EF A3 BF     |Set Color     |4       |Red   |Green |Blue  |Alpha
+Code|UTF-8 Encoding|Description   |Param1|Param2|Param3|Param4
+----|--------------|--------------|------|------|------|------
+E000| EE 80 80     |Seq Id        |ID    |-     |-     |-
+E018| EE 80 98     |Seq Time      |?     |Time  |?     |-
+E020| EE 80 A0     |Hint ID       |ID    |-     |-     |-
+F8F2| EF A3 B2     |? unused      |?     |?     |-     |-
+F8F3| EF A3 B3     |? unused      |-     |-     |-     |-
+F8F4| EF A3 B4     |Set Scale     |Scale |-     |-     |-
+F8F5| EF A3 B5     |? unused      |?     |-     |-     |-
+F8F6| EF A3 B6     |? unused      |?     |-     |-     |-
+F8F7| EF A3 B7     |Set Font      |Font  |-     |-     |-
+F8F8| EF A3 B8     |Justify Left  |-     |-     |-     |-
+F8F9| EF A3 B9     |Justify Right |-     |-     |-     |-
+F8FA| EF A3 BA     |Justify Center|-     |-     |-     |-
+F8FB| EF A3 BB     |Justify Full  |-     |-     |-     |-
+F8FC| EF A3 BC     |? unused      |-     |-     |-     |-
+F8FD| EF A3 BD     |? unused      |-     |-     |-     |-
+F8FE| EF A3 BE     |? unused      |-     |-     |-     |-
+F8FF| EF A3 BF     |Set Color     |Red   |Green |Blue  |Alpha
 
 * Seq Id: Unknown purpose. Parameter is the ID of the sequence that displays this text. Changing it doesn't seem to have any effect. (Possibly leftover debug info)
 * Seq Time: Sets timing parameters for displaying this text in a sequence.
