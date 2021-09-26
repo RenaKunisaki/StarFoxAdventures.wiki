@@ -82,7 +82,7 @@ The strings are grouped by their Decimal IDs:
 The highest valid ID is 21352. These groupings don't seem to serve any purpose in the game and were probably just used during development to organize them.
 
 ## Unknown
-This block begins with its length as a u32, and is just filled with `0xEE`. The game skips this section when parsing the file, but appears to copy it elsewhere as well.
+This block begins with its length as a u32, and is just filled with `0xEE`. The game skips this section when parsing the file, but appears to copy it elsewhere as well. The game seems to run just fine if this section is truncated to a length of zero.
 
 ## Font Textures
 This section contains multiple texture graphics, which are referenced by the character data.
