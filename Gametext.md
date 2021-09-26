@@ -180,11 +180,11 @@ Note that for whatever reason the font indexes here aren't the same as the ones 
 
 ### Font Summary
 
-* Font 0: Japanese and some Latin characters, rendered in monochrome.
+* Font 0: Japanese and some Latin characters, rendered in monochrome. Used for Japanese text.
 * Font 1: Does not exist.
 * Font 2: Button icons.
 * Font 3: Flags.
-* Font 4: Latin characters, rendered in monochrome.
+* Font 4: Latin characters, rendered in monochrome. Used for non-Japanese text.
 * Font 5: Character faces.
 
 For whatever reason the font numbers used by control codes don't map directly to these. Fonts 0 and 4 are swapped, and 2 and 3 (and 5?) are combined somehow. (XXX was this just our script being dumb?)
