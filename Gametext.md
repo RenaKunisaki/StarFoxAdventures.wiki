@@ -110,34 +110,26 @@ Fmt|Name
 # Control Codes
 Within the messages, some control codes are supported. Each code is a UTF-8 Private Use character, followed by some number of 16-bit parameters. Note that the parameters can contain null bytes, so it's necessary to decode these to find the actual end of the string.
 
-Code|UTF-8 Encoding|Description   |# Params
-----|--------------|--------------|--------
-E000| EE 80 80     |Seq Id        |1
-E018| EE 80 98     |Seq Time      |3
-E020| EE 80 A0     |Hint ID       |1
-F8F2| EF A3 B2     |? unused      |2
-F8F3| EF A3 B3     |? unused      |0
-F8F4| EF A3 B4     |Set Scale     |1
-F8F5| EF A3 B5     |? unused      |1
-F8F6| EF A3 B6     |? unused      |1
-F8F7| EF A3 B7     |Set Font      |1
-F8F8| EF A3 B8     |Justify Left  |0
-F8F9| EF A3 B9     |Justify Right |0
-F8FA| EF A3 BA     |Justify Center|0
-F8FB| EF A3 BB     |Justify Full  |0
-F8FC| EF A3 BC     |? unused      |0
-F8FD| EF A3 BD     |? unused      |0
-F8FE| EF A3 BE     |? unused      |0
-F8FF| EF A3 BF     |Set Color     |4
+Code|UTF-8 Encoding|Description   |# Params|Param1|Param2|Param3|Param4
+----|--------------|--------------|--------|------|------|------|------
+E000| EE 80 80     |Seq Id        |1       |ID    |      |      |
+E018| EE 80 98     |Seq Time      |3       |?     |Time  |?     |
+E020| EE 80 A0     |Hint ID       |1       |ID    |      |      |
+F8F2| EF A3 B2     |? unused      |2       |?     |?     |      |
+F8F3| EF A3 B3     |? unused      |0       |      |      |      |
+F8F4| EF A3 B4     |Set Scale     |1       |Scale |      |      |
+F8F5| EF A3 B5     |? unused      |1       |?     |      |      |
+F8F6| EF A3 B6     |? unused      |1       |?     |      |      |
+F8F7| EF A3 B7     |Set Font      |1       |Font  |      |      |
+F8F8| EF A3 B8     |Justify Left  |0       |      |      |      |
+F8F9| EF A3 B9     |Justify Right |0       |      |      |      |
+F8FA| EF A3 BA     |Justify Center|0       |      |      |      |
+F8FB| EF A3 BB     |Justify Full  |0       |      |      |      |
+F8FC| EF A3 BC     |? unused      |0       |      |      |      |
+F8FD| EF A3 BD     |? unused      |0       |      |      |      |
+F8FE| EF A3 BE     |? unused      |0       |      |      |      |
+F8FF| EF A3 BF     |Set Color     |4       |Red   |Green |Blue  |Alpha
 
-* Set Scale: Set the font size. Parameter is an integer, where 256 = 100%.
-* Set Font: Select a font to use from here on. Parameter is a texture index (not a font index).
-    * 2: Icons (buttons, flags)
-    * 4: Text
-    * 5: Faces
-    * It's not clear why these don't match up with the font indexes. This mapping makes it impossible to use the Japanese flag, since both it and the joystick icon are assigned to J.
-* Justify: Set the text justification mode.
-* Set Color: Set the font and shadow colors. Params are rrgg, bbbaa, rrgg, bbaa, where the first two are text color and the next are shadow color.
 * Seq Id: Unknown purpose. Parameter is the ID of the sequence that displays this text. Changing it doesn't seem to have any effect. (Possibly leftover debug info)
 * Seq Time: Sets timing parameters for displaying this text in a sequence.
     * Param 0: Unknown. Usually 0, sometimes 1. Changing to 1 prevents text from appearing.
@@ -149,6 +141,15 @@ F8FF| EF A3 BF     |Set Color     |4
 * Hint ID: Found at the start of the hint texts shown on the Continue screen and Slippy's Advice. The game doesn't seem to actually use this code for anything.
     * With each of these texts, the first phrase is the description shown on the Continue screen after you've completed it (eg "Discovered Krystal's Staff") and the rest are the hint shown in the Slippy's Advice section of the PDA before you've completed it (eg "...Look out for something sticking out of the ground.").
     * Each of these is referenced by a [GameBit](GameBits).
+* Set Scale: Set the font size. Parameter is an integer, where 256 = 100%.
+* Set Font: Select a font to use from here on. Parameter is a texture index (not a font index).
+    * 2: Icons (buttons, flags)
+    * 4: Text
+    * 5: Faces
+    * It's not clear why these don't match up with the font indexes. This mapping makes it impossible to use the Japanese flag, since both it and the joystick icon are assigned to J.
+* Justify: Set the text justification mode.
+* Set Color: Set the font and shadow colors. Params are r, g, b, a, with the high byte of each being unused.
+    * There is another routine that interprets the params as two sets of rrgg, bbbaa, rrgg, bbaa, where the first two are text color and the next are shadow color. This might not actually be used?
 
 ## Icons
 Icons are used by selecting the font and printing the corresponding character:
