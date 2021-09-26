@@ -173,7 +173,7 @@ Font|Char|Icon
    5|   T|Tricky face
    5|   c|Slippy face
    5|   n|King EarthWalker face
-   S|   y|ThornTail face
+   5|   y|ThornTail face
 
 Not all icons are available in all maps/languages. The English version, lacking the language select feature, doesn't include any flag for the English language. (European versions use a British flag, and correct the French flag.)
 Note that for whatever reason the font indexes here aren't the same as the ones actually used in strings. (See description of Set Font command.)
