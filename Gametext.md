@@ -75,6 +75,7 @@ Each offset is relative to the beginning of `strings`. Each string is null-termi
 The strings are grouped by their Decimal IDs:
 
 * 0 - 9999: Generic text.
+  * 244+: Hint texts tied to [GameBits](GameBits).
 * 10000 - 19999: Descriptions shown in pause menu or PDA.
 * 20000 - 29999: Sequence text. In many cases, sequence N uses text (N + 20000).
 
@@ -113,7 +114,7 @@ Code|UTF-8 Encoding|Description   |# Params
 ----|--------------|--------------|--------
 E000| EE 80 80     |Seq Id        |1
 E018| EE 80 98     |Seq Time      |3
-E020| EE 80 A0     |? unused      |1
+E020| EE 80 A0     |Hint ID       |1
 F8F2| EF A3 B2     |? unused      |2
 F8F3| EF A3 B3     |? unused      |0
 F8F4| EF A3 B4     |Set Scale     |1
@@ -145,6 +146,9 @@ F8FF| EF A3 BF     |Set Color     |4
     * general pattern is bbbb increases with each phrase unless aaaa=1
     * the text stays until replaced by another; the game removes texts by replacing them with a single space
         * sequences also begin with a single-space text with all params set to 0
+* Hint ID: Found at the start of the hint texts shown on the Continue screen and Slippy's Advice. The game doesn't seem to actually use this code for anything.
+    * With each of these texts, the first phrase is the description shown on the Continue screen after you've completed it (eg "Discovered Krystal's Staff") and the rest are the hint shown in the Slippy's Advice section of the PDA before you've completed it (eg "...Look out for something sticking out of the ground.").
+    * Each of these is referenced by a [GameBit](GameBits).
 
 ## Icons
 Icons are used by selecting the font and printing the corresponding character:
