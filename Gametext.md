@@ -67,7 +67,7 @@ typedef struct {
 ```
 
 ## Strings
-After the `gametextStruct` array is a u32 giving the number of strings, followed by one u32 offset per string, followed by the strings themselves.
+After the `gametextStruct` array is a u32 giving the number of strings, followed by one u32 offset per string, followed by the UTF-8 strings themselves.
 The total size of the string data (excluding the offset table) is given by the `strDataLen` value before the `gametextStruct` array.
 
 Each offset is relative to the beginning of `strings`. Each string is null-terminated, but may contain control codes that include null bytes, so it's necessary to parse those to read the entire string.
@@ -107,6 +107,35 @@ Fmt|Name
 0A |C14X2
 0E |BC1 / CMPR
 
+### Font IDs
+Within the files, font textures are assigned a font ID:
+
+* Font 0: Japanese and some Latin characters, rendered in monochrome. Used for Japanese text.
+* Font 1: Does not exist.
+* Font 2: Button icons.
+* Font 3: Flags.
+* Font 4: Latin characters, rendered in monochrome. Used for non-Japanese text.
+* Font 5: Character faces.
+
+Font 4 appears to be "EurostileBQ-Regular.otf" and Font 0 appears to be "FOT-RodinNTLG Pro B.otf", both at 20pt. The others are custom made.
+
+Note that Japanese text includes some Latin characters, but uses the Fullwidth versions, eg 'Ａ' (U+FF21) rather than 'A' (U+0041). (These may appear identical in your browser.)
+
+### Font Slots
+Four fonts can be loaded at a time. Each slot is used for a particular purpose:
+
+* Slot 0: The currently loaded font for dialogue (various directories).
+* Slot 1: The currently loaded font for a cutscene (directory `Sequences`).
+* Slot 2: The error message font (directory `Boot`).
+* Slot 3: The HUD font (directory `Link`).
+
+### Font Loading
+Each font slot has two textures: one monochrome (for character graphics - fonts 0, 4) and one colored (for icons - fonts 2, 3, 5).
+
+To load a GameText file, each of these is assigned a blank texture. The graphics from the file are copied into the textures as directed by the `characterStruct` array. Each entry specifies a font ID, and which of the two textures contain the character.
+
+This makes it impossible to use the Japanese flag, since both it and the joystick icon are assigned the letter J. (TODO: investigate how the European versions fix this.)
+
 # Control Codes
 Within the messages, some control codes are supported. Each code is a UTF-8 Private Use character, followed by some number of 16-bit parameters. Note that the parameters can contain null bytes, so it's necessary to decode these to find the actual end of the string.
 
@@ -142,11 +171,7 @@ F8FF| EF A3 BF     |Set Color     |Red   |Green |Blue  |Alpha
     * With each of these texts, the first phrase is the description shown on the Continue screen after you've completed it (eg "Discovered Krystal's Staff") and the rest are the hint shown in the Slippy's Advice section of the PDA before you've completed it (eg "...Look out for something sticking out of the ground.").
     * Each of these is referenced by a [GameBit](GameBits).
 * Set Scale: Set the font size. Parameter is an integer, where 256 = 100%.
-* Set Font: Select a font to use from here on. Parameter is a texture index (not a font index).
-    * 2: Icons (buttons, flags)
-    * 4: Text
-    * 5: Faces
-    * It's not clear why these don't match up with the font indexes. This mapping makes it impossible to use the Japanese flag, since both it and the joystick icon are assigned to J.
+* Set Font: Select a font to use from here on. Parameter is a font ID,
 * Justify: Set the text justification mode.
 * Set Color: Set the font and shadow colors. Params are r, g, b, a, with the high byte of each being unused.
     * There is another routine that interprets the params as two sets of rrgg, bbbaa, rrgg, bbaa, where the first two are text color and the next are shadow color. This might not actually be used?
@@ -177,20 +202,6 @@ Font|Char|Icon
    5|   y|ThornTail face
 
 Not all icons are available in all maps/languages. The English version, lacking the language select feature, doesn't include any flag for the English language. (European versions use a British flag, and correct the French flag.)
-Note that for whatever reason the font indexes here aren't the same as the ones actually used in strings. (See description of Set Font command.)
-
-### Font Summary
-
-* Font 0: Japanese and some Latin characters, rendered in monochrome. Used for Japanese text.
-* Font 1: Does not exist.
-* Font 2: Button icons.
-* Font 3: Flags.
-* Font 4: Latin characters, rendered in monochrome. Used for non-Japanese text.
-* Font 5: Character faces.
-
-For whatever reason the font numbers used by control codes don't map directly to these. Fonts 0 and 4 are swapped, and 2 and 3 (and 5?) are combined somehow. (XXX was this just our script being dumb?)
-
-While the Japanese files do contain the Latin alphabet characters (A-Za-z), they're in a different (larger, monospace) font than the other languages use for them.
 
 # Sequences
 Under `gametext/Sequences/` is GameText files used by [sequences](Scripting). These are in the same format as the others, except that some additional information is present before the actual strings. (The offsets still point directly to the strings, so parsing works the same as the other files.) This information contains, among other things, the string's length in bytes.
