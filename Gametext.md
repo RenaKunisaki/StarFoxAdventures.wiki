@@ -207,8 +207,157 @@ Not all icons are available in all maps/languages. The English version, lacking 
 Under `gametext/Sequences/` is GameText files used by [sequences](Scripting). These are in the same format as the others, except that some additional information is present before the actual strings. (The offsets still point directly to the strings, so parsing works the same as the other files.) This information contains, among other things, the string's length in bytes.
 
 Each file's name is an ID number (in decimal) and a language, eg `4_English.bin`. At 0x802c8860 (US v1.0) is a lookup table that translates a sequence ID to a text ID and file ID.
-* If the file ID is 0x29, the text ID is the number in the filename.
-* Otherwise, ???
+
+The sequences directory is ID 0x29.
+
+## Sequence Lookup Table
+At 0x802C8860 is a table, which assigns object sequence IDs to text sequence IDs. Running an object sequence automatically loads the corresponding text sequence file.
+
+If subtitles are turned off, the file won't be loaded, with the exception of the following object sequences:
+
+* 0x0069: SB_OpeningScene
+* 0x006D: SB_YourAdventureBegins
+* 0x0083: SB_MeetScales
+* 0x0490: WM_KrystalLand
+* 0x0493: WM_DinoOpenDoorTest1
+* 0x0492: WM_DinoAfterTest1
+* 0x0180: WM_ReleaseSpirit1
+* 0x047F: SH_PickupStaff
+* 0x001D: SH_StartStaffTutorial
+* 0x0020: SH_DoneStaffTutorial
+* 0x03C8: MMP_BringSpiritToPalace
+
+(These are spoken in Dino Language, so they'd be difficult to understand otherwise.)
+
+* ID: Object sequence ID
+* Seq#: Text sequence ID
+* Each entry also has a directory ID which is omitted here because every entry is 0x29.
+* Names are made up
+
+ID# |ID Dec|Seq#|Seq Dec|Name
+----|------|----|-------|----
+00D1|   209|0004|      4|Tricky_ThatsMyMa
+04F7|  1271|0006|      6|WM_RescueKrystal
+017C|   380|0009|      9|CF_FirstLanding
+004B|    75|000B|     11|CF_GetPowerKey
+0285|   645|000C|     12|CF_PowerIsDown
+04EA|  1258|000E|     14|
+0041|    65|0010|     16|CF_ScalesAttackQueen
+047A|  1146|0011|     17|CF_RescueDino
+046C|  1132|0013|     19|CF_RescuedQueen
+01D7|   471|0015|     21|CF_GiveFlute
+0477|  1143|0016|     22|CF_GotSpellStone
+0205|   517|0031|     49|CR_GetSpellStoneOut
+01B0|   432|0037|     55|LV_MakeBirdStop
+0075|   117|0038|     56|LV_StartTrackingTest
+02E5|   741|003C|     60|LV_StartStrengthTest
+0078|   120|003D|     61|LV_HonoraryMember
+0499|  1177|003F|     63|VFP_PeppyExplainForcePoint
+001E|    30|0042|     66|SH_WarpStone_Got3Stones
+000C|    12|0043|     67|SH_GiveMoonPassKey
+0027|    39|0048|     72|NW_ReturnArtifact
+00A7|   167|004B|     75|CC_TrickyShooCloudRunner
+00AD|   173|0056|     86|CC_LightFootStayAway
+020F|   527|005A|     90|MMP_WakeUp
+0023|    35|005F|     95|SH_WallCityNotReturned
+04C3|  1219|0092|    146|
+00E4|   228|00A6|    166|SH_TrickyDadIsGateKeeper
+001C|    28|00A7|    167|SH_GetLargeScarabBag
+00FE|   254|00AA|    170|DIM_NPC_HelpGetFree
+0105|   261|00AB|    171|DIM_RescuedMammoth
+00FF|   255|00AD|    173|DIM_LearnFlame
+0121|   289|00AE|    174|DIM_NPC_NeedFood
+056A|  1386|00AF|    175|DIM_LostTricky
+00FA|   250|00B1|    177|DIM_NPC_NeedMore
+00FB|   251|00B2|    178|DIM_NPC_SoHungry
+00FC|   252|00B3|    179|DIM_NPC_LetsSmash
+01AA|   426|00B8|    184|LV_ItsATrap
+01AB|   427|00B9|    185|LV_BabiesClimbTrees
+016E|   366|00CA|    202|DIM_MeetBelinaTe
+01A4|   420|00CB|    203|DIM_BelinaYouMadeIt
+007A|   122|00E6|    230|LV_ExplainTests
+0324|   804|00F0|    240|
+0338|   824|01F8|    504|DR_RescuedHighTop
+035A|   858|01FE|    510|DR_GotLastSpellStone
+049C|  1180|0203|    515|DFP_AllStonesReturned
+053E|  1342|0205|    517|WC_DadOk
+0510|  1296|020A|    522|WC_GotSpellStone
+0544|  1348|020B|    523|WC_ByeTricky
+0462|  1122|0265|    613|CF_FloorUnstable
+0532|  1330|0288|    648|DIM_RescueBelinaTe
+008E|   142|0289|    649|CF_GrabTheStaff
+0282|   642|028A|    650|CF_LetsGetOut
+01DB|   475|028C|    652|CF_GiveDisguise
+0045|    69|028E|    654|
+00E3|   227|02A0|    672|SH_SavedEggs
+001F|    31|02B4|    692|SH_GateKeeperOpenPortal
+04E8|  1256|02B9|    697|WM_FoxFirstWarpIn
+04E9|  1257|02BA|    698|WM_FoxMeetKrystal
+0127|   295|02F1|    753|SP_WinScarabGame
+0128|   296|02F2|    754|SP_LoseScarabGame
+0487|  1159|02F3|    755|MMP_KrystalHelp
+03C4|   964|02F4|    756|MMP_LookOut
+03C8|   968|02F5|    757|MMP_BringSpiritToPalace
+0464|  1124|4E21|  20001|CF_FindAllChildren
+0481|  1153|4E22|  20002|CF_GetMeOut
+0483|  1155|4E23|  20003|CF_GetMeOut2
+053D|  1341|4E24|  20004|DIM_NPC_ThanksClimbOn
+02D8|   728|4E25|  20005|CF_WakeUpInDungeon
+04FB|  1275|4E26|  20006|CC_NPC_HidMyGold
+04FE|  1278|4E27|  20007|CC_NPC_SharpClawCapturedCloudRunner
+0505|  1285|4E28|  20008|CC_NPC_ShouldAbleFind
+0503|  1283|4E29|  20009|CC_NPC_SecretChambers
+0052|    82|4E2A|  20010|SH_TrickyStayHere
+004F|    79|4E2B|  20011|SH_NeedLantern
+0050|    80|4E2C|  20012|SH_GotLantern
+011B|   283|4E2D|  20013|NW_BringFrostWeeds
+0571|  1393|4E2E|  20014|SH_NPC_SharpClawPutOutBeacons
+0074|   116|4E2F|  20015|LV_FailedTest
+007B|   123|4E30|  20016|LV_WinTrackingTest
+0383|   899|4E31|  20017|LV_WinStrengthTest
+0384|   900|4E32|  20018|LV_FailStrengthTest
+0515|  1301|4E34|  20020|AND_MeetAndross
+0549|  1353|4E35|  20021|AND_FalcoGreet
+0148|   328|4E36|  20022|NWSH_MeetScales
+014A|   330|4E37|  20023|NWSH_BeatScales
+033A|   826|4E38|  20024|DR_WhatIWasLookingFor
+001D|    29|4E3D|  20029|SH_StartStaffTutorial
+0020|    32|4E40|  20032|SH_DoneStaffTutorial
+0388|   904|4E41|  20033|
+0395|   917|4E42|  20034|DR_SpellStoneIsInside
+015C|   348|4E43|  20035|DIM_HesGotSpellStone
+058B|  1419|4E44|  20036|LV_MaybeSpiritHere
+0283|   643|4E45|  20037|CF_ThisMightHelp
+02AA|   682|4E46|  20038|CF_LoseRace
+0064|   100|4E84|  20100|IM_HeyScaleFace
+0069|   105|4E89|  20105|SB_OpeningScene
+0083|   131|4E8B|  20107|SB_MeetScales
+0490|  1168|4E8C|  20108|WM_KrystalLand
+008B|   139|4EAB|  20139|NW_TrickyCrazy
+0598|  1432|4EAC|  20140|AND_YouLose
+059A|  1434|4EB6|  20150|WC_ThanksReturnStone
+00C9|   201|4EE9|  20201|
+00CA|   202|4EEA|  20202|
+00CB|   203|4EEB|  20203|
+00D2|   210|4EF2|  20210|SH_QueenNeedsShrooms
+00D5|   213|4EF5|  20213|SH_QueenSaved
+00EA|   234|4F0A|  20234|IM_HotSpring
+0115|   277|4F35|  20277|
+0118|   280|4F38|  20280|
+011E|   286|4F3E|  20286|NW_MeetGarundaTe
+01FA|   506|501A|  20506|SH_PepperFirstLanding
+01FC|   508|501C|  20508|SH_MeetQueen
+0080|   128|5078|  20600|SH_GetMedScarabBag
+0271|   625|509B|  20635|
+0493|  1171|50B5|  20661|WM_DinoOpenDoorTest1
+006D|   109|50D7|  20695|SB_YourAdventureBegins
+0180|   384|50D8|  20696|WM_ReleaseSpirit1
+059C|  1436|50DC|  20700|DR_RescuedEarthWalker
+035F|   863|517F|  20863|SH_WarpStoneIntro
+047F|  1151|529F|  21151|SH_PickupStaff
+0492|  1170|52B2|  21170|WM_DinoAfterTest1
+049D|  1181|52BD|  21181|SH_QueenExplainSpellStones
+0548|  1352|5368|  21352|SH_NobodyBringsGifts
 
 # Debug Text
 The debug text systems don't use the Gametext files at all. There's the more complex `debugPrintf` system, used for most debug text, which supports the following control codes:
