@@ -171,7 +171,7 @@ F8FF| EF A3 BF     |Set Color     |Red   |Green |Blue  |Alpha
     * With each of these texts, the first phrase is the description shown on the Continue screen after you've completed it (eg "Discovered Krystal's Staff") and the rest are the hint shown in the Slippy's Advice section of the PDA before you've completed it (eg "...Look out for something sticking out of the ground.").
     * Each of these is referenced by a [GameBit](GameBits).
 * Set Scale: Set the font size. Parameter is an integer, where 256 = 100%.
-* Set Font: Select a font to use from here on. Parameter is a font ID,
+* Set Font: Select a font to use from here on. Parameter is a font ID.
 * Justify: Set the text justification mode.
 * Set Color: Set the font and shadow colors. Params are r, g, b, a, with the high byte of each being unused.
     * There is another routine that interprets the params as two sets of rrgg, bbbaa, rrgg, bbaa, where the first two are text color and the next are shadow color. This might not actually be used?
@@ -206,9 +206,7 @@ Not all icons are available in all maps/languages. The English version, lacking 
 # Sequences
 Under `gametext/Sequences/` is GameText files used by [sequences](Scripting). These are in the same format as the others, except that some additional information is present before the actual strings. (The offsets still point directly to the strings, so parsing works the same as the other files.) This information contains, among other things, the string's length in bytes.
 
-Each file's name is an ID number (in decimal) and a language, eg `4_English.bin`. At 0x802c8860 (US v1.0) is a lookup table that translates a sequence ID to a text ID and file ID.
-
-The sequences directory is ID 0x29.
+Each file's name is an ID number (in decimal) and a language, eg `4_English.bin`.
 
 ## Sequence Lookup Table
 At 0x802C8860 is a table, which assigns object sequence IDs to text sequence IDs. Running an object sequence automatically loads the corresponding text sequence file.
@@ -231,7 +229,7 @@ If subtitles are turned off, the file won't be loaded, with the exception of the
 
 * ID: Object sequence ID
 * Seq#: Text sequence ID
-* Each entry also has a directory ID which is omitted here because every entry is 0x29.
+* Each entry also has a directory ID which is omitted here because every entry is 0x29 (`Sequences`).
 * Names are made up
 
 ID# |ID Dec|Seq#|Seq Dec|Name
