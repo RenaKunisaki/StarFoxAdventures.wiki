@@ -235,7 +235,7 @@ If subtitles are turned off, the file won't be loaded, with the exception of the
 * Names are made up
 
 ID# |ID Dec|Seq#|Seq Dec|Name
-----|------|----|-------|----
+----|-----:|----|------:|----
 00D1|   209|0004|      4|Tricky_ThatsMyMa
 04F7|  1271|0006|      6|WM_RescueKrystal
 017C|   380|0009|      9|CF_FirstLanding
