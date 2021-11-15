@@ -165,87 +165,30 @@ Test Of Fear     |?               |mmshrine |presumably Moon Mountain
 Test Of Skill    |?               |ecshrine |
 Test Of Knowledge|?               |gpshrine |
 Test Of Strength |?               |dbshrine |Diamond Bay?
-BOSS Scales      |?               |nwshrine |
+BOSS Scales      |?               |nwshrine |Northern Wastes (SnowHorn Wastes)
 World Map        |?               |ccshrine |Probably reused map ID
 BOSS Drakor      |?               |finalboss|Probably final boss before Starfoxification
 
 ## Directory List
 The table at `0x802cbbac` in RAM (v1.0) is a list of map directories with many repeats:
-ID|Directory
---|---------
-00|animtest
-01|animtest
-02|animtest
-03|arwing
-04|dragrock
-05|animtest
-06|dfptop
-07|volcano
-08|animtest
-09|mazecave
-0a|dragrockbot
-0b|dfalls
-0c|swaphol
-0d|shipbattle
-0e|nwastes
-0f|warlock
-10|shop
-11|animtest
-12|crfort
-13|swapholbot
-14|wallcity
-15|lightfoot
-16|cloudtreasure
-17|animtest
-18|clouddungeon
-19|mmpass
-1a|darkicemines
-1b|animtest
-1c|desert
-1d|animtest
-1e|icemountain
-1f|animtest
-20|animtest
-21|animtest
-22|darkicemines2
-23|bossgaldon
-24|animtest
-25|insidegal
-26|magiccave
-27|dfshrine
-28|mmshrine
-29|ecshrine
-2a|gpshrine
-2b|dbshrine
-2c|nwshrine
-2d|worldmap
-2e|animtest
-2f|capeclaw
-30|dbay
-31|animtest
-32|cloudrace
-33|bossdrakor
-34|animtest
-35|bosstrex
-36|linkb
-37|cloudjoin
-38|arwingtoplanet
-39|arwingdarkice
-3a|arwingcloud
-3b|arwingcity
-3c|arwingdragon
-3d|gamefront
-3e|linklevel
-3f|greatfox
-40|linka
-41|linkc
-42|linkd
-43|linke
-44|linkf
-45|linkg
-46|linkh
-47|linkj
-48|linki
+ID|Directory  |ID|Directory    |ID|Directory    |ID|Directory     |ID|Dir
+--|-----------|--|-------------|--|-------------|--|--------------|--|-----
+00|animtest   |10|shop         |20|animtest     |30|dbay          |40|linka
+01|animtest   |11|animtest     |21|animtest     |31|animtest      |41|linkc
+02|animtest   |12|crfort       |22|darkicemines2|32|cloudrace     |42|linkd
+03|arwing     |13|swapholbot   |23|bossgaldon   |33|bossdrakor    |43|linke
+04|dragrock   |14|wallcity     |24|animtest     |34|animtest      |44|linkf
+05|animtest   |15|lightfoot    |25|insidegal    |35|bosstrex      |45|linkg
+06|dfptop     |16|cloudtreasure|26|magiccave    |36|linkb         |46|linkh
+07|volcano    |17|animtest     |27|dfshrine     |37|cloudjoin     |47|linkj
+08|animtest   |18|clouddungeon |28|mmshrine     |38|arwingtoplanet|48|linki
+09|mazecave   |19|mmpass       |29|ecshrine     |39|arwingdarkice |
+0a|dragrockbot|1a|darkicemines |2a|gpshrine     |3a|arwingcloud   |
+0b|dfalls     |1b|animtest     |2b|dbshrine     |3b|arwingcity    |
+0c|swaphol    |1c|desert       |2c|nwshrine     |3c|arwingdragon  |
+0d|shipbattle |1d|animtest     |2d|worldmap     |3d|gamefront     |
+0e|nwastes    |1e|icemountain  |2e|animtest     |3e|linklevel     |
+0f|warlock    |1f|animtest     |2f|capeclaw     |3f|greatfox      |
 
 At `0x802cbcd0` is a lookup table that translates map IDs to indices
 into the above table.
