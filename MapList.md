@@ -9,142 +9,143 @@ Each map has:
     - the map's name (used by debug builds)
     - the map's type
     - an object ID which, in older versions, specified which object to use as the player
-    - an unknown parameter which is always 6
+        - omitted from first list since it's always zero
+    - an unknown parameter which is always 6 (omitted here)
 
-ID|Romlist        |Directory Name|Name from MAPINFO.bin       |Tp|P2|ObjT|Note
---|---------------|--------------|----------------------------|--|--|----|----
-00|frontend       |shipbattle    |Ship Battle                 |00|06|0000|Start of game, Krystal vs ship
-01|frontend2      |animtest      |ZNot Used - Front End2      |03|06|0000|only map where Tp = 3
-02|dragrock       |dragrock      |Dragon Rock - Top           |00|06|0000|
-03|krazoapalace   |animtest      |ZNot Used - Krazoa Palace   |00|06|0000|Unused maps are prefixed with Z
-04|temple         |volcano       |Volcano Force Point         |00|06|0000|
-05|hightop        |animtest      |Rolling Demo - Just In Case |00|06|0000|
-06|discovery      |animtest      |ZNot Used - Discovery Falls |00|06|0000|
-07|hollow         |swaphol       |ThornTail Hollow            |00|06|0000|Originally called SwapStone Hollow
-08|hollow2        |swapholbot    |ThornTail Hollow - Undergro |00|06|0000|
-09|mazecave       |mazecave      |MazeTest                    |00|06|0000|
-0a|wastes         |nwastes       |SnowHorn Wastes             |00|06|0000|
-0b|warlock        |warlock       |Krazoa Palace               |00|06|0000|Originally called Warlock Mountain
-0c|fortress       |crfort        |CloudRunner Fortress        |00|06|0000|
-0d|wallcity       |wallcity      |Walled City                 |00|06|0000|
-0e|swapcircle     |lightfoot     |LightFoot Village           |00|06|0000|
-0f|cloudtreasure  |cloudtreasure |ZNot Used - CloudRunner - T |00|06|0000|directory missing
-10|clouddungeon   |clouddungeon  |CloudRunner - Dungeon       |00|06|0000|
-11|cloudtrap      |animtest      |ZNot Used - CloudRunner - T |00|06|0000|
-12|moonpass       |mmpass        |Moon Mountain Pass          |00|06|0000|
-13|snowmines      |darkicemines  |DarkIce Mines - Top         |00|06|0000|
-14|krashrin2      |animtest      |ZNot Used - Krazoa Shrine   |00|06|0000|
-15|kraztest       |desert        |Ocean Force Point - Bottom  |00|06|0000|
-16|krazchamber    |animtest      |krazchamber                 |00|06|0000|
-17|newicemount    |icemountain   |Ice Mountain                |00|06|0000|
-18|newicemount2   |animtest      |ZNot Used - Ice Mountain 2  |00|06|0000|
-19|newicemount3   |animtest      |ZNot Used - Ice Mountain 3  |00|06|0000|
-1a|animtest       |animtest      |Animtest                    |00|06|0000|
-1b|snowmines2     |darkicemines2 |DarkIce Mines - Bottom      |00|06|0000|
-1c|snowmines3     |bossgaldon    |BOSS DarkIce                |00|06|0000|
-1d|capeclaw       |capeclaw      |Cape Claw                   |00|06|0000|
-1e|insidegal      |insidegal     |ZNot Used - Inside Galleon  |00|06|0000|directory missing
-1f|dfshrine       |dfshrine      |Test Of Combat              |00|06|0000|
-20|mmshrine       |mmshrine      |Test Of Fear                |00|06|0000|
-21|ecshrine       |ecshrine      |Test Of Skill               |00|06|0000|
-22|gpshrine       |gpshrine      |Test Of Knowledge           |00|06|0000|
-23|diamondbay     |dbay          |ZNot Used - Diamond Bay     |00|06|0000|directory missing
-24|earthwalker    |animtest      |ZNot Used - EarthWalker Tem |00|06|0000|
-25|willow         |animtest      |ZNot Used - Willow Grove    |00|06|0000|
-26|arwing         |arwing        |ArWing Level - Andross      |04|06|0000|
-27|dbshrine       |dbshrine      |Test Of Strength            |00|06|0000|
-28|nwshrine       |nwshrine      |BOSS Scales                 |00|06|0000|
-29|ccshrine       |worldmap      |World Map                   |04|06|0000|choosing where to fly to
-2a|wgshrine       |animtest      |ZNot Used - WGShrine        |00|06|0000|
-2b|cloudrace      |cloudrace     |CloudRunner - Race          |00|06|0000|
-2c|finalboss      |bossdrakor    |BOSS Drakor                 |00|06|0000|
-2d|wminsert       |animtest      |ZNot Used - WMinsert        |00|06|0000|
-2e|snowmines4     |animtest      |ZNot Used - DarkIce Mines - |00|06|0000|
-2f|snowmines5     |animtest      |ZNot Used - DarkIce Mines - |00|06|0000|
-30|trexboss       |bosstrex      |BOSS TRex                   |00|06|0000|
-31|mikelava       |animtest      |ZNot Used - MikesLava       |00|06|0000|
-32|dfptop         |dfptop        |Ocean Force Point - Top     |00|06|0000|
-33|swapstore      |shop          |Shop                        |00|06|0000|ThornTail store
-34|dragbot        |dragrockbot   |Dragon Rock - Bottom        |00|06|0000|
-35|kamdrag        |animtest      |ZNot Used - BOSS Kamerian D |00|06|0000|
-36|magicave       |magiccave     |Magic Cave - Small\Big      |00|06|0000|caves where staff upgrades are found - has backslash
-37|duster         |cloudjoin     |ZNot Used - Duster Cave     |00|06|0000|directory missing
-38|linkb          |linkb         |LinkB - Ice2Wastes          |00|06|0000|
-39|cloudjoin      |animtest      |ZNot Used - CloudRunner2Rac |00|06|0000|
-3a|arwingtoplanet |arwingtoplanet|Arwing to Planet            |04|06|0000|flying to Dino Planet
-3b|arwingdarkice  |arwingdarkice |Arwing Darkice              |04|06|0000|
-3c|arwingcloud    |arwingcloud   |Arwing Cloud                |04|06|0000|
-3d|arwingcity     |arwingcity    |Arwing City                 |04|06|0000|
-3e|arwingdragon   |arwingdragon  |Arwing Dragon               |04|06|0000|
-3f|gamefront      |gamefront     |Game Front                  |04|06|0000|title screen
-40|linklevel      |linklevel     |LinkK - Nik Test            |00|06|0000|directory missing
-41|greatfox       |greatfox      |Great Fox                   |00|06|0000|probably first scene where Fox receives mission
-42|linka          |linka         |LinkA - Warpstone to Others |00|06|0000|
-43|linkc          |linkc         |LinkC - Wastes to Hollow    |00|06|0000|
-44|linkd          |linkd         |LinkD - Darkmines top 2 bot |00|06|0000|
-45|linke          |linke         |LinkE - hollow to moon pass |00|06|0000|
-46|linkf          |linkf         |LinkF - moonpass to volcano |00|06|0000|
-47|linkg          |linkg         |LinkG - hollow to lightfoot |00|06|0000|
-48|linkh          |linkh         |LinkH - lightfoot to capecl |00|06|0000|
-49|linkj          |linkj         |LinkJ - capeclaw 2 ocean fo |00|06|0000|
-4a|linki          |linki         |LinkI - CloudRunner2Race    |00|06|0000|
+ID|Romlist        |Directory Name|Name from MAPINFO.bin       |T|Note
+--|---------------|--------------|----------------------------|-|----
+00|frontend       |shipbattle    |Ship Battle                 |0|Start of game, Krystal vs ship
+01|frontend2      |animtest      |ZNot Used - Front End2      |3|only map where T = 3
+02|dragrock       |dragrock      |Dragon Rock - Top           |0|
+03|krazoapalace   |animtest      |ZNot Used - Krazoa Palace   |0|Unused maps are prefixed with Z
+04|temple         |volcano       |Volcano Force Point         |0|
+05|hightop        |animtest      |Rolling Demo - Just In Case |0|
+06|discovery      |animtest      |ZNot Used - Discovery Falls |0|
+07|hollow         |swaphol       |ThornTail Hollow            |0|Originally called SwapStone Hollow
+08|hollow2        |swapholbot    |ThornTail Hollow - Undergro |0|
+09|mazecave       |mazecave      |MazeTest                    |0|
+0a|wastes         |nwastes       |SnowHorn Wastes             |0|
+0b|warlock        |warlock       |Krazoa Palace               |0|Originally called Warlock Mountain
+0c|fortress       |crfort        |CloudRunner Fortress        |0|
+0d|wallcity       |wallcity      |Walled City                 |0|
+0e|swapcircle     |lightfoot     |LightFoot Village           |0|
+0f|cloudtreasure  |cloudtreasure |ZNot Used - CloudRunner - T |0|directory missing
+10|clouddungeon   |clouddungeon  |CloudRunner - Dungeon       |0|
+11|cloudtrap      |animtest      |ZNot Used - CloudRunner - T |0|
+12|moonpass       |mmpass        |Moon Mountain Pass          |0|
+13|snowmines      |darkicemines  |DarkIce Mines - Top         |0|
+14|krashrin2      |animtest      |ZNot Used - Krazoa Shrine   |0|
+15|kraztest       |desert        |Ocean Force Point - Bottom  |0|
+16|krazchamber    |animtest      |krazchamber                 |0|
+17|newicemount    |icemountain   |Ice Mountain                |0|
+18|newicemount2   |animtest      |ZNot Used - Ice Mountain 2  |0|
+19|newicemount3   |animtest      |ZNot Used - Ice Mountain 3  |0|
+1a|animtest       |animtest      |Animtest                    |0|
+1b|snowmines2     |darkicemines2 |DarkIce Mines - Bottom      |0|
+1c|snowmines3     |bossgaldon    |BOSS DarkIce                |0|
+1d|capeclaw       |capeclaw      |Cape Claw                   |0|
+1e|insidegal      |insidegal     |ZNot Used - Inside Galleon  |0|directory missing
+1f|dfshrine       |dfshrine      |Test Of Combat              |0|
+20|mmshrine       |mmshrine      |Test Of Fear                |0|
+21|ecshrine       |ecshrine      |Test Of Skill               |0|
+22|gpshrine       |gpshrine      |Test Of Knowledge           |0|
+23|diamondbay     |dbay          |ZNot Used - Diamond Bay     |0|directory missing
+24|earthwalker    |animtest      |ZNot Used - EarthWalker Tem |0|
+25|willow         |animtest      |ZNot Used - Willow Grove    |0|
+26|arwing         |arwing        |ArWing Level - Andross      |4|
+27|dbshrine       |dbshrine      |Test Of Strength            |0|
+28|nwshrine       |nwshrine      |BOSS Scales                 |0|
+29|ccshrine       |worldmap      |World Map                   |4|choosing where to fly to
+2a|wgshrine       |animtest      |ZNot Used - WGShrine        |0|
+2b|cloudrace      |cloudrace     |CloudRunner - Race          |0|
+2c|finalboss      |bossdrakor    |BOSS Drakor                 |0|
+2d|wminsert       |animtest      |ZNot Used - WMinsert        |0|
+2e|snowmines4     |animtest      |ZNot Used - DarkIce Mines - |0|
+2f|snowmines5     |animtest      |ZNot Used - DarkIce Mines - |0|
+30|trexboss       |bosstrex      |BOSS TRex                   |0|
+31|mikelava       |animtest      |ZNot Used - MikesLava       |0|
+32|dfptop         |dfptop        |Ocean Force Point - Top     |0|
+33|swapstore      |shop          |Shop                        |0|ThornTail store
+34|dragbot        |dragrockbot   |Dragon Rock - Bottom        |0|
+35|kamdrag        |animtest      |ZNot Used - BOSS Kamerian D |0|
+36|magicave       |magiccave     |Magic Cave - Small\Big      |0|caves where staff upgrades are found - has backslash
+37|duster         |cloudjoin     |ZNot Used - Duster Cave     |0|directory missing
+38|linkb          |linkb         |LinkB - Ice2Wastes          |0|
+39|cloudjoin      |animtest      |ZNot Used - CloudRunner2Rac |0|
+3a|arwingtoplanet |arwingtoplanet|Arwing to Planet            |4|flying to Dino Planet
+3b|arwingdarkice  |arwingdarkice |Arwing Darkice              |4|
+3c|arwingcloud    |arwingcloud   |Arwing Cloud                |4|
+3d|arwingcity     |arwingcity    |Arwing City                 |4|
+3e|arwingdragon   |arwingdragon  |Arwing Dragon               |4|
+3f|gamefront      |gamefront     |Game Front                  |4|title screen
+40|linklevel      |linklevel     |LinkK - Nik Test            |0|directory missing
+41|greatfox       |greatfox      |Great Fox                   |0|probably first scene where Fox receives mission
+42|linka          |linka         |LinkA - Warpstone to Others |0|
+43|linkc          |linkc         |LinkC - Wastes to Hollow    |0|
+44|linkd          |linkd         |LinkD - Darkmines top 2 bot |0|
+45|linke          |linke         |LinkE - hollow to moon pass |0|
+46|linkf          |linkf         |LinkF - moonpass to volcano |0|
+47|linkg          |linkg         |LinkG - hollow to lightfoot |0|
+48|linkh          |linkh         |LinkH - lightfoot to capecl |0|
+49|linkj          |linkj         |LinkJ - capeclaw 2 ocean fo |0|
+4a|linki          |linki         |LinkI - CloudRunner2Race    |0|
 
 From here on, there appears to be no corresponding directory.
 (The directory table only goes up to entry 0x4A.)
 The different naming convention also suggests they may be from later in development.
 
-These are the only ones to use the ObjType field. Although this function was removed at some point during development, the object IDs still seem to match up with the final version.
+These are the only ones to use the ObjType field. Although this function was removed at some point during development, the object IDs still seem to match up with the final version. Also, all maps in this list have T (Map Type) 1.
 
-ID|Romlist        |Name from MAPINFO.bin       |Tp|P2|ObjType         |Note
---|---------------|----------------------------|--|--|----------------|----
-4b|dfpodium       |dfpodium                    |01|06|0000            |
-4c|dfcradle       |dfcradle                    |01|06|0000            |
-4d|dfcavehatch1   |dfcavehatch1                |01|06|0000            |
-4e|dfcavehatch2   |dfcavehatch2                |01|06|0000            |
-4f|scstatue       |scstatue                    |01|06|0000            |
-50|galleonship    |galleonship                 |01|06|008E SB_Galleon |
-51|cfgalleon      |cfgalleon                   |01|06|00CE CFScalesGal|
-52|cfgangplank    |cfgangplank                 |01|06|0000            |
-53|nwtreebridge   |nwtreebridge                |01|06|0000            |
-54|cfdungeonblock |cfdungeonblock              |01|06|00B3 CFDungeonBl|
-55|cloudrunnermap |cloudrunnermap              |01|06|008C SB_Cloudrun|
-56|ccbridge       |ccBridge                    |01|06|0099 CCBridge   |
-57|cfcolumn       |cfcolumn                    |01|06|0782 CF_BobbingC|
-58|nwboulder      |nwboulder                   |01|06|0000            |
-59|cfprisondoor   |cfprisondoor                |01|06|00C1 CFPrisonDoo|
-5a|cfprisoncage   |cfprisoncage                |01|06|0127 CFPrisonCag|
-5b|nwtreebridge2  |nwtreebridge2               |01|06|01DB NW_treebrid|
-5c|dim2iceblock1  |dim2 ice block1             |01|06|07C7 DIM2IcePlat|
-5d|dimpushblock   |dimpushblock                |01|06|01CB DIMWoodDoor|
-5e|dim2iceblock2  |dim2 ice block2             |01|06|07C9 DIM2IcePlat|
-5f|dimhornplinth  |dimhornplinth               |01|06|0000            |
-60|nwshcolpush    |nwshcolpush                 |01|06|0000            |
-61|dim2lift       |dim2lift                    |01|06|0000            |
-62|dim2icefloe    |dim2icefloe                 |01|06|0111 DIM2IceFloe|
-63|dim2icefloe1   |dim2icefloe1                |01|06|0109 DIM2IceFloe|
-64|dim2icefloe2   |dim2icefloe2                |01|06|010D DIM2IceFloe|
-65|cfliftplat     |cfliftplat                  |01|06|0000            |
-66|imspacecraft   |imspacecraft                |01|06|0168 IMAnimSpace|
-67|dimbossgut     |dimbossgut                  |01|06|0155 DIM_BossGut|
-68|wmcolrise      |wmcolrise                   |01|06|015D WM_colrise |
-69|vfpslide1      |vfpslide1                   |01|06|03BA VFP_Platfor|
-6a|vfpslide2      |vfpslide2                   |01|06|03C0 VFPLavaBloc|
-6b|drpushcart     |drpushcart                  |01|06|0418 DR_PushCart|
-6c|drliftplat     |drliftplat                  |01|06|03B1 DR_Platform|
-6d|dim2stonepillar|dim2stonepillar             |01|06|00F2 DIM2StonePi|
-6e|bossdrakorflatr|bossdrakorrock              |01|06|07DF WCPushBlock|
-6f|wcbouncycrate  |wcbouncycrate               |01|06|04FE WCBouncyCra|
-70|wcpushblock    |wcpushblock                 |01|06|0515 WCPushBlock|
-71|wctemplelift   |wctemplelift                |01|06|0528 WCMoonTempl|
-72|KamColumn      |kameriancolumn              |01|06|0000            |
-73|dbstepstone    |dbstepstone                 |01|06|0000            |
-74|vfppushblock   |vfppushblock                |01|06|0857 VFP_Bobbing|
+ID|Romlist        |Name from MAPINFO.bin       |ObjType         |Note
+--|---------------|----------------------------|----------------|----
+4b|dfpodium       |dfpodium                    |0000            |
+4c|dfcradle       |dfcradle                    |0000            |
+4d|dfcavehatch1   |dfcavehatch1                |0000            |
+4e|dfcavehatch2   |dfcavehatch2                |0000            |
+4f|scstatue       |scstatue                    |0000            |
+50|galleonship    |galleonship                 |008E SB_Galleon |
+51|cfgalleon      |cfgalleon                   |00CE CFScalesGal|
+52|cfgangplank    |cfgangplank                 |0000            |
+53|nwtreebridge   |nwtreebridge                |0000            |
+54|cfdungeonblock |cfdungeonblock              |00B3 CFDungeonBl|
+55|cloudrunnermap |cloudrunnermap              |008C SB_Cloudrun|
+56|ccbridge       |ccBridge                    |0099 CCBridge   |
+57|cfcolumn       |cfcolumn                    |0782 CF_BobbingC|
+58|nwboulder      |nwboulder                   |0000            |
+59|cfprisondoor   |cfprisondoor                |00C1 CFPrisonDoo|
+5a|cfprisoncage   |cfprisoncage                |0127 CFPrisonCag|
+5b|nwtreebridge2  |nwtreebridge2               |01DB NW_treebrid|
+5c|dim2iceblock1  |dim2 ice block1             |07C7 DIM2IcePlat|
+5d|dimpushblock   |dimpushblock                |01CB DIMWoodDoor|
+5e|dim2iceblock2  |dim2 ice block2             |07C9 DIM2IcePlat|
+5f|dimhornplinth  |dimhornplinth               |0000            |
+60|nwshcolpush    |nwshcolpush                 |0000            |
+61|dim2lift       |dim2lift                    |0000            |
+62|dim2icefloe    |dim2icefloe                 |0111 DIM2IceFloe|
+63|dim2icefloe1   |dim2icefloe1                |0109 DIM2IceFloe|
+64|dim2icefloe2   |dim2icefloe2                |010D DIM2IceFloe|
+65|cfliftplat     |cfliftplat                  |0000            |
+66|imspacecraft   |imspacecraft                |0168 IMAnimSpace|
+67|dimbossgut     |dimbossgut                  |0155 DIM_BossGut|
+68|wmcolrise      |wmcolrise                   |015D WM_colrise |
+69|vfpslide1      |vfpslide1                   |03BA VFP_Platfor|
+6a|vfpslide2      |vfpslide2                   |03C0 VFPLavaBloc|
+6b|drpushcart     |drpushcart                  |0418 DR_PushCart|
+6c|drliftplat     |drliftplat                  |03B1 DR_Platform|
+6d|dim2stonepillar|dim2stonepillar             |00F2 DIM2StonePi|
+6e|bossdrakorflatr|bossdrakorrock              |07DF WCPushBlock|
+6f|wcbouncycrate  |wcbouncycrate               |04FE WCBouncyCra|
+70|wcpushblock    |wcpushblock                 |0515 WCPushBlock|
+71|wctemplelift   |wctemplelift                |0528 WCMoonTempl|
+72|KamColumn      |kameriancolumn              |0000            |
+73|dbstepstone    |dbstepstone                 |0000            |
+74|vfppushblock   |vfppushblock                |0857 VFP_Bobbing|
 
 Although `animtest` is unused (and contains only one object, a `setuppoint`),
 the game does look at its files sometimes, notably at the title screen.
 This might have to do with `frontend2`?
 
-`Tp` is the map type:
+`T` is the map type:
 * 00: Normal map
 * 01: Normal submap
 * 02: Special map - unloads all objects immediately upon loading (unused)
