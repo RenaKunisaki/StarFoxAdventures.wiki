@@ -164,13 +164,22 @@ Just like `OBJINDEX.bin`, this maps model IDs to different model IDs, but this t
 
 
 # MAPINFO.bin
-This file contains the name, type, and some unknown parameters for each map.
+This file contains the name, type, and some unknown parameters for each map. This info is mostly unused by the game.
 
-Offset|Type    |Name |Note
-------|--------|-----|----
-000000|char[28]|name |Null-padded but not terminated; unused
-00001C|u8      |type |Map type
-00001D|u8      |?    |Always 6
-00001E|u16     |?    |
+Offset|Type    |Name   |Note
+------|--------|-------|----
+000000|char[28]|name   |Null-padded but not terminated
+00001C|u8      |type   |Map type
+00001D|u8      |?      |Always 6
+00001E|u16     |objType|Unused
+
+* **name**: Would be displayed in a debug menu; unused in final version.
+* **type**: Type of map:
+    * 0: Normal map
+    * 1: Normal submap (unsure what's different about this)
+    * 2: Special map (unused, deletes all objects when loaded)
+    * 3: Special submap (unused, deletes all objects when loaded)
+    * 4: Special map (Arwing levels, title screen, world map)
+* **objType**: Not used. In previous versions, was an ObjDef ID to use as the player object instead of Sabre/Krystal.
 
 Refer to the [list of maps](MapList) for values.
