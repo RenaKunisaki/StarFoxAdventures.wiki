@@ -11,6 +11,8 @@ Offset|Type |Description
 000008|u32  |Offset of data (add 0x18 to this value)
 00000C|?    |Presumably extra metadata goes here?
 
+Following is uncompressed data of any format.
+
 ## F0F0F0F0
 Similar to E0E0E0E0, but for compressed data. Not sure if this is used in the final version.
 
@@ -46,8 +48,8 @@ Unknown compressed data format. Expected by `default.dol`, but no files are avai
 Table file. These don't have a specific format or signature, but most are one of three types:
 - An array of `u32` offsets. In some cases the actual offset is this value times 2 or 4.
 - An array of `u32` offsets in which the high bits have special meaning.
- - Usually, 0x10 means load from this map, 0x20 means load from the other loaded map (??? why?), 0x00 means don't load this (ie the asset isn't present in this map), and the other bits are ignored.
- - In the case of textures, 0x80 and 0x40 tell which map to load for/from, and the remaining 6 bits are a count telling how many mipmaps and/or animation frames the texture has.
+    - Usually, 0x10 means load from this map, 0x20 means load from the other loaded map (??? why?), 0x00 means don't load this (ie the asset isn't present in this map), and the other bits are ignored.
+    - In the case of textures, 0x80 and 0x40 tell which map to load for/from, and the remaining 6 bits are a count telling how many mipmaps and/or animation frames the texture has.
 - An array of `u16` offsets or indices. Usually these map IDs to indices into a table file; eg `MODELIND.bin` is an array of indices into `MODELS.tab`, with each element corresponding to a model ID.
 
 ## ZLB
