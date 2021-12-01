@@ -198,12 +198,13 @@ interpreter: 0x80083710 seqDoSubCmd0B
 * s16 index (high 10 bits) and op (low 6 bits)
 * param is signed for ops 2 and 3, else unsigned
 * max 20 commands
+* names extracted from default.dol
 
-* 0x01: set curve time to `param` and end script
+* 0x01 "JUMPTOTIME": set curve time to `param` and end script
     * only executes if we haven't already encountered a jump command (0x01, 0x04, 0x0A)
     * probably "set resume position and wait for next frame/trigger"
 * 0x02: Subcommand using `index` as command:
-    * 0x00: Enqueue an object-specific command on this object.
+    * 0x00 "MESSAGE_SET": Enqueue an object-specific command on this object.
         * state.field_80 = param
         * state.field_81[state.nCurveIds++] = param
         * max 10 commands (hmmmm, max 10 events, too...)
@@ -211,26 +212,26 @@ interpreter: 0x80083710 seqDoSubCmd0B
         * It appears there are two default commands for objects that don't implement their own:
             * 0x0A: add staff to object (presumably for AnimKrystal)
             * 0x0B: Remove child 0 (ie the staff)
-    * 0x01: `state->field_60 = param`
+    * 0x01 "COUNTER_SET": `state->field_60 = param`
         * this field seems to only be used for test/set commands
-    * 0x02: do nothing?
-    * 0x03: `seqGlobal1 = param`
-    * 0x04: `seqGlobal2 = param`
-    * 0x05: `objSeqBool[state->seqIdx] = param`
-    * 0x06: set a GameBit (specified somewhere else; `state->field_6A`) to `param != 0`
-* 0x03: `if(index == 0) state->field_60 += param`
-* 0x04: pause the script until condition `index` is false
+    * 0x02 (no name): do nothing?
+    * 0x03 "ANIMCOUNT1_SET": `seqGlobal1 = param`
+    * 0x04 "ANIMCOUNT2_SET": `seqGlobal2 = param`
+    * 0x05 "FLAGS_SET": `objSeqBool[state->seqIdx] = param`
+    * 0x06 (no name): set a GameBit (specified somewhere else; `state->field_6A`) to `param != 0`
+* 0x03 "COUNTER_ADD": `if(index == 0) state->field_60 += param`
+* 0x04 "PAUSE": pause the script until condition `index` is false
     * reset curve time to where it was at the beginning of this script
     * end script
     * Function `80084ce4` scans for this command, uses its param as a condition,
       and returns `max(0, time-10)` of the command
     * executes even if we previously encountered a jump command
-* 0x05: end script
-* 0x06: Subcommand 6 (see below)
+* 0x05 "CONTINUE": end script
+* 0x06 (no name): Subcommand 6 (see below)
     * index = opcode, param = param (truncated to u8)
-* 0x07: send a [message](Objects#message-queue) to an object
+* 0x07 "MESSAGE": send a [message](Objects#message-queue) to an object
     * `index` is used as an index into a message table (see below). The message parameter is the object executing the command.
-* 0x08: set event type `index` to jump to label `param`
+* 0x08 "DECISION": set event type `index` to jump to label `param`
     * Event types:
     * 0x12: A pressed
     * 0x13: B pressed
@@ -238,8 +239,8 @@ interpreter: 0x80083710 seqDoSubCmd0B
     * else: `state->testEvent(target, this) != 0`
         * or only 0x1B?
     * executing an event will jump to the label assigned to it and clear all event labels.
-* 0x09: define label `param`
-* 0x0A: evaluate condition `index`; if true, goto label `param`
+* 0x09 "JUMPTARGET": define label `param`
+* 0x0A "JUMPTOLABEL": evaluate condition `index`; if true, goto label `param`
     * only executes if we haven't already encountered a jump command
 
 
