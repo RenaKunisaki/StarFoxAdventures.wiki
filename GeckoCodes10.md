@@ -223,6 +223,13 @@ This shortens the normal button code to enable the level select feature. Just pr
 ```
 (doesn't change the text or icon. Does nothing, but plays unused voice clip.)
 
+### Unused Tricky Guard Function
+(by Rena)
+```
+0431D340 8013FFB8
+```
+When Tricky notices a baddie, he'll try to push them away and growl. This replaces his "growl at baddie" function with an unused "guard" function.
+
 ### Change Language
 (by Rena)
 ```
@@ -376,6 +383,13 @@ default is `42700000`, meaning 60.0
 ```
 043E6F78 49100000
 ```
+
+### Change Enemy Loot Drop Rate
+(by Rena)
+```
+02148EAA 000000xx
+```
+xx is 0 to 0x64, the percent chance of NOT dropping something. Some enemies still won't drop anything no matter what.
 
 ## Misc
 ### Bypass "Not Same Memory Card"
