@@ -119,36 +119,38 @@ This means the attributes' points must be ordered - first the points for attribu
 The sequence actions list is a script used to control the curve animation further and trigger events at certain points along the curve.
 
 Commands:
-* 0x00: Wait until curve time >= `param`.
+* 0x00 "SETTIME": Wait until curve time >= `param`.
     * If less than current time, wait until next frame.
     * Most scripts begin with this command with param 0, presumably just to set the start time.
-* 0x01: Relates to camera animation.
-* 0x02: Play animation. (Affects object currently running the sequence.)
+* 0x01 "MOVEMODE": Relates to camera animation.
+* 0x02 "ANIM": Play animation. (Affects object currently running the sequence.)
     * `param & 0xFFF`: anim ID.
-    * `(param >> 12) * 16`: anim duration.
+    * `(param >> 12) * 16`: anim duration (or start frame?).
     * If object is a player character, and anim ID is < 4, add 0x531 to anim ID.
-* 0x03: Toggle whether the target object is attached to this one.
+* 0x03 "OVERRIDE": Toggle whether the target object is attached to this one.
     * When attached, it will copy this object's transformation matrix every frame.
     * Param 0x1C (s16) of this object's ObjDef specifies the target object: 0=None, 1=Player, 2=Tricky, else=?
     * This also activates the letterbox mode.
-* 0x04: Relates to models.
+* 0x04 "VTXANIM": Relates to models.
     * Only low byte of param is used.
     * if param < 0xF, a different index is used (2 instead of 0)
     * param - 1 is passed to an animation function as the 'start' or 'end' param (unsure which)
     * seems related to mouth movements
-* 0x05: ?
-* 0x06: Play sound `param & 0x0FFF`, emanating from current object.
-    * if `param >> 12 == 0xF` the sound ID is also saved. probably this means something like "until stopped"
-* 0x07: Toggle whether the Y coordinate is animated.
-* 0x09: Set the curve time position to `param` after this script finishes.
-* 0x0A: ?
+    * `printf(s_VTXANIM:_move=%d_vel=%d_802f3f28,script->param & 0xff,script->param >> 8 & 0xff);`
+* 0x05 "SOFTWARE": ?
+* 0x06 "SFX": Play sound `param & 0x0FFF`, emanating from current object.
+    * `param >> 12 == 0xF` is volume. If 0xF, the sound ID is also saved. probably this means something like "until stopped"
+* 0x07 "GROUND_MODE": Toggle whether the Y coordinate is animated.
+* 0x08 "TUNE": ?
+* 0x09 "ANGLE_MODE": Set the curve time position to `param` after this script finishes. (Possibly outdated name)
+* 0x0A "LOOK_AT": ?
 * 0x0B: Enqueue some [background commands](Scripting#background-commands-subcommand-0x0b) (param+1=number of commands).
     * These commands are run in the background from the game's main loop.
-* 0x0C: ?
-* 0x0D: Enqueue a different [background command](Scripting#subcommand-0x0d). High 4 bits of `param` are command, low 12 are parameter.
-* 0x0E: Show NPC dialogue (GameText `param`) and wait for the player to advance through it.
+* 0x0C "SPEECH": ?
+* 0x0D "ENVFX": Enqueue a different [background command](Scripting#subcommand-0x0d). High 4 bits of `param` are command, low 12 are parameter.
+* 0x0E "STORYBOARD": Show NPC dialogue (GameText `param`) and wait for the player to advance through it.
     * Each 'phrase' of the GameText is one line, which stays visible until the player presses A. Long lines will wrap around, but only one line fits on the screen, so this isn't useful.
-* 0x0F: Do some weird shit with sounds.
+* 0x0F "SFX_WITH_DURATION": Do some weird shit with sounds.
     * This command's `time` field is ignored.
     * `param >> 12` has some meaning, including where to copy the param to
     * This command is self-modifying. When executed, it:
@@ -277,11 +279,11 @@ targets:
 * any: all objects able to receive messages
 
 
-### SubCommand 0x0D
+### SubCommand 0x0D (ENVFX)
 * 0x0: Play song `param+1` (maybe only certain songs?)
     * the only accepted IDs are 0xD9 (a victory theme) and 0x92 (chanting)
 * 0x1: ?
-* 0x2: Passes `param` to `getEnvFxAct`
+* 0x2: Load environment effect `param`.
 * 0x3: Do particle effect `param` from current object.
 * 0x4: Do nothing. (XXX is this used?) Calls `0x80008B6C` which just returns -1.
 * 0x5: Load DLL `param+0xAB`, call a function in it, and unload it.
@@ -366,7 +368,7 @@ targets:
 * 0x14: set player state flags_360 | 0x00040000
 * 0x15: clear player state flags_360 | 0x00040000
 * 0x16: set player state flags_360 | 0x00020000
-* 0x17: make player jump or throw or something
+* 0x17: throw away currently held object
 * 0x18: put away staff
 * 0x19: gplayGotoRestartPoint
 * 0x1A: show some NPC dialogue
@@ -456,7 +458,9 @@ targets:
 * 0x2D: Disable motion blur filter
 * 0x2E: Enable monochrome filter
 * 0x2F: Disable monochrome filter
-* 0x30, 0x31, 0x32: do something with envfx and player
+* 0x30: Disable rain; Load envfx 0x134, 0x135, 0x142
+* 0x31: Disable rain; Load envfx 0x136, 0x137, 0x143
+* 0x32: Enable rain; Load envfx 0x134, 0x135, 0x142; and reload weather FX
 * 0x33: set camera speed? to param
 * 0x41: ?
 
@@ -582,7 +586,7 @@ Commands: (xx=param1, yy=param2)
 * 0x05: Do nothing
 * 0x06: Trigger camera action `xx` param `yy` (`0x80102aa0 Camera_triggerAction(xx, yy, 0)`)
 * 0x08: Subcommand xx (XXX commands)
-* 0x0A: Trigger environmental effect #`xxxx`
+* 0x0A: Trigger environmental effect #`xxxx` (ENVFXACT.BIN)
     * 0x0000, 0x0005, 0x0008: Remove fog
     * 0x0001: Snow
     * 0x0004: Fade everything to red
