@@ -138,8 +138,8 @@ savegame|save game files used for debug chapter select
 * /OBJHITS.bin - object hitboxes? related to HITS.bin?
 
 ## Text
-* /GAMETEXT.bin,tab - used? format?
-    * pretty sure this is unused, but it contains old versions of dialogue, so interesting to look into.
+* /GAMETEXT.bin,tab - format?
+    * not used, but it contains old versions of dialogue, so interesting to look into.
 
 ## Unknown
 * [/CHAPBITS.bin](ChapBits) - almost all zeros

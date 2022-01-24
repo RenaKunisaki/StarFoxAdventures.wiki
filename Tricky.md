@@ -51,9 +51,9 @@ The name and description for the shop are still present:
 
 The save file stores Tricky's current and maximum energy. During normal gameplay, the maximum is always 20 (5 mushrooms). Changing it will function correctly, but won't affect the HUD.
 
-## Kite
+## Kyte
 
-Originally, Krystal also had a sidekick named Kyte, who would have done similar tasks as Tricky. Unfortunately it seems the only remnant of this is his model, which is the caged bird on Scales' galleon (internally named CageKyte).
+Originally, Krystal also had a sidekick named Kyte, who would have done similar tasks as Tricky. Unfortunately it seems the only remnant of this is his model, which is the caged bird on Scales' galleon (internally named CagedKyte).
 
 There's evidence to suggest Krystal was the one to visit LightFoot Village, meaning she was probably the one to be tied up; from this we can infer Kyte, rather than a queen who conveniently flew by, was likely the one to help in this minigame.
 

@@ -57,6 +57,8 @@ Flag|Name                |Description
 
 ## Object-Specific Data
 
+(XXX this list is very out of date)
+
 ### DIMCannon
 Cannon used in snowy maps.
 * 0x1A: a GameBit

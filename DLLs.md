@@ -1,6 +1,4 @@
-Like many N64 games, this game uses a "Dynamically Loaded Library" or "overlay" system to reduce RAM usage by paging code in and out of memory as needed. When the game was moved to GameCube, this system was kept, but is mostly vestigial, as all the code is kept in RAM at all times. Nevertheless, the game does still "load" and "unload" DLLs, though this does nothing but change a reference counter.
-
-("DLL" usually stands for "Dynamically *Linked* Library", but there's no dynamic linking involved here.)
+Like many N64 games, this game originally used a "Dynamically Linked Library" or "overlay" system to reduce RAM usage by paging code in and out of memory as needed. When the game was moved to GameCube, this system was kept, but is mostly vestigial, as all the code is kept in RAM at all times. Nevertheless, the game does still "load" and "unload" DLLs, though this does nothing but change a reference counter.
 
 As a result of this design, much of the game's code is cleanly divided into parts. Although DLLs don't have names, we can infer their purpose from the objects that use them. The names listed here are copied from objects and debug messages, or guessed.
 

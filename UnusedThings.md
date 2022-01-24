@@ -38,18 +38,18 @@ Of note, `save1.bin` is not used at all; selecting Chapter 1 just begins a new g
 - GAMETEXT.tab appears to be array of u16 offsets
   - presumably need to be multiplied by something
   - first few entries:
-  0006 02B0 0000 0000  0502 0370 0404 0602
-  0402 0201 0101 0000  0802 0802 020E 0203
-  050E 0702 0202 0202  0203 0202 0202 0202
-  0202 0202 0203 0209  0217 0107 0202 0204
-  up to 2C0 is like this, maybe different format like how the final version has the character definitions.
-  from 2C0:
-  0026 009E 0096 0028  006A 0034 0028 0020
-  0030 000E 0000 0000  00A4 0016 00AA 0048
-  0022 0190 002A 004C  0074 0120 009E 002C
-  0048 0026 0018 0036  0042 0050 0020 002A
-  these look more like lengths than offsets
-  this pattern repeats through the entire file
+   - 0006 02B0 0000 0000  0502 0370 0404 0602
+   - 0402 0201 0101 0000  0802 0802 020E 0203
+   - 050E 0702 0202 0202  0203 0202 0202 0202
+   - 0202 0202 0203 0209  0217 0107 0202 0204
+   - up to 2C0 is like this, maybe different format like how the final version has the character definitions.
+  - from 2C0:
+   - 0026 009E 0096 0028  006A 0034 0028 0020
+   - 0030 000E 0000 0000  00A4 0016 00AA 0048
+   - 0022 0190 002A 004C  0074 0120 009E 002C
+   - 0048 0026 0018 0036  0042 0050 0020 002A
+   - these look more like lengths than offsets
+   - this pattern repeats through the entire file
 - first few texts in .bin:
   - 0000 - 0009: all zeros
   - 000A: CONTINUE
@@ -65,8 +65,7 @@ Of note, `save1.bin` is not used at all; selecting Chapter 1 just begins a new g
   0194 and 00B4 aren't in GAMETEXT.tab at all
   at 0C42: 05 DC FF 2D 04 97 FF 19 00 "(Queen moan)"
   - GameText ID 05DC doesn't seem to exist in final; 0497 is completely unrelated
-  - these could just be control codes
-    - 05 rr gg bb, 04 rr gg bb, 19 ??, text
+  - these could just be control codes: 05 rr gg bb, 04 rr gg bb, 00 text
 
 # SCREENS.bin
 - contains images that would have once been shown in fullscreen
@@ -78,10 +77,6 @@ Of note, `save1.bin` is not used at all; selecting Chapter 1 just begins a new g
 # misc unsorted notes
 
 - the map `dbay` has `animtest` as its parent
-- the lighting debug object loads sometimes in DarkIce Mines. still doesn't appear to function.
-    - The object is "LGTDirectio", ID 0079, def 061C
-    - its ObjectFileStruct.fileId = 0x2AA which is the lighting debug
-    - I think this is actually the light itself and just has leftover nonfunctional debug code attached
 - game text ID 0x02AC is used for the map screen but it has some unused entries:
     - Level [unused]
     - Choose
@@ -101,6 +96,7 @@ Of note, `save1.bin` is not used at all; selecting Chapter 1 just begins a new g
 - warping to map 0x5D gives us AnimTest which is an empty void where Krystal does an animation and then the map reloads
     - after reloading a few times it crashes
     - the objects are: objPtr = 816B22A0 nObjs = 7
+    - the actual AnimTest map isn't empty; this probably happens because we're way out of bounds. no idea why it triggers animations though
 
 - code: 042AB410 38000958
     replaces the fireball spell with an unused(?) rapid-fire laser whose model is missing
