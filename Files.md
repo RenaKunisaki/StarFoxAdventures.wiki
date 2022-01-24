@@ -30,7 +30,7 @@ Excludes the map-specific files mentioned above.
 AMAP.BIN    |  206240|AMAP.TAB    |    5056|related to [Animation](Animation)
 BITTABLE.BIN|   15680|(none)      |       -|Table of [GameBit](GameBits) offsets and table indexes
 CAMACTIO.bin|    2048|(none)      |       -|Defines camera movements
-ENVFXACT.bin|   98304|(none)      |       -|Defines fog, etc
+ENVFXACT.bin|   98304|(none)      |       -|Defines weather effects
 globalma.bin|     768|(none)      |       -|Defines the global coordinates of each map
 HITS.bin    |  392544|HITS.tab    |    6400|related to map hit detection
 MAPINFO.bin |    3744|(none)      |       -|name, type, params for each map - [Map List](MapList) - mostly unused in final version
@@ -126,7 +126,7 @@ savegame|save game files used for debug chapter select
 ## Map related
 * /[mapname]/VOXMAP.bin,tab
 * /HITS.bin,tab
-    * must be related to map hit boxes
+    * related to map hit boxes
     * modXX files refer to these
 * /.tab
 * /modXX.zlb.bin, /modXX.tab
