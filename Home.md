@@ -20,6 +20,7 @@ Most of this research is being done on v1.00.
 * [Formats](Formats) - Common file formats.
 
 ## Game Mechanics
+* [Baddie Loot Drops](BaddieLootDrops) - What determines the items dropped by enemies.
 * [Tricky](Tricky) - Details of how he behaves.
 
 ## Maps
