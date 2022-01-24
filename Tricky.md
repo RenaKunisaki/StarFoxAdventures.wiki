@@ -15,7 +15,7 @@ When the timer reaches 3000, it's divided by two, and he'll try to attack. For t
 
 Since the timer was halved, it's now about 1500 frames, or 25 seconds. Any additional hits during this time will trigger another attack (phase three again) which will also halve the timer (after the hit adds another 600).
 
-This means it takes about 6 rapid hits to trigger an attack; in practice, maybe 7 or 8 if you're not perfectly fast or you miss.
+This means it takes about 6 rapid hits to trigger an attack; in practice, since it takes time to swing the staff, the minimum is most likely 7 with perfect execution.
 
 Offering him food will reset the timer to zero and the state to Idle, even if he's not hungry. Some other things might also reset it such as using Flame on a baddie, but since he doesn't obey, it might not be possible to trigger these.
 
