@@ -19,6 +19,9 @@ Most of this research is being done on v1.00.
 * [Files](Files) - Overview of file structure.
 * [Formats](Formats) - Common file formats.
 
+## Game Mechanics
+* [Tricky](Tricky) - Details of how he behaves.
+
 ## Maps
 * [List of maps](MapList)
 * [Map loading procedure](MapLoading)
