@@ -27,16 +27,17 @@ Flags are a bitfield: `TTHSSSSS`
 - H: Whether this bit has an associated hint text
 - T: Which table this bit belongs to
 
-If the bit has a hint text, the hint text index + 0xF4 gives the GameText ID. The first phrase of this text is the description that shows on the save select screen when the task is cleared; the rest are Slippy's hint for when the task isn't cleared.
+If the bit has a hint text, the hint text index + 0xF4 gives the GameText ID. The first phrase of this text is the description that shows on the save select screen when the task is cleared; the rest are Slippy's hint for when the task isn't cleared. The IDs are in order of when they're encountered in-game, so to display the previous hints, just iterate backward.
 
 Curiosities:
 * Bits 0x95, 0x96 are forced to always be 1 and 0 respectively. These are used to mark items in the [shop](Shop) as always or never available.
   * Many objects' parameters include GameBit IDs, eg to make the object's state or visibility depend on a GameBit. These are often set to 0x95 or 0x96, even though the objects usually also accept 0xFFFF to mean "always".
 * A GameBit's value can be inverted by setting bit 15 of its ID. eg reading bit 0x8095 always returns 0. This capability seems to only be used by a single object. If used on a Bit whose size is greater than 1, the value is masked with 0x1 and then inverted.
-* Although there are only 0xF58 bits, the max bit ID is 0x1EA0 (which is 0xF50 * 2).
+* Bits above 0xF4A may access out of bounds data. The game's range check is incorrect and assumes there are twice as many bits as there actually are. In practice, nothing ever tries to access these.
 * Bit 0x1BE tracks how many scarabs you have, and is displayed in the C menu under Give Scarabs. However, a separate variable tracks how many you have for spending, and is shown in the HUD.
 * Most items use the same bit for "have item" and "bought item"; however, there are a few exceptions, such as Tricky's Ball.
 * Some bits in table 0 have a hint text. Since table 0 isn't saved to the save file, the descriptions can never be seen. This is probably a bug.
+* Many entries in BITTABLE.BIN are all zeroes, suggesting deleted entries.
 
 Map Bits:
 * Some maps have an Act Number, which is a GameBit that ranges from 0 to 15. Objects can be set to only appear during certain acts.
