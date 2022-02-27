@@ -47,6 +47,12 @@ E2000002 80000000
 0422D518 3860000A
 ```
 
+#### Infinite Bombs
+(by Rena)
+```
+0422B798 38600004
+```
+
 #### Finish Instantly
 (by Rena)
 ```
