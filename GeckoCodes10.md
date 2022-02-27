@@ -129,6 +129,13 @@ E2000001 00000000
 ```
 `xxxxxxxx` is a float from 0 (00:00:00) to 86399 (23:59:59). Use `4728C000` for noon.
 
+### Disable Cutscene Letterboxing
+(by Rena)
+```
+0400E398 38000000
+```
+Change the last 2 digits to 41 if you want to always have letterboxing.
+
 
 ## Debug
 ### Debug Print
