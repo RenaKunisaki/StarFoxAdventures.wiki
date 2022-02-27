@@ -60,6 +60,45 @@ E2000002 80000000
 ```
 (use with Always Have 10 Gold Rings)
 
+#### Always Best Laser
+(by Rena)
+```
+0422BBF4 38000002
+```
+
+#### Rapid Fire (hold A)
+(by Rena)
+```
+043E6F04 00000000
+```
+
+#### Even Rapider Fire
+(by Rena)
+```
+0422D1F4 38000000
+```
+
+#### Double Bomb
+(by Rena)
+```
+0422B910 38000001
+```
+(Activates an unused powerup that fires two bombs at once. They usually blow eachother up, though. This does consume two bombs per shot.)
+
+#### Slow Lasers
+(by Rena)
+```
+043E6FE0 40B40000
+```
+(hold A for trippy light show!)
+
+#### Out of COntrol
+(by Rena)
+```
+043E6ED0 40800000
+```
+(the Arwing keeps accelerating, and other wacky things)
+
 ## Visual Tweaks
 ### Fur Effect Always On
 (by retroben)
