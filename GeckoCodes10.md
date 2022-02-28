@@ -78,27 +78,6 @@ E2000002 80000000
 0422D1F4 38000000
 ```
 
-#### Double Bomb
-(by Rena)
-```
-0422B910 38000001
-```
-(Activates an unused powerup that fires two bombs at once. They usually blow eachother up, though. This does consume two bombs per shot.)
-
-#### Slow Lasers
-(by Rena)
-```
-043E6FE0 40B40000
-```
-(hold A for trippy light show!)
-
-#### Out of COntrol
-(by Rena)
-```
-043E6ED0 40800000
-```
-(the Arwing keeps accelerating, and other wacky things)
-
 ## Visual Tweaks
 ### Fur Effect Always On
 (by retroben)
@@ -122,8 +101,7 @@ E2000002 80000000
 054F68BC 00000003
 054F68C4 40000000
 ```
-
-Somehow looks great with the adjusted Y axis for correct looking visual representation.
+"Somehow looks great with the adjusted Y axis for correct looking visual representation."
 
 ### Disable All HUD Elements + Fade Effects
 (by Rena)
@@ -181,6 +159,12 @@ E2000001 00000000
 ```
 Change the last 2 digits to 41 if you want to always have letterboxing.
 
+### Eyes Always Glow
+(by Rena)
+```
+042B5300 36800001
+```
+Krazoa Spirit effect; change last digit to 0 to make eyes never glow.
 
 ## Debug
 ### Debug Print
@@ -257,7 +241,7 @@ C607D6DC 80137948
 ```
 040559C8 60000000
 ```
-(prints to `OSReport` console reason for loading/not loading each object)
+(prints to `OSReport` console reason for loading/not loading each object; very laggy)
 
 ### Press Z for Level Select
 (by Rena)
@@ -310,6 +294,13 @@ E2000001 80000000
 ```
 (press B to activate)
 
+
+### Arwing Double Bomb
+(by Rena)
+```
+0422B910 38000001
+```
+(Activates an unused powerup that fires two bombs at once. They usually blow eachother up, though. This does consume two bombs per shot.)
 
 ## Game Tweaks
 ### No Save Confirmation
@@ -590,3 +581,17 @@ E2000002 80000000
 003E6F74 0000003F
 003E6F7C 0000003F
 ```
+
+### Out of Control Arwing
+(by Rena)
+```
+043E6ED0 40800000
+```
+(the Arwing keeps accelerating, and other wacky things)
+
+### Slow Arwing Lasers
+(by Rena)
+```
+043E6FE0 40B40000
+```
+(hold A for trippy light show!)
