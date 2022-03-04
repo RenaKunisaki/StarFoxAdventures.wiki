@@ -434,6 +434,24 @@ default is `42700000`, meaning 60.0
 ```
 xx is 0 to 0x64, the percent chance of NOT dropping something. Some enemies still won't drop anything no matter what.
 
+
+### Disable Staff Aiming Snapback
+(by Rena)
+```
+0429B0E8 FFE01090
+0429B100 FFE01090
+0429B068 60000000
+```
+This will also let you aim straight up/down, but going past that makes aiming stop working entirely.
+
+### More Sensitive Staff Aiming
+(by Rena)
+```
+0429B074 60000000
+0429B0C4 60000000
+```
+Disables interpolation so that the cursor follows the analog stick's position exactly.
+
 ## Misc
 ### Bypass "Not Same Memory Card"
 (by Rena)
