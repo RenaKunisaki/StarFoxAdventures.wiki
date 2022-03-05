@@ -72,7 +72,7 @@ CAMACTIONS.bin   |    2048|a few differences
 CHAPBITS.bin     |   81920|[almost all zeros](ChapBits), never accessed
 DLLS.tab         |      32|4 entries: 0x58, 0xAB, 0, 0xC3
 ENVFXACTIONS.bin |   98304|many differences
-globalmap.bin    |     608|different format?
+globalmap.bin    |     608|old map grid
 LACTIONS.bin     |   40960|A table of 0x28-byte items, possibly light-related?
 OBJECTS.bin2     |  301952|many differences - incompatible with existing table
 splashScreen.bin |  614400|[Unused splash screen](https://tcrf.net/File:Starfoxadv-splashscreen.png)

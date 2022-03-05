@@ -26,11 +26,14 @@ Of note, `save1.bin` is not used at all; selecting Chapter 1 just begins a new g
 - When standing at the entrance to the cave containing the shrine warp in SnowHorn Wastes, there are two fuel cells; collecting the rightmost one prevents a Bafomdad from appearing in the Walled City (buried near the landing pad) and vice versa, since both are assigned the same GameBit.
 - Also in SnowHorn Wastes, there's a secret tunnel near the BribeClaw (use Tricky to open it) leading to two fuel cells, and another pair of fuel cells near the floating platforms above. Two of these cells share the same flag, so collecting one will cause the other to disappear.
 
+# globalmap.bin
+Old version of map grid. Same format but many differences. In general many maps were packed tightly together on layer 0 before they gave up and moved some of them to other layers. Some overlap in ways that don't make sense, like a chunk of the Drakor boss arena blocking the path between ThornTail Hollow and Moon Mountain Pass.
 
 # LACTIONS.bin
 - probably Light Actions
 - the game reads entries, then immediately discards them without using them
 - from that we can tell the entries are 0x28 bytes each
+- we can replace this with an empty file and there's no problems
 
 # GAMETEXT.bin
 - old version of Gametext
