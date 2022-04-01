@@ -250,6 +250,11 @@ C607D6DC 80137948
 ```
 This shortens the normal button code to enable the level select feature. Just press Z before selecting Play Game on the title screen.
 
+### Show Debug Map Geometry
+(by Rena)
+```
+0405ED10 60000000
+```
 
 ## Unused Things
 ### Replace "Call Tricky" with "Decoy"
