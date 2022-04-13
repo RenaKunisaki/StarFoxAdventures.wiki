@@ -5,6 +5,7 @@ Internally, the game sometimes refers to maps as "tracks", since this engine was
 # See Also
 * [List of maps](MapList)
 * [Romlist files](Romlist) - defines placement of objects in a map
+* [WARPTAB.bin](Warptab) - defines warp points
 
 
 # Layers
