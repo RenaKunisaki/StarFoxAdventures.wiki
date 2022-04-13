@@ -55,29 +55,12 @@ Flag|Name                |Description
 
 (names are inferred from debug messages)
 
-## Object-Specific Data
+Refer to [dlls.xml](https://github.com/RenaKunisaki/StarFoxAdventures/blob/master/browser/data/U0/dlls.xml) for object-specific parameters. (Warning: very large file)
 
-(XXX this list is very out of date)
 
-### DIMCannon
-Cannon used in snowy maps.
-* 0x1A: a GameBit
+# OBJINDEX.bin
+An array of one s16 per object ID. This maps the IDs given in `romlist` files to indices into `OBJECTS.bin`. Unused entries map to `-1`.
 
-### Lock
-(XXX which object(s) is this?)
-* 0x1C: GameBit: whether lock has been opened
-* 0x1E: GameBit: key item
+A `romlist` can use negative object IDs to bypass this mapping. (This is not a bug; the game explicitly checks for this case. This applies to most such index mapping, not only objects.)
 
-### KP_Transpor
-Old version of Transporter found in the unused old Krazoa Palace map.
-* 0x19, 0x1A: Source/Destination warp IDs (indices into `WARPTAB.bin`)
-
-### StaffLeverO
-Switches that are activated by inserting the staff and using it as a lever.
-* 0x18: GameBit which is toggled when activating the switch
-
-### Transporter
-These are the warp pads, or more accurately, the particle effect on top that actually triggers the warps.
-* 0x18: Object's (or player's?) initial rotation
-* 0x1A: Warp index? (maybe only for some of them)
-* 0x20: GameBit ID to enable the warp (FFFF=always enabled)
+It's not clear why this mapping is done. It makes sense for other assets such as models, where each map has its own copy (the mapping tells which asset ID is at which entry in the map's file); perhaps at one time, each map had a copy of `OBJECTS.bin` as well?

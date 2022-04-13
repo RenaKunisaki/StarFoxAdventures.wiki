@@ -84,7 +84,7 @@ Offset|Type                |Name              |Description
 An instance of an object, such as the player character.
 
 ## Message Queue
-An object instance can have a message queue, whose size is hardcoded in the object's setup method. This is used by scripts or code to signal objects to do something. This system seems to not be very widely used.
+An object instance can have a message queue, whose size is hard-coded in the object's setup method. This is used by scripts or code to signal objects to do something. This system seems to not be very widely used.
 
 The message queue is pointed to by field 0xDC of the ObjInstance. Its structure is:
 
@@ -391,3 +391,7 @@ ID  |Description
 0082|GuardClaw
 0083|Lightning
 FFFF|DR_TestWall
+
+
+# MODELIND.bin
+Just like [OBJINDEX.bin](Romlist#objindex-bin), this maps model IDs to different model IDs, but this time each map has its own file. Again, a model ID can be negative to prevent remapping.

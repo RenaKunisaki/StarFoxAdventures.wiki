@@ -21,6 +21,19 @@ At `Offset * 2` in the corresponding `TEXn.bin` is `C+1` integers followed by a 
 
 The ZLB archive contains a texture which has an 0x60-byte header, followed by pixel data. (Pixel data format observed to be 16bpp, 0x200 bytes, but probably many formats are available.)
 
+## IDs
+
+Most texture IDs are stored as `u32` and converted to pointers at runtime. The ID is translated:
+
+- `if(id < 0) id = -id; else id = TEXTABLE[id]`
+    - file `TEXTABLE.bin` is an array of `u16` IDs
+    - if the original ID was < 3000 or the new ID is 0, add 1 to the new ID
+- `if(id & 0x8000)` then `id & 0x7FFF` is an index into `TEX1.tab`
+- else, `if(id >= 3000)` then `id` (not `id - 3000`) is an index into `TEXPRE.tab`
+- else, `id` is an index into `TEX0.tab`
+
+`TEX0` and `TEX1` are found in maps' asset directories, whereas `TEXPRE` is in the disc root, shared by all maps. (The `TEX0` and `TEX1` in the disc root seem to be unused.)
+
 
 # Shaders
 models refer to shader IDs which refer to texture IDs
@@ -32,9 +45,9 @@ Offset|Type            |Name     |Description
 000000|ShaderColor[3]  |colors   |array, size defined by field 0x41
 000018|pointer         |texture18|
 00001c|int		       |?        |-1 -> 0, -2 -> 0, else -> 1
-000020|pointer         |?        |		
+000020|pointer         |?        |
 000024|pointer[3]      |textures |one per color
-000030|pointer         |?        |		
+000030|pointer         |?        |
 000034|pointer         |texture34|
 000038|pointer         |texture38|
 00003c|ShaderFlags     |flags    |
@@ -58,7 +71,7 @@ Offset|Type            |Name            |Description
 
 Value   |Name              |Note
 --------|------------------|-----
-00000002|DevGeometry       |normally invisible
+00000002|Hidden            |used for normally-invisible geometry, exploded walls, etc.
 00000004|Fog               |
 00000008|CullBackface      |
 00000020|ReflectSkyscape   |
