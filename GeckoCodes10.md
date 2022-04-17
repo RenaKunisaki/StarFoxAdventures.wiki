@@ -255,6 +255,7 @@ This shortens the normal button code to enable the level select feature. Just pr
 ```
 0405ED10 60000000
 ```
+(shows normally-hidden polygons, which also includes exploded walls, etc)
 
 ## Unused Things
 ### Replace "Call Tricky" with "Decoy"
