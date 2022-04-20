@@ -625,3 +625,10 @@ E2000002 80000000
 ```
 042C6DBC 8031DC30
 ```
+
+### Bunny Mode
+(by Rena)
+```
+042A4264 38000007
+```
+(player will jump constantly)
