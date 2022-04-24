@@ -260,6 +260,8 @@ Offs|Type  |Name |Note
 0004|u16   |v2   |Vertex 2
 0006|u16   |     |Unknown (type?)
 
+The actual triangle's coordinates are the raw vertex coordinates divided by 8. (This is hardcoded, not derived from the GX POSSHFT value.)
+
 The `polygonGroups` field points to an array of polygon group definitions, with length given in the `nPolyGroups` field.
 
 Offs|Type  |Name        |Note
