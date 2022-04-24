@@ -123,6 +123,8 @@ The file `TRKBLK.tab` specifies an offset for each map. This file is an array of
 
 Internally, the game refers to the files `BLOCKS.bin` and `BLOCKS.tab`. These files do not exist; the code that would read them instead reads the `modXX` files.
 
+A map's dimensions appear to be limited to a total area of 512 blocks (regardless how many blocks are actually present); it's not known how the Drakor boss map is able to exceed this. (see 0x80059248)
+
 
 # Block Model Data
 The `tab` file works like other `tab` files: it contains an array of `u32` values in which the highest 8 bits are flags (meaning currently unknown) and the rest are an offset into the corresponding `bin` file.
@@ -242,14 +244,97 @@ The two linked map IDs are used to improve load times. If an entry is not 0xFFFF
 `globalmap.bin` is an older, unused version of this file.
 
 
-# Misc Files
+# Collision
+Collision with map geometry is defined by a secondary mesh (contained in the block model) plus a set of lines (contained in `HITS.bin`). The latter is mostly only used for jumping up/down from ledges; deleting the file entirely has little impact on the game.
+
+
+## Collision Mesh
+The collision mesh uses the same vertices as the visible geometry (but not necessarily connected in the same way). It is made entirely of triangles.
+
+The `GCpolygons` field in the block header points to an array of polygon definitions, each of which defines one triangle. The `nPolygons` field gives the length of this array.
+
+Offs|Type  |Name |Note
+----|------|-----|----
+0000|u16   |v0   |Vertex 0 (index into `vertexPositions` array)
+0002|u16   |v1   |Vertex 1
+0004|u16   |v2   |Vertex 2
+0006|u16   |     |Unknown (type?)
+
+The `polygonGroups` field points to an array of polygon group definitions, with length given in the `nPolyGroups` field.
+
+Offs|Type  |Name        |Note
+----|------|------------|----
+0000|u16   |firstPolygon|Index into `GCpolygons[]`
+0002|s16   |x1          |Group boundary box
+0004|s16   |x2          |
+0006|s16   |y1          |
+0008|s16   |y2          |
+000A|s16   |z1          |
+000C|s16   |z2          |
+000E|?     |            |
+000F|?     |            |
+0010|u8    |id          |Game accesses these fields as u32
+0011|u8    |            |
+0012|u16   |flags       |
+
+The collision mesh appears to have been automatically generated from the visible geometry, since it includes areas that are completely unreachable, polygons that are only meant to be glow effects, etc.
 
 ## HITS.bin
-Contains information about certain invisible interactive areas in maps. If deleted, the game will still work, but you won't be able to climb ledges.
+Defines invisible lines that characters interact with. Examples of their function include:
 
+* Defines how the player behaves when walking off a platform (falling off, jumping off, or being blocked)
+* Defines whether the player can jump up to a ledge
+* Creates "invisible walls"; eg Arwing landing spots have an outline of the Arwing to prevent the player from walking through it. (Unclear why this method is used as opposed to actual invisible walls.)
+
+Each entry is in the format:
+
+Offs|Type  |Name   |Description
+----|------|-------|-----------
+0000|s16   |x1     |Position within the map block
+0002|s16   |x2     |
+0004|s16   |y1     |
+0006|s16   |y2     |
+0008|s16   |z1     |
+000A|s16   |z2     |
+000C|u8    |       |
+000D|u8    |       |
+000E|u8    |flags0E|
+000F|u8    |flags  |
+0010|s16[2]|iPoint |
+
+The block's Y offset is *not* applied to these coordinates. The points (x1,y1,z1), (x2,y2,z2) define a line that characters interact with in some way; it's not yet known which part of the character model is used or how exactly they're tested against it.
+
+`HITS.tab` gives the offset of each entry, indexed by the block's mod# (plus the offset in `TRKBLK.tab`) plus its sub#. The number of entries is determined by subtracting the tab entry from the following entry.
+
+It's unclear how exactly the lines relate to the player's behaviour. Most likely, the collision mesh and other context are involved. Testing with changing the unknown values has mostly been inconclusive; bytes 0xD and 0xE relate to the height of a ledge that can be jumped to, but it's not clear what determines whether the jump can be performed in the first place.
+
+Some lines are also placed in a way that suggests they only apply to enemies; for example, bordering the river in ThornTail Hollow. Others seem to be redundant (eg bordering walls); their purpose is unknown.
+
+Notably, the unused `Animtest` map has a few lines that seem to be misplaced (on the wrong block, or offset from the intended position), likely due to the geometry being changed. Several maps also have leftover lines in out-of-bounds areas suggesting removed sections.
+
+A few maps also seem to have nonsensical entries at the beginning of some blocks; for example, ThornTail Hollow has some lines floating in the sky and deep underground where nothing can reach them. As best I can tell, the game does, in fact, read these lines (i.e. they don't appear to be an artifact of a bug in my own code); whether they're actually used, or just included by mistake, is unknown.
+
+## Display List Bounding Boxes
+Each display list pointer (referenced by the `displayLists` field in the block header) includes a bounding box definition:
+
+Offs|Type    |Name          |Description
+----|--------|--------------|-----------
+0000|void*   |list          |Points to list data (raw GX commands)
+0004|u16     |size          |List data size in bytes
+0006|vec3s[2]|bbox          |Bounding box
+0012|?       |              |
+0013|u8      |shaderId      |
+0014|u16     |specialBitAddr|offset relating to shaders
+0016|u16     |              |offset of some sort
+0018|u32     |              |always 07 00 00 00?
+
+The bounding box is used to determine whether the list should be rendered. (More info needed here...)
+
+
+# Misc Files
 
 ## MAPINFO.bin
-This file contains the name, type, and some unknown parameters for each map. This info is mostly unused by the game.
+This file contains the name, type, and some unknown parameters for each map. This info is mostly unused by the game; most fields are left over from development.
 
 Offset|Type    |Name   |Note
 ------|--------|-------|----
@@ -266,7 +351,7 @@ Offset|Type    |Name   |Note
     * 3: Special sub-map (unused, deletes all objects when loaded)
     * 4: Special map (Arwing levels, title screen, world map)
     * Only types 0, 1, and 4 are used, with the exception of one unused map which uses type 3.
-* **objType**: Not used. In previous versions, was an ObjDef ID to use as the player object instead of Sabre/Krystal.
+* **objType**: Not used. In previous versions, was an ObjDef ID to use as the player object instead of Sabre/Krystal. Only valid for maps of type 1.
 
 
 ## VOXMAP
