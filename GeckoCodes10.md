@@ -632,3 +632,10 @@ E2000002 80000000
 042A4264 38000007
 ```
 (player will jump constantly)
+
+### Jesus Mode
+(by Rena)
+```
+040E6B38 4E800020
+```
+(player walks on water)
