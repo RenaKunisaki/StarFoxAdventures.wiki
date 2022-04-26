@@ -340,7 +340,7 @@ Offs|Type  |Name   |Description
 The block's Y offset is *not* applied to these coordinates. The points (x1,y1,z1), (x2,y2,z2) define a line that characters interact with in some way; it's not yet known which part of the character model is used or how exactly they're tested against it.
 
 ### Types
-These define how characters interact with the line.
+These define how characters interact with the line. The highest bit of this value has some other meaning.
 
 ID|Description
 --|-----------
