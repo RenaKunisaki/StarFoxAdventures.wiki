@@ -253,15 +253,23 @@ The collision mesh uses the same vertices as the visible geometry (but not neces
 
 The `GCpolygons` field in the block header points to an array of polygon definitions, each of which defines one triangle. The `nPolygons` field gives the length of this array.
 
-Offs|Type  |Name |Note
-----|------|-----|----
-0000|u16   |v0   |Vertex 0 (index into `vertexPositions` array)
-0002|u16   |v1   |Vertex 1
-0004|u16   |v2   |Vertex 2
-0006|u16   |     |Unknown (type?)
+Offs|Type  |Name     |Note
+----|------|---------|----
+0000|u16   |v0       |Vertex 0 (index into `vertexPositions` array)
+0002|u16   |v1       |Vertex 1
+0004|u16   |v2       |Vertex 2
+0006|u16   |subBlocks|Which sub-blocks this polygon covers
 
 The actual triangle's coordinates are the raw vertex coordinates divided by 8. (This is hardcoded, not derived from the GX POSSHFT value.)
 
+The name `GCpolygons` is extracted from `default.dol`. GC here doesn't seem to stand for GameCube; perhaps Geometry Collision?
+
+### Sub-Blocks
+The `subBlocks` field is used to optimize collision detection by not checking against far-away polygons. The high byte represents the Z axis, and the low byte represents the X axis.
+
+For the X axis: divide the block into 8 strips (from Z=0 to Z=640, each 80 units wide); each bit is 1 if any part of the polygon overlaps this strip. The lowest bit corresponds to X=(0..80), and the highest corresponds to X=(560..640). The Z axis works the same as the X axis.
+
+### Polygon Groups
 The `polygonGroups` field points to an array of polygon group definitions, with length given in the `nPolyGroups` field.
 
 Offs|Type  |Name        |Note
@@ -276,10 +284,35 @@ Offs|Type  |Name        |Note
 000E|?     |            |
 000F|?     |            |
 0010|u8    |id          |Game accesses these fields as u32
-0011|u8    |            |
+0011|u8    |surfaceType |
 0012|u16   |flags       |
 
 The collision mesh appears to have been automatically generated from the visible geometry, since it includes areas that are completely unreachable, polygons that are only meant to be glow effects, etc.
+
+### Surface Types
+These define how objects interact with the polygon: what sound effects play when walking on or striking it; whether it hurts to touch; etc.
+
+ID|Description
+--|-----------
+00|Generic; eg underwater ground, out-of-bounds trees
+01|Grass
+02|Sand
+03|Snow
+08|Instant Death (only used in DragRockBot)
+09|Ice Platform? (used under cannon in Ice Mountain)
+0D|Ice (slippery)
+0E|Water (makes splash effects)
+10|Gold (used in CloudRunner mine)
+12|Rough stone
+13|Magic Cave walls and floors
+18|Wood
+19|Stone and other hard surfaces (includes hot stone in DarkIce Mines)
+1A|Lava (sets you on fire)
+1B|Ice walls
+1D|Conveyor belts
+21|Unknown; seen in Arwing levels
+22|Metal
+
 
 ## HITS.bin
 Defines invisible lines that characters interact with. Examples of their function include:
@@ -298,23 +331,44 @@ Offs|Type  |Name   |Description
 0006|s16   |y2     |
 0008|s16   |z1     |
 000A|s16   |z2     |
-000C|u8    |       |
-000D|u8    |       |
-000E|u8    |flags0E|
-000F|u8    |flags  |
+000C|u8    |param1 |
+000D|u8    |param2 |
+000E|u8    |flags  |
+000F|u8    |type   |See list below
 0010|s16[2]|iPoint |
 
 The block's Y offset is *not* applied to these coordinates. The points (x1,y1,z1), (x2,y2,z2) define a line that characters interact with in some way; it's not yet known which part of the character model is used or how exactly they're tested against it.
 
+### Types
+These define how characters interact with the line.
+
+ID|Description
+--|-----------
+01|Used by impassable walls, but also other things
+03|Climbable wall
+04|Ledge you can jump off
+05|Ledge you can jump off (unsure how this differs; used in Animtest)
+06|Ledge you can climb/jump up to
+0A|Ladder
+0E|Tunnel
+
+The different types use the `param` values in different ways. Most seem to interpret it as `s16`, though the game code does read it as two 8-bit values.
+
+* For climbable walls, it's the height you can climb to before you climb up onto the ground in front. (The character will fall/slide toward the ground if the height doesn't match.) The scale is unknown. The left/right edges are the extent of the line.
+* For ledges you can jump up to, it's the height of the ledge times 256. (XXX is the low byte something else?) If too high, you won't be able to jump. Whether to jump up or simply climb up is determined by the height.
+
+### Files
 `HITS.tab` gives the offset of each entry, indexed by the block's mod# (plus the offset in `TRKBLK.tab`) plus its sub#. The number of entries is determined by subtracting the tab entry from the following entry.
 
+### Oddities
 It's unclear how exactly the lines relate to the player's behaviour. Most likely, the collision mesh and other context are involved. Testing with changing the unknown values has mostly been inconclusive; bytes 0xD and 0xE relate to the height of a ledge that can be jumped to, but it's not clear what determines whether the jump can be performed in the first place.
 
 Some lines are also placed in a way that suggests they only apply to enemies; for example, bordering the river in ThornTail Hollow. Others seem to be redundant (eg bordering walls); their purpose is unknown.
 
-Notably, the unused `Animtest` map has a few lines that seem to be misplaced (on the wrong block, or offset from the intended position), likely due to the geometry being changed. Several maps also have leftover lines in out-of-bounds areas suggesting removed sections.
+Notably, the unused `Animtest` map has a few lines that seem to be misplaced (on the wrong block, or offset from the intended position), likely due to the geometry being changed. Several maps also have leftover lines in out-of-bounds areas suggesting removed sections. LightFoot Village has several in the sky.
 
 A few maps also seem to have nonsensical entries at the beginning of some blocks; for example, ThornTail Hollow has some lines floating in the sky and deep underground where nothing can reach them. As best I can tell, the game does, in fact, read these lines (i.e. they don't appear to be an artifact of a bug in my own code); whether they're actually used, or just included by mistake, is unknown.
+
 
 ## Display List Bounding Boxes
 Each display list pointer (referenced by the `displayLists` field in the block header) includes a bounding box definition:
@@ -328,7 +382,7 @@ Offs|Type    |Name          |Description
 0013|u8      |shaderId      |
 0014|u16     |specialBitAddr|offset relating to shaders
 0016|u16     |              |offset of some sort
-0018|u32     |              |always 07 00 00 00?
+0018|u32     |              |always 07 00 00 00? (Leftover from N64 segmented addresses?)
 
 The bounding box is used to determine whether the list should be rendered. (More info needed here...)
 
