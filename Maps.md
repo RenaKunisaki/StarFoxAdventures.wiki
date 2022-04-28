@@ -315,11 +315,14 @@ ID|Description
 
 
 ## HITS.bin
-Defines invisible lines that characters interact with. Examples of their function include:
+Defines invisible planes that characters interact with. Examples of their function include:
 
+* Defines the regions of ladders and climbable walls
 * Defines how the player behaves when walking off a platform (falling off, jumping off, or being blocked)
 * Defines whether the player can jump up to a ledge
 * Creates "invisible walls"; eg Arwing landing spots have an outline of the Arwing to prevent the player from walking through it. (Unclear why this method is used as opposed to actual invisible walls.)
+* Creates barriers that block enemies, the camera, etc, but not the player
+* Defines the boundaries where you can push a block
 
 Each entry is in the format:
 
@@ -331,41 +334,38 @@ Offs|Type  |Name   |Description
 0006|s16   |y2     |
 0008|s16   |z1     |
 000A|s16   |z2     |
-000C|u8    |param1 |
-000D|u8    |param2 |
+000C|u8[2] |height |
 000E|u8    |flags  |
 000F|u8    |type   |See list below
-0010|s16[2]|iPoint |
+0010|?16   |       |
+0012|?16   |       |
 
-The block's Y offset is *not* applied to these coordinates. The points (x1,y1,z1), (x2,y2,z2) define a line that characters interact with in some way; it's not yet known which part of the character model is used or how exactly they're tested against it.
+The height values are interpreted depending on the highest bit of the flags byte. If zero, the bytes are two different heights (y1 and y2). If one, both bytes are read as a single `s16` value and applied to both ends of the line.
+
+The result is a plane or triangle with corners: (x1,y1,z1), (x1,y1+height1,z1), (x2,y2+height2,z2), (x2,y2,z2). The block's Y offset is *not* applied to these coordinates.
 
 ### Types
-These define how characters interact with the line. The highest bit of this value has some other meaning.
+These define how characters interact with the plane. The highest two bits of this value have some other meaning.
 
 ID|Description
 --|-----------
-01|Used by impassable walls, but also other things
+01|General barriers
+02|Ledge which, if you walk off, you automatically grab the edge
 03|Climbable wall
 04|Ledge you can jump off
 05|Ledge you can jump off (unsure how this differs; used in Animtest)
-06|Ledge you can climb/jump up to
+06|Ledge you can climb/jump up to (automatic by height)
 0A|Ladder
-0E|Tunnel
-
-The different types use the `param` values in different ways. Most seem to interpret it as `s16`, though the game code does read it as two 8-bit values.
-
-* For climbable walls, it's the height you can climb to before you climb up onto the ground in front. (The character will fall/slide toward the ground if the height doesn't match.) The scale is unknown. The left/right edges are the extent of the line.
-* For ledges you can jump up to, it's the height of the ledge times 256. (XXX is the low byte something else?) If too high, you won't be able to jump. Whether to jump up or simply climb up is determined by the height.
+0D|Barrier for pushing blocks
+0E|Tunnel you have to crawl through
+10|Presumably lets you climb out of water
+11|Unknown; the game clears the highest 2 bits and changes the type to 0x13
 
 ### Files
 `HITS.tab` gives the offset of each entry, indexed by the block's mod# (plus the offset in `TRKBLK.tab`) plus its sub#. The number of entries is determined by subtracting the tab entry from the following entry.
 
 ### Oddities
-It's unclear how exactly the lines relate to the player's behaviour. Most likely, the collision mesh and other context are involved. Testing with changing the unknown values has mostly been inconclusive; bytes 0xD and 0xE relate to the height of a ledge that can be jumped to, but it's not clear what determines whether the jump can be performed in the first place.
-
-Some lines are also placed in a way that suggests they only apply to enemies; for example, bordering the river in ThornTail Hollow. Others seem to be redundant (eg bordering walls); their purpose is unknown.
-
-Notably, the unused `Animtest` map has a few lines that seem to be misplaced (on the wrong block, or offset from the intended position), likely due to the geometry being changed. Several maps also have leftover lines in out-of-bounds areas suggesting removed sections. LightFoot Village has several in the sky.
+Several maps have leftover entries out of bounds or in the sky, which form shapes suggesting there used to be geometry here. Some of these possibly could be moved in-bounds at some point?
 
 A few maps also seem to have nonsensical entries at the beginning of some blocks; for example, ThornTail Hollow has some lines floating in the sky and deep underground where nothing can reach them. As best I can tell, the game does, in fact, read these lines (i.e. they don't appear to be an artifact of a bug in my own code); whether they're actually used, or just included by mistake, is unknown.
 
