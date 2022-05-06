@@ -649,7 +649,7 @@ xx=param1, yy=param2
 * 0x08: Subcommand `xx` (set environment params)
     * Most use `yy` as a boolean
     * 0x00: Set whether to draw clouds and lights
-    * 0x01: Set whether to disable antialiasing?
+    * 0x01: Set whether to disable anti-aliasing?
     * 0x02: Set whether to draw lights, moon
     * 0x03: Do nothing (deleted `cloudaction` function)
     * 0x04: Unknown (`DLL_0D.func05`)
@@ -674,12 +674,12 @@ xx=param1, yy=param2
     * 0x02: `ObjSeqBool[yy] = 0` (0 <= xx <= 0x54)
     * Seems to trigger the execution of other scripts. (maybe these are "sequence is running"?)
 * 0x0C: Recurse (activate other triggers)
-    * looks for an object whose defNo is 0x54 (TrigBits), 0x230 (TrigCyl), or in range 0x4B..0x50 (TrigPnt, TrigPln, TrigArea, TrigTime, TrigButt, TrigSetp)
-    * the object must have value `xxyy` at offset 0x38 in its romlist entry
-    * recurses calling this script interpreter with that object in place of the current one, other parameters the same
-    * repeat for all matching objects
+    * Looks for other triggers where `trigId == xxyy`
+    * Recurses calling this script interpreter with that object in place of the current one, other parameters the same
+    * Repeat for all matching objects that are currently loaded
 * 0x0D: Get `LACTIONS.bin` entry `xxyy`, do nothing with it, and free it again.
 * 0x10: Set player model index to `xx` (0=Krystal 1=Fox 2=SharpClaw)
+    * Does not apply an animation; the character may not animate correctly afterward.
 * 0x11: Related to Tricky
     * Sets [GameBit](GameBits) 0x4E3 to `xxyy`. When this bit is less than 0xFF, Tricky will want to talk to you.
 * 0x12: Change a GameBit:
