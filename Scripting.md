@@ -566,26 +566,102 @@ If spawned, the object appears only if debug objects are visible, as a large gra
 ObjDef #0x4C8 `Override` is an invisible control object used as a "host" for a sequence. It appears, if debug objects are visible, as a blue cube with "OVER RIDE" on it.
 
 
-# Romlist
-Some objects have a script beginning at field 0x18 of their [Romlist entry](Romlist) (aka ObjDef). (XXX which?)
-- TrigPln is one
-
-There appears to be a maximum of 8 entries per object.
+# Triggers
+Trigger objects have a script beginning at field 0x18 of their [Romlist entry](Romlist) (aka ObjDef). There is a maximum of 8 entries per object.
 
 * u8 flags;
 * u8 command;
 * u8 param1, param2;
 
-Flags seem to determine when each action should be executed (eg: every frame, when first touched...)
+Flags are a bitflag that tell when the command should execute:
+* 0x01: When inside the trigger area
+* 0x02: When outside the trigger area
+* 0x04: "When inside" applies every time you enter
+* 0x08: "When outside" applies every time you exit
+* 0x10: On every tick while inside/outside
+    * If neither 0x01 or 0x02 are set, executes as long as the trigger is loaded
+    * Otherwise, executes as long as the condition is met
 
-Commands: (xx=param1, yy=param2)
+For TrigPln, "entering" the area means passing through in one direction, and "exiting" means passing through in the other direction.
 
-* 0x00: Possibly end of script
+Following the command list, they have additional parameters; not all types of triggers use all parameters.
+
+Offs|Type      |Name    |Description
+----|----------|--------|-----------
+0038|s16       |trigId  |Non-unique ID for triggers to activate other triggers.
+003A|u8[3]     |size    |Dimensions (x, y, z)
+003D|u8[2]     |rot     |Rotation (x, y) (range 0 to 255)
+0043|u8        |target  |What object the trigger applies to (and can be activated by?)
+0044|GameBit   |activate|When set, the trigger activates (same as player entering)
+0046|u16       |delay   |Frame count used by TrigTime
+0048|GameBit[4]|bits    |Used by TrigBits
+004C|int       |action  |Curve action for TrigCrve (overlaps part of `bits`)
+
+If `trigId` is not zero, the trigger can only be activated by commands from other triggers. This does not apply to TrigCrve.
+
+Values for `target`:
+* 0: The player, the object they're riding, or the Arwing
+* 1: Tricky
+* 2: The camera
+* 3+: Unknown
+
+## Types of Triggers
+
+### TrigArea (defNo 0x004D)
+Defines a rectangular region with size `size[0] x size[1] x size[2]`, rotated by quaternion `{rot[0], rot[1], 0}`.
+
+### TrigBits (defNo 0x0054)
+Considers the player to be "inside" when all four of the bits specified in the `bits` parameter (ignoring those that are 0xFFFF) aren't zero.
+
+### TrigButt (defNo 0x004F)
+Does nothing; presumably responded to buttons in earlier versions.
+
+### TrigCrve (defNo 0x00F4)
+Does something involving a curve whose action matches the `action` parameter.
+
+### TrigCyl (defNo 0x0230)
+Defines a cylindrical region, with diameter `size[0]` and height `size[2]`. `size[1]` is set but not read.
+
+### TriggSetp (defNo 0x0050)
+Considers the player to be "inside" the first tick it's loaded, then disappears. (In default.dol version, does not disappear.)
+
+### TrigPln (defNo 0x004C)
+Defines a square plane (on the X/Y axes) with size `size[0] * 6.25 * obj.scale`, rotated by quaternion `{0, (rot[0] & 0x3F) * 4, rot[1]}`. If `bits[0]` is not 0xFFFF, the specified bit must be set for the trigger to activate.
+
+### TrigPnt (defNo 0x004B)
+Defines a sphere, with diameter `size[0]`.
+
+### TrigTime (defNo 0x004E)
+Considers the player to be "inside" after `delay` ticks have passed. (Remains this way until unloaded.)
+
+## Commands
+xx=param1, yy=param2
+
+* 0x00: End of script
 * 0x01: Something with player and xx
-* 0x04: Play sound effect `xxyy`
+    * Function 0x80295918
+    * 0x08: Fade out and respawn (death plane)
+    * No others appear to do anything, but they should be doing *something*...
+* 0x04: Play or stop sound effect `xxyy`
+    * When entering trigger, play; when leaving, stop.
 * 0x05: Do nothing
 * 0x06: Trigger camera action `xx` param `yy` (`0x80102aa0 Camera_triggerAction(xx, yy, 0)`)
-* 0x08: Subcommand xx (XXX commands)
+* 0x08: Subcommand `xx` (set environment params)
+    * Most use `yy` as a boolean
+    * 0x00: Set whether to draw clouds and lights
+    * 0x01: Set whether to disable antialiasing?
+    * 0x02: Set whether to draw lights, moon
+    * 0x03: Do nothing (deleted `cloudaction` function)
+    * 0x04: Unknown (`DLL_0D.func05`)
+    * 0x05: Clear footprints (if `yy` is 0), else do nothing
+    * 0x06: Set whether to hide the moon (and presumably the sun)
+    * 0x07: Set an unknown rendering flag
+    * 0x08: Set whether to enable the heat wave effect
+    * 0x09: Toggle something relating to the sky
+        * Includes whether the moon is visible
+        * `yy` is an unknown scalar parameter
+    * 0x0A: Disable the thing toggled by 0x09
+    * 0x0B: Enable the thing toggled by 0x09
 * 0x0A: Trigger environmental effect #`xxxx` (ENVFXACT.BIN)
     * 0x0000, 0x0005, 0x0008: Remove fog
     * 0x0001: Snow
@@ -597,7 +673,7 @@ Commands: (xx=param1, yy=param2)
     * 0x01: `ObjSeqBool[yy] = 1` (0 <= xx <= 0x54)
     * 0x02: `ObjSeqBool[yy] = 0` (0 <= xx <= 0x54)
     * Seems to trigger the execution of other scripts. (maybe these are "sequence is running"?)
-* 0x0C: Recurse
+* 0x0C: Recurse (activate other triggers)
     * looks for an object whose defNo is 0x54 (TrigBits), 0x230 (TrigCyl), or in range 0x4B..0x50 (TrigPnt, TrigPln, TrigArea, TrigTime, TrigButt, TrigSetp)
     * the object must have value `xxyy` at offset 0x38 in its romlist entry
     * recurses calling this script interpreter with that object in place of the current one, other parameters the same
@@ -613,22 +689,25 @@ Commands: (xx=param1, yy=param2)
         * 1: Set to maximum value
         * 2: Invert
         * 3: Do nothing
-* 0x13: gplaySetObjGroupStatus (map `curObj.mapId` group `xx` value 1)
-* 0x14: gplaySetObjGroupStatus (map `curObj.mapId` group `xx` value 0)
+* 0x13: Show object group (map `curObj.mapId` group `xx`)
+* 0x14: Hide object group (map `curObj.mapId` group `xx`)
 * 0x15: Load(?) the texture ID given by entry `xxyy` of `TABLES.BIN`
     * Appears to just crash deliberately if the texture isn't already loaded - `crash(0x32, 3, 0, texId, 0, 0, 0, 0)`
 * 0x16: Free texture ID given by entry `xxyy` of `TABLES.BIN`
 * 0x18: Set the act number of map `curObj.mapId` to `yy`
-* 0x1A: gplaySetObjGroupStatus (map `yy` group `xx` value 1)
-* 0x1B: gplaySetObjGroupStatus (map `yy` group `xx` value 0)
+* 0x1A: Show object group (map `yy` group `xx`)
+* 0x1B: Hide object group (map `yy` group `xx`)
 * 0x1C: Subcommand `xx` (envfx related):
-    * 0x00: mainSetBits(0x3AB, yy != 0)
+    * 0x00: mainSetBits(0x3AB, yy != 0) - these bits have something to do with environment
     * 0x01: mainSetBits(0x3AC, yy != 0)
     * 0x02: mainSetBits(0x3AF, yy != 0)
-    * else: something with envfxact and player object and bit 0x3B0
-* 0x1D: Set bits 0x0966, 0x0967, 0x0968 to `!xx`
-    * 0x0967: setting to 1 prevents using the Firefly Lantern
-    * One of these also prevents feeding Tricky
+    * else: Subcommand `yy`:
+        * 0x00: Set the environment to outdoor (enable rain, snow, etc) and load envfx 0x134, 0x135, 0x142
+        * 0x01: Set the environment to indoor and load envfx 0x134, 0x135, 0x142
+        * 0x02: Set the environment to outdoor and load envfx 0x136, 0x137, 0x143
+        * else: do nothing
+* 0x1D: Enable/Disable the Firefly Lantern, the Dinosaur Horn, and feeding Tricky
+    * xx: 0=disable, else=enable
 * 0x1E: Set map `yy` act number to `xx`
 * 0x1F: Save or restore current character position:
     * xx: unused
@@ -652,16 +731,16 @@ Commands: (xx=param1, yy=param2)
             * Saves their position
             * Re-adds 1 HP
             * Triggers a "climbing up from ground" animation when they respawn here
-* 0x26: Do something with Tricky and bit 0x0D00 (subcommand xx)
-    * 0x01: delete Tricky (he respawns immediately)
-    * 0x03: clear bit 0x0D00
-    * 0x04: set bit 0x0D00
+* 0x26: Do something with Tricky (subcommand xx)
+    * 0x01: delete Tricky (he respawns immediately if TrickyWarp object is nearby)
+    * 0x03: disable playing with the ball
+    * 0x04: enable playing with the ball
 * 0x27: Load assets for map `xxyy`
 * 0x28: Unload assets for map `xxyy`
 * 0x2A: Lock level `xx` bucket `yy` (XXX what does this mean?)
 * 0x2B: Unlock level `xx` bucket `yy`
-* 0x2C: `obj2->state->field_0x00 = 0.1 * xxyy`
+* 0x2C: `target->state->field_0x00 = 0.1 * xxyy`
 * 0x2D: Show NPC dialogue (GameText `xxyy`)
-* 0x2E: Defrag textures
+* 0x2E: Defrag textures (`restructForMovie(0)`)
 * 0x2F: Do something with game timer (xx:unused, yy:seconds) if a certain object is nearby
-    *  Does not appear to start a timer
+    *  Does not start a timer (maybe a Timer object is needed?)

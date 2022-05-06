@@ -367,6 +367,8 @@ ID|Description
 ### Oddities
 Several maps have leftover entries out of bounds or in the sky, which form shapes suggesting there used to be geometry here. Some of these possibly could be moved in-bounds at some point?
 
+(TODO: check if any of these actually belong to different maps and are incorrectly being shown)
+
 A few maps also seem to have nonsensical entries at the beginning of some blocks; for example, ThornTail Hollow has some lines floating in the sky and deep underground where nothing can reach them. As best I can tell, the game does, in fact, read these lines (i.e. they don't appear to be an artifact of a bug in my own code); whether they're actually used, or just included by mistake, is unknown.
 
 
