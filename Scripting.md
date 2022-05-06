@@ -588,7 +588,7 @@ Following the command list, they have additional parameters; not all types of tr
 
 Offs|Type      |Name    |Description
 ----|----------|--------|-----------
-0038|s16       |trigId  |Non-unique ID for triggers to activate other triggers.
+0038|s16       |localId  |Non-unique ID for triggers to activate other triggers.
 003A|u8[3]     |size    |Dimensions (x, y, z)
 003D|u8[2]     |rot     |Rotation (x, y) (range 0 to 255)
 0043|u8        |target  |What object the trigger applies to (and can be activated by?)
@@ -597,7 +597,7 @@ Offs|Type      |Name    |Description
 0048|GameBit[4]|bits    |Used by TrigBits
 004C|int       |action  |Curve action for TrigCrve (overlaps part of `bits`)
 
-If `trigId` is not zero, the trigger can only be activated by commands from other triggers. This does not apply to TrigCrve.
+If `localId` is not zero, the trigger can only be activated by commands from other triggers. This does not apply to TrigCrve.
 
 Values for `target`:
 * 0: The player, the object they're riding, or the Arwing
@@ -644,27 +644,34 @@ Considers the player to be "inside" after `delay` ticks have passed. (Remains th
 
 ## Commands
 xx=param1, yy=param2
+default.dol has debug messages explaining a lot of these.
 
 * 0x00: End of script
 * 0x01: Something with player and xx
     * Function 0x80295918
     * 0x08: Fade out and respawn (death plane)
-    * No others appear to do anything, but they should be doing *something*...
+    * 0x09: "Dangerous water"
+    * 0x0A: "Safe water"
+    * else: do nothing
+* 0x03: "Music Action"; xx=action number. Does nothing (calls a deleted function, removed entirely from final version)
 * 0x04: Play or stop sound effect `xxyy`
     * When entering trigger, play; when leaving, stop.
 * 0x05: Do nothing
 * 0x06: Trigger camera action `xx` param `yy` (`0x80102aa0 Camera_triggerAction(xx, yy, 0)`)
 * 0x08: Subcommand `xx` (set environment params)
     * Most use `yy` as a boolean
-    * 0x00: Set whether to draw clouds and lights
-    * 0x01: Set whether to disable anti-aliasing?
-    * 0x02: Set whether to draw lights, moon
-    * 0x03: Do nothing (deleted `cloudaction` function)
-    * 0x04: Unknown (`DLL_0D.func05`)
-    * 0x05: Clear footprints (if `yy` is 0), else do nothing
-    * 0x06: Set whether to hide the moon (and presumably the sun)
-    * 0x07: Set an unknown rendering flag
+    * 0x00: "Track Sky On/Off"
+    * 0x01: "Track AntiAlias On/Off"
+    * 0x02: "Track SkyObjects On/Off"
+    * 0x03: "Track Dome On/Off" (does nothing)
+    * 0x04: "Track MrSheen On/Off" (no idea what this does)
+        * yy must be either 0 or between 11 and 17
+    * 0x05: Set whether footprints are drawn
+        * If not, all existing ones are immediately deleted
+    * 0x06: "newlightInside 0/1" - hides the moon (and sun?)
+    * 0x07: "Set Sun Glare On/Off"
     * 0x08: Set whether to enable the heat wave effect
+        * This command and onward aren't in default.dol
     * 0x09: Toggle something relating to the sky
         * Includes whether the moon is visible
         * `yy` is an unknown scalar parameter
@@ -678,18 +685,27 @@ xx=param1, yy=param2
     * ...
 * 0x0B: Subcommand `xx`:
     * 0x00: Start sequence `yy` on some nearby object (flags=0xFFFFFFFF)
-    * 0x01: `ObjSeqBool[yy] = 1` (0 <= xx <= 0x54)
-    * 0x02: `ObjSeqBool[yy] = 0` (0 <= xx <= 0x54)
+    * 0x01: `ObjSeq::flags[yy] = 1` (0 <= xx <= 0x54) - "Sequence set flag"
+    * 0x02: `ObjSeq::flags[yy] = 0` (0 <= xx <= 0x54)
     * Seems to trigger the execution of other scripts. (maybe these are "sequence is running"?)
 * 0x0C: Recurse (activate other triggers)
-    * Looks for other triggers where `trigId == xxyy`
+    * Looks for other triggers where `localId == xxyy`
     * Recurses calling this script interpreter with that object in place of the current one, other parameters the same
     * Repeat for all matching objects that are currently loaded
 * 0x0D: Get `LACTIONS.bin` entry `xxyy`, do nothing with it, and free it again.
+    * default.dol calls this Lighting Action
+* 0x0E: Does nothing
+    * default.dol: Prints "Storyboard disabled, please remove trigger"
+    * Refers to a deleted function that would display storyboard images as bonus content
+* 0x0F: Does nothing
+    * "Setup Point"; xx=level, yy=setupPoint
+    * SetupPoint objects still exist but do nothing; originally they worked as player spawn points
 * 0x10: Set player model index to `xx` (0=Krystal 1=Fox 2=SharpClaw)
     * Does not apply an animation; the character may not animate correctly afterward.
+    * default.dol calls this "LOD model", so this was probably meant to switch between high-detail and low-detail models rather than different characters. In the final version, there are no low-detail models.
 * 0x11: Related to Tricky
     * Sets [GameBit](GameBits) 0x4E3 to `xxyy`. When this bit is less than 0xFF, Tricky will want to talk to you.
+    * "Tricky talk sequence set to %d"
 * 0x12: Change a GameBit:
     * xxyy & 0x3FFF: which bit
     * xxyy >> 14: what to do:
@@ -701,8 +717,11 @@ xx=param1, yy=param2
 * 0x14: Hide object group (map `curObj.mapId` group `xx`)
 * 0x15: Load(?) the texture ID given by entry `xxyy` of `TABLES.BIN`
     * Appears to just crash deliberately if the texture isn't already loaded - `crash(0x32, 3, 0, texId, 0, 0, 0, 0)`
+    * default.dol does say "Tex Load"
 * 0x16: Free texture ID given by entry `xxyy` of `TABLES.BIN`
 * 0x18: Set the act number of map `curObj.mapId` to `yy`
+* 0x19: Does nothing
+    * Originally "subscript", called a method of a DLL specified somewhere else
 * 0x1A: Show object group (map `yy` group `xx`)
 * 0x1B: Hide object group (map `yy` group `xx`)
 * 0x1C: Subcommand `xx` (envfx related):
@@ -714,8 +733,10 @@ xx=param1, yy=param2
         * 0x01: Set the environment to indoor and load envfx 0x134, 0x135, 0x142
         * 0x02: Set the environment to outdoor and load envfx 0x136, 0x137, 0x143
         * else: do nothing
+    * In default.dol this sets a GameBit and prints "kyte flight group change, please remove"
 * 0x1D: Enable/Disable the Firefly Lantern, the Dinosaur Horn, and feeding Tricky
     * xx: 0=disable, else=enable
+    * In default.dol this sets a GameBit and prints "kyte flight talk sequence set, please remove"
 * 0x1E: Set map `yy` act number to `xx`
 * 0x1F: Save or restore current character position:
     * xx: unused
@@ -739,13 +760,17 @@ xx=param1, yy=param2
             * Saves their position
             * Re-adds 1 HP
             * Triggers a "climbing up from ground" animation when they respawn here
+        * Called "Restart Set Dazed"
 * 0x26: Do something with Tricky (subcommand xx)
+    * 0x00: "Auto Heel"
     * 0x01: delete Tricky (he respawns immediately if TrickyWarp object is nearby)
+    * 0x02: "find command on object"
     * 0x03: disable playing with the ball
     * 0x04: enable playing with the ball
 * 0x27: Load assets for map `xxyy`
 * 0x28: Unload assets for map `xxyy`
 * 0x2A: Lock level `xx` bucket `yy` (XXX what does this mean?)
+    * This and following commands aren't in default.dol
 * 0x2B: Unlock level `xx` bucket `yy`
 * 0x2C: `target->state->field_0x00 = 0.1 * xxyy`
 * 0x2D: Show NPC dialogue (GameText `xxyy`)
