@@ -576,9 +576,9 @@ Trigger objects have a script beginning at field 0x18 of their [Romlist entry](R
 Flags are a bitflag that tell when the command should execute:
 * 0x01: When inside the trigger area
 * 0x02: When outside the trigger area
-* 0x04: "When inside" applies every time you enter
-* 0x08: "When outside" applies every time you exit
-* 0x10: On every tick while inside/outside
+* 0x04: "When inside" applies every time you enter, not just the first time
+* 0x08: "When outside" applies every time you exit, not just the first time
+* 0x10: "When inside/outside" apply on every tick
     * If neither 0x01 or 0x02 are set, executes as long as the trigger is loaded
     * Otherwise, executes as long as the condition is met
 
@@ -604,6 +604,14 @@ Values for `target`:
 * 1: Tricky
 * 2: The camera
 * 3+: Unknown
+
+When a trigger is activated, it passes a value to `objInterpretSeq` (0x801993b0) that tells how it was activated:
+* -2: Player is outside the area
+* -1: Player has just left the area
+*  1: Player has just entered the area
+*  2: Player is inside the area
+
+The value 1 is also used for non-spatial triggers (eg TrigBits).
 
 ## Types of Triggers
 
