@@ -636,8 +636,10 @@ Considers the player to be "inside" the first tick it's loaded, then disappears.
 ### TrigPln (defNo 0x004C)
 Defines a square plane (on the X/Y axes) with size `size[0] * 6.25 * obj.scale`, rotated by quaternion `{0, (rot[0] & 0x3F) * 4, rot[1]}`. If `bits[0]` is not 0xFFFF, the specified bit must be set for the trigger to activate.
 
+(XXX this isn't entirely correct; some are showing up vertical instead of horizontal...)
+
 ### TrigPnt (defNo 0x004B)
-Defines a sphere, with diameter `size[0]`.
+Defines a sphere, with diameter `size[0]`. Sets `bits[2]` when player first enters it.
 
 ### TrigTime (defNo 0x004E)
 Considers the player to be "inside" after `delay` ticks have passed. (Remains this way until unloaded.)
@@ -733,7 +735,7 @@ default.dol has debug messages explaining a lot of these.
         * 0x01: Set the environment to indoor and load envfx 0x134, 0x135, 0x142
         * 0x02: Set the environment to outdoor and load envfx 0x136, 0x137, 0x143
         * else: do nothing
-    * In default.dol this sets a GameBit and prints "kyte flight group change, please remove"
+    * In default.dol this sets a different GameBit and prints "kyte flight group change, please remove"
 * 0x1D: Enable/Disable the Firefly Lantern, the Dinosaur Horn, and feeding Tricky
     * xx: 0=disable, else=enable
     * In default.dol this sets a GameBit and prints "kyte flight talk sequence set, please remove"
@@ -776,4 +778,4 @@ default.dol has debug messages explaining a lot of these.
 * 0x2D: Show NPC dialogue (GameText `xxyy`)
 * 0x2E: Defrag textures (`restructForMovie(0)`)
 * 0x2F: Do something with game timer (xx:unused, yy:seconds) if a certain object is nearby
-    *  Does not start a timer (maybe a Timer object is needed?)
+    *  Starts a timer in some unknown condition involving the same variable used by 0x2D
