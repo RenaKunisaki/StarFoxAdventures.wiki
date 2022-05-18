@@ -639,3 +639,37 @@ E2000002 80000000
 040E6B38 4E800020
 ```
 (player walks on water)
+
+### Change Music Tempo
+(by Rena)
+```
+022830E6 0000xxxx
+022830EE 0000xxxx
+```
+(default: 0100; both should be the same)
+
+### Confused Directions
+(by Rena)
+```
+02292F8CE 0000xxxx
+```
+(default: 0x2000; bigger changes make more confusion. 0x4000 breaks gravity.)
+
+### Seasickness Simulator
+(by Rena)
+```
+04021610 60000000
+```
+
+### Low Friction
+(by Rena)
+```
+043DE7C4 3F000000
+```
+
+### Bell Canada Simulator
+(by Rena)
+```
+043E7BF4 4F000000
+```
+(makes movements "lag" and jitter)
