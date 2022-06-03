@@ -673,3 +673,17 @@ E2000002 80000000
 043E7BF4 4F000000
 ```
 (makes movements "lag" and jitter)
+
+### Pacifist Mode
+(by Rena)
+```
+04036860 38600000
+```
+(player and enemies can't damage eachother; change last two digits to 1F to make everything fire)
+
+### Everything is Wavy
+(by Rena)
+```
+0405F6C0 38000001
+```
+(applies the "water surface" effect to everything)
