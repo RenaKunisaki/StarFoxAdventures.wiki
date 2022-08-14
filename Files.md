@@ -10,7 +10,7 @@ In order to improve load time, every map has its own copy of every asset it uses
 ANIM.BIN      |ANIM.TAB    |[Character animations](Animation)
 ANIMCURV.bin  |ANIMCURV.tab|[Animation Curves](Scripting#ANIMCURV)
 modXX.zlb.bin |modXX.tab   |[Map geometry and structure](MapLoading)
-MODELIND.bin  |(none)      |maps model IDs to different IDs (make them negative to prevent this)
+MODELIND.bin  |(none)      |maps model IDs to indices
 MODELS.bin    |MODELS.tab  |[Character models](Models)
 (none)        |OBJSEQ2C.tab|Maps object sequences to animation curves
 OBJSEQ.bin    |OBJSEQ.tab  |[Object sequences](Scripting#OBJSEQ)
@@ -27,7 +27,7 @@ Excludes the map-specific files mentioned above.
 
 .bin        |Bin Size|.tab        |Tab Size|Description
 ------------|-------:|------------|-------:|-----------
-AMAP.BIN    |  206240|AMAP.TAB    |    5056|related to [Animation](Animation)
+AMAP.BIN    |  206240|AMAP.TAB    |    5056|related to [Animation](Animation) (probably maps animation IDs to indices)
 BITTABLE.BIN|   15680|(none)      |       -|Table of [GameBit](GameBits) offsets and table indexes
 CAMACTIO.bin|    2048|(none)      |       -|Defines camera movements
 ENVFXACT.bin|   98304|(none)      |       -|Defines weather effects
@@ -40,11 +40,11 @@ MODLINES.bin|    7424|MODLINES.tab|     192|? related to models
 OBJECTS.bin |  301696|OBJECTS.tab |    5920|[Object definitions](Objects)
 OBJEVENT.bin|    9568|(none)      |       -|? may not be used
 OBJHITS.bin |   27584|(none)      |       -|hitboxes? looks like a sparse table
-OBJINDEX.bin|    4384|(none)      |       -|maps object IDs to different IDs
+OBJINDEX.bin|    4384|(none)      |       -|maps object IDs to indices
 PREANIM.BIN |  946880|PREANIM.TAB |   10400|something relating to animation
 TABLES.bin  |     736|TABLES.tab  |      96|relates to texture animation - deleting it stops waterfall animations
 TEXPRE.bin  |  482048|TEXPRE.tab  |     832|textures for something (sort of "TEX2")
-TEXTABLE.bin|    6496|(none)      |       -|?
+TEXTABLE.bin|    6496|(none)      |       -|maps texture IDs to indices
 (none)      |       -|TRKBLK.tab  |     160|relates to map blocks
 WARPTAB.bin |    2048|(none)      |       -|[Warp destinations](Warptab)
 WEAPONDA.bin|   51264|(none)      |       -|relates to staff animations
@@ -69,11 +69,10 @@ File Name        |FileSize|Description
 CACHEFONTSTAB.bin|       0|
 CACHEFONTSTEX.bin|       0|
 CAMACTIONS.bin   |    2048|a few differences
-CHAPBITS.bin     |   81920|[almost all zeros](ChapBits), never accessed
-DLLS.tab         |      32|4 entries: 0x58, 0xAB, 0, 0xC3
+CHAPBITS.bin     |   81920|[almost all zeros](ChapBits)
+DLLS.tab         |      32|4 entries: 0x58, 0xAB, 0, 0xC3 - leftover from N64 version
 ENVFXACTIONS.bin |   98304|many differences
 globalmap.bin    |     608|old map grid
-LACTIONS.bin     |   40960|A table of 0x28-byte items, possibly light-related?
 OBJECTS.bin2     |  301952|many differences - incompatible with existing table
 splashScreen.bin |  614400|[Unused splash screen](https://tcrf.net/File:Starfoxadv-splashscreen.png)
 SPRITES.bin      |     176|
@@ -88,10 +87,10 @@ The game reads these at startup, but seems to do nothing with them.
 
 File Name        |FileSize|Description
 -----------------|-------:|-----------
-FONTS.bin        |   22432|presumably font graphics; they're named inside
+FONTS.bin        |   22432|presumably font graphics; they're named inside; similar format to Diddy Kong Racing
 GAMETEXT.bin     |   69376|Old version of gametext, has unused dialogue
 GAMETEXT.tab     |   20672|
-LACTIONS.bin     |   40960|Some functions read from this, but do nothing with the data
+LACTIONS.bin     |   40960|Some functions read from this, but do nothing with the data; 0x28-byte entries, related to lights
 SAVEGAME.bin     |    6144|vaguely similar to an actual savegame file
 SAVEGAME.tab     |      32|
 SCREENS.bin      |  307232|contains two unused images - loaded but not used
@@ -121,14 +120,12 @@ savegame|save game files used for debug chapter select
 * /TABLES.bin,tab - involved somehow in texture animation
     * Deleting these files stops eg waterfall animation but otherwise doesn't hurt anything
 * /TEXPRE.bin,tab - related to PREANIM? textures?
-* /TEXTABLE.bin - textures?
 
 ## Map related
 * /[mapname]/VOXMAP.bin,tab
 * /HITS.bin,tab
     * related to map hit boxes
     * modXX files refer to these
-* /.tab
 * /modXX.zlb.bin, /modXX.tab
     * Each map has one of these, but there are also copies in the disc root. Are the copies used? Are they different? Why do only a few of them have a `.tab` file?
 
