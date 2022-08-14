@@ -1,31 +1,43 @@
 # Textures
-Each map has TEX0.tab, TEX0.bin, TEX1.tab, TEX1.bin
+Texture graphics are stored in three sets of files:
 
-For the most part, TEX0 is environment and TEX1 is character/object textures.
+* /mapname/TEX0.bin, /mapname/TEX0.tab (mostly environment textures)
+* /mapname/TEX1.bin, /mapname/TEX1.tab (mostly character/object textures)
+* /TEXPRE.bin, /TEXPRE.tab (a sort of "TEX2" shared by all maps)
 
+TEX0 and TEX1 appear in the disc root as well, but aren't used.
+
+Each `.tab` file is a table describing where to find each texture in the corresponding `.bin` file.
+
+
+## TEXn.tab
 The table contains one u32 for each texture ID, which is a bitfield:
 
 `??CCCCCC OOOOOOOO OOOOOOOO OOOOOOOO`
 
-* ? = unknown, but used
+* ? = unknown, but used - probably similar to other table files
+    * Highest bit is set for textures that are present
 * C = Count
-* O = Offset
+* O = Offset, divided by 2
 
-(XXX the unknown bits are probably table override like in other tabs)
-
-At `Offset * 2` in the corresponding `TEXn.bin` is `C+1` integers followed by a [ZLB archive](Formats#zlb). These integers seem to always be increasing by a set amount; eg:
-
-* 0x0040, 0x0100, 0x01C0... (increasing by 0xC0)
-* 0x0024, 0x00E4, 0x01A4... (increasing by 0xC0)
-* 0x0040, 0x0320, 0x05E0... (increasing by 0x2E0)
-
-These have something to do with mipmaps and/or animation.
-
-The ZLB archive contains a texture which has an 0x60-byte header, followed by pixel data. (Pixel data format observed to be 16bpp, 0x200 bytes, but probably many formats are available.)
+`Count` is the number of mipmaps or animation frames (XXX which?) this texture has.
 
 An entry of 0xFFFFFFFF marks the end of the list. This is followed by a checksum (which is ignored by the final version of the game) and padding (to bring the file's size up to a multiple of 32 bytes).
 
-## Header
+
+## TEXn.bin
+Stores the actual texture graphics.
+
+* If `Count > 1`, then:
+    * At `Offset * 2` in `TEXn.bin` are `Count+1` 32-bit integers.
+    * Each is an offset (added to `Offset * 2`) of a ZLB archive containing one frame.
+* Otherwise, at `Offset * 2` is a single ZLB archive containing the singular frame.
+
+The ZLB archive contains a texture which has an 0x60-byte header, followed by pixel data, whose format is specified in the header.
+
+The game checks for the ZLB signature and in some cases will accept `DIR\0` instead (uncompressed image), but this functionality is very limited and incomplete. (Specifically, the file must be TEX1.bin and the whole file must have already been loaded.)
+
+### Header
 
 Offs|Type        |Name                 |Description
 ----|------------|---------------------|-----------
@@ -94,7 +106,7 @@ GXTexFmt is also defined in the SDK:
 
 (Other formats are defined but aren't valid for texture assets)
 
-## IDs
+## Texture IDs
 
 Most texture IDs are stored as `u32` and converted to pointers at runtime. The ID is translated:
 
@@ -104,8 +116,6 @@ Most texture IDs are stored as `u32` and converted to pointers at runtime. The I
 - `if(id & 0x8000)` then `id & 0x7FFF` is an index into `TEX1.tab`
 - else, `if(id >= 3000)` then `id` (not `id - 3000`) is an index into `TEXPRE.tab`
 - else, `id` is an index into `TEX0.tab`
-
-`TEX0` and `TEX1` are found in maps' asset directories, whereas `TEXPRE` is in the disc root, shared by all maps. (The `TEX0` and `TEX1` in the disc root seem to be unused.)
 
 
 # Shaders
