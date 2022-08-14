@@ -34,7 +34,7 @@ Offs|Type        |Name                 |Description
 0008|s16         |xOffset              |
 000A|u16         |width                |
 000C|u16         |height               |
-000E|s16         |usage                |ref count (zero in file)
+000E|s16         |usage                |reference count (zero in file)
 0010|s16         |nFrames              |
 0012|s16         |unk12                |
 0014|u16         |framesPerTick        |how many frames to advance each tick
@@ -75,6 +75,24 @@ Offs|Type        |Name                 |Description
 001C|u16         |loadCnt              |
 001E|u8          |loadFmt              |0=CMPR 1=4bpp 2=8bpp 3=32bpp
 001F|u8          |flags                |1:mipmap; 2:isRGB
+
+GXTexFmt is also defined in the SDK:
+
+##|Name  |Note
+--|------|-----------
+00|I4    |
+01|I8    |
+02|IA4   |
+03|IA8   |
+04|RGB565|
+05|RGB5A3|
+06|RGBA8 |aka RGBA32
+08|C4    |
+09|C8    |
+0A|C14X2 |
+0E|CMPR  |aka BC1
+
+(Other formats are defined but aren't valid for texture assets)
 
 ## IDs
 
