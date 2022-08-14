@@ -651,7 +651,7 @@ E2000002 80000000
 ### Confused Directions
 (by Rena)
 ```
-02292F8CE 0000xxxx
+02292F8E 0000xxxx
 ```
 (default: 0x2000; bigger changes make more confusion. 0x4000 breaks gravity.)
 
