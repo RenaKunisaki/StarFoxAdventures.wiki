@@ -19,7 +19,62 @@ At `Offset * 2` in the corresponding `TEXn.bin` is `C+1` integers followed by a 
 * 0x0024, 0x00E4, 0x01A4... (increasing by 0xC0)
 * 0x0040, 0x0320, 0x05E0... (increasing by 0x2E0)
 
+These have something to do with mipmaps and/or animation.
+
 The ZLB archive contains a texture which has an 0x60-byte header, followed by pixel data. (Pixel data format observed to be 16bpp, 0x200 bytes, but probably many formats are available.)
+
+An entry of 0xFFFFFFFF marks the end of the list. This is followed by a checksum (which is ignored by the final version of the game) and padding (to bring the file's size up to a multiple of 32 bytes).
+
+## Header
+
+Offs|Type        |Name                 |Description
+----|------------|---------------------|-----------
+0000|Texture*    |next                 |
+0004|u32         |flags                |
+0008|s16         |xOffset              |
+000A|u16         |width                |
+000C|u16         |height               |
+000E|s16         |usage                |ref count (zero in file)
+0010|s16         |nFrames              |
+0012|s16         |unk12                |
+0014|u16         |framesPerTick        |how many frames to advance each tick
+0016|u8          |format               |GXTexFmt
+0017|u8          |wrapS                |
+0018|u8          |wrapT                |
+0019|u8          |minFilter            |
+001A|u8          |magFilter            |
+001B|u8          |unk1B                |
+001C|u8          |mipmapVar1C          |
+001D|u8          |mipmapVar1D          |
+001E|u8          |unk1E                |
+001F|u8          |unk1F                |
+0020|GXTexObj    |texObj               |
+0040|GXTexRegion*|texRegion            |
+0044|s32         |bufSize              |raw image data size
+0048|bool        |bNoTexRegionCallback |use gxSetTexImage0 instead of gxCallTexRegionCallback
+0049|bool        |bDoNotFree           |maybe u8 memory region (N64 had multiple regions)
+004A|s8          |unk4A                |
+004B|s8          |unk4B                |
+004C|u32         |size                 |
+0050|u32         |tevVal50             |0:use 1 TEV stage, not 2 (maybe bHasTwoTevStages?)
+0054|u32         |unk54                |
+0058|u32         |unk58                |
+005C|u32         |unk5C                |
+
+GXTexObj is defined in the GameCube SDK:
+
+Offs|Type        |Name                 |Description
+----|------------|---------------------|-----------
+0000|u32         |mode0                |
+0004|u32         |mode1                |
+0008|u32         |image0               |
+000C|u32         |image3               |
+0010|void*       |userData             |
+0014|GXTexFmt    |format               |
+0018|u32         |tlutName             |
+001C|u16         |loadCnt              |
+001E|u8          |loadFmt              |0=CMPR 1=4bpp 2=8bpp 3=32bpp
+001F|u8          |flags                |1:mipmap; 2:isRGB
 
 ## IDs
 
@@ -40,31 +95,31 @@ models refer to shader IDs which refer to texture IDs
 
 * previously I called them materials
 
-Offset|Type            |Name     |Description
-------|----------------|---------|-----------
-000000|ShaderColor[3]  |colors   |array, size defined by field 0x41
-000018|pointer         |texture18|
-00001c|int		       |?        |-1 -> 0, -2 -> 0, else -> 1
-000020|pointer         |?        |
-000024|pointer[3]      |textures |one per color
-000030|pointer         |?        |
-000034|pointer         |texture34|
-000038|pointer         |texture38|
-00003c|ShaderFlags     |flags    |
-000040|ShaderFlags40   |flags_40 |01, FF = crash
-000041|u8              |nTextures|
-000042|u8              |?        |padding?
-000043|u8		       |?        |
+Offs|Type            |Name     |Description
+----|----------------|---------|-----------
+0000|ShaderColor[3]  |colors   |array, size defined by field 0x41
+0018|pointer         |texture18|
+001c|int		     |?        |-1 -> 0, -2 -> 0, else -> 1
+0020|pointer         |?        |
+0024|pointer[3]      |textures |one per color
+0030|pointer         |?        |
+0034|pointer         |texture34|
+0038|pointer         |texture38|
+003c|ShaderFlags     |flags    |
+0040|ShaderFlags40   |flags_40 |01, FF = crash
+0041|u8              |nTextures|
+0042|u8              |?        |padding?
+0043|u8		         |?        |
 
 ## ShaderColor
 
-Offset|Type            |Name            |Description
-------|----------------|----------------|-----------
-000000|u8              |flags	        |40=no depth test, FF=don't use?
-000001|u8              |maybeNumTextures|
-000002|u8              |?               |
-000003|u8              |textureId       |
-000004|int             |color           |unknown weird fmt
+Offs|Type            |Name            |Description
+----|----------------|----------------|-----------
+0000|u8              |flags	        |40=no depth test, FF=don't use?
+0001|u8              |maybeNumTextures|
+0002|u8              |?               |
+0003|u8              |textureId       |
+0004|int             |color           |unknown weird fmt
 
 ## ShaderFlags
 - these may be incorrect (taken from demo version)
