@@ -16,13 +16,18 @@ The table contains one u32 for each texture ID, which is a bitfield:
 `??CCCCCC OOOOOOOO OOOOOOOO OOOOOOOO`
 
 * ? = unknown, but used - probably similar to other table files
-    * Highest bit is set for textures that are present
+    * For textures that are present, this value is 2 (ie the entry's highest bit is set)
+    * For textures that aren't present, this value is 0 (the entire entry is 0x01000000)
+    * For most tables, these two bits are somehow used to indicate whether to load from this table or the other currently loaded table, but I don't think this is ever actually used
 * C = Count
 * O = Offset, divided by 2
 
 `Count` is the number of animation frames this texture has.
 
-An entry of 0xFFFFFFFF marks the end of the list. This is followed by a checksum (which is ignored by the final version of the game) and padding (to bring the file's size up to a multiple of 32 bytes).
+An entry of 0xFFFFFFFF marks the end of the list. This is followed by a checksum (which is ignored by the final version of the game) and padding (to bring the file's size up to a multiple of 32 bytes). The checksum is simply the sum of every byte before (not including) the 0xFFFFFFFF entry.
+
+* TODO: Does every frame need to use the same image format, size, min/mag, etc?
+* TODO: the end-of-file entry and checksum apply to most table files, should be described elsewhere
 
 
 ## TEXn.bin
