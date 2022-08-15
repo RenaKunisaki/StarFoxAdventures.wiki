@@ -20,7 +20,7 @@ The table contains one u32 for each texture ID, which is a bitfield:
 * C = Count
 * O = Offset, divided by 2
 
-`Count` is the number of mipmaps or animation frames (XXX which?) this texture has.
+`Count` is the number of animation frames this texture has.
 
 An entry of 0xFFFFFFFF marks the end of the list. This is followed by a checksum (which is ignored by the final version of the game) and padding (to bring the file's size up to a multiple of 32 bytes).
 
