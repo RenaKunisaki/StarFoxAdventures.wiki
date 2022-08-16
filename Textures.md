@@ -111,6 +111,8 @@ GXTexFmt is also defined in the SDK:
 
 (Other formats are defined but aren't valid for texture assets)
 
+TODO: is nFrames correct? It might be nMipmaps? The number of frames is defined by the tab file, and each frame has its own header, so having a frame count here seems strange, plus some have 256 here...
+
 ## Texture IDs
 
 Most texture IDs are stored as `u32` and converted to pointers at runtime. The ID is translated:
