@@ -44,39 +44,41 @@ The game checks for the ZLB signature and in some cases will accept `DIR\0` inst
 
 ### Header
 
-Offs|Type        |Name                 |Description
-----|------------|---------------------|-----------
-0000|Texture*    |next                 |
-0004|u32         |flags                |
-0008|s16         |xOffset              |
-000A|u16         |width                |
-000C|u16         |height               |
-000E|s16         |usage                |reference count (zero in file)
-0010|s16         |nFrames              |
-0012|s16         |unk12                |
-0014|u16         |framesPerTick        |how many frames to advance each tick
-0016|u8          |format               |GXTexFmt
-0017|u8          |wrapS                |
-0018|u8          |wrapT                |
-0019|u8          |minFilter            |
-001A|u8          |magFilter            |
-001B|u8          |unk1B                |
-001C|u8          |mipmapVar1C          |
-001D|u8          |mipmapVar1D          |
-001E|u8          |unk1E                |
-001F|u8          |unk1F                |
-0020|GXTexObj    |texObj               |
-0040|GXTexRegion*|texRegion            |
-0044|s32         |bufSize              |raw image data size
-0048|bool        |bNoTexRegionCallback |use gxSetTexImage0 instead of gxCallTexRegionCallback
-0049|bool        |bDoNotFree           |maybe u8 memory region (N64 had multiple regions)
-004A|s8          |unk4A                |
-004B|s8          |unk4B                |
-004C|u32         |size                 |
-0050|u32         |tevVal50             |0:use 1 TEV stage, not 2 (maybe bHasTwoTevStages?)
-0054|u32         |unk54                |
-0058|u32         |unk58                |
-005C|u32         |unk5C                |
+Offs|F|Type        |Name                 |Description
+----|-|------------|---------------------|-----------
+0000|X|Texture*    |next                 |
+0004|X|u32         |flags                |
+0008|X|s16         |xOffset              |
+000A| |u16         |width                |
+000C| |u16         |height               |
+000E| |s16         |usage                |reference count (1 in file)
+0010| |s16         |                     |Low byte always 0 in file; overridden(?) on load; relates to number of frames
+0012|X|s16         |unk12                |
+0014| |u16         |framesPerTick        |how many frames to advance each tick
+0016| |u8          |format               |GXTexFmt
+0017| |u8          |wrapS                |
+0018| |u8          |wrapT                |
+0019| |u8          |minFilter            |
+001A| |u8          |magFilter            |Always 1, but doesn't necessarily have to be
+001B|X|u8          |unk1B                |
+001C| |u8          |mipmapVar1C          |Always 0 or 1
+001D| |u8          |mipmapVar1D          |Always less than 8
+001E| |u8          |unk1E                |Always 0 or 255
+001F|X|u8          |unk1F                |
+0020|X|GXTexObj    |texObj               |All fields zero in file
+0040|X|GXTexRegion*|texRegion            |
+0044|X|s32         |bufSize              |raw image data size
+0048|X|bool        |bNoTexRegionCallback |use gxSetTexImage0 instead of gxCallTexRegionCallback
+0049|X|bool        |bDoNotFree           |maybe u8 memory region (N64 had multiple regions)
+004A|X|s8          |unk4A                |
+004B|X|s8          |unk4B                |
+004C|X|u32         |size                 |XXX what is this?
+0050| |u32         |tevVal50             |0:use 1 TEV stage, not 2 (maybe bHasTwoTevStages?)
+0054|X|u32         |unk54                |
+0058|X|u32         |unk58                |
+005C|X|u32         |unk5C                |
+
+Fields having an X in the 'F' column are always zero in the texture files, but could have other values for textures generated at runtime, or could be changed when used.
 
 GXTexObj is defined in the GameCube SDK:
 
@@ -111,8 +113,6 @@ GXTexFmt is also defined in the SDK:
 
 (Other formats are defined but aren't valid for texture assets)
 
-TODO: is nFrames correct? It might be nMipmaps? The number of frames is defined by the tab file, and each frame has its own header, so having a frame count here seems strange, plus some have 256 here...
-
 ## Texture IDs
 
 Most texture IDs are stored as `u32` and converted to pointers at runtime. The ID is translated:
@@ -120,6 +120,7 @@ Most texture IDs are stored as `u32` and converted to pointers at runtime. The I
 - `if(id < 0) id = -id; else id = TEXTABLE[id]`
     - file `TEXTABLE.bin` is an array of `u16` IDs
     - if the original ID was < 3000 or the new ID is 0, add 1 to the new ID
+    - some entries map to 0xFFFF, indicating a deleted texture ID
 - `if(id & 0x8000)` then `id & 0x7FFF` is an index into `TEX1.tab`
 - else, `if(id >= 3000)` then `id` (not `id - 3000`) is an index into `TEXPRE.tab`
 - else, `id` is an index into `TEX0.tab`
