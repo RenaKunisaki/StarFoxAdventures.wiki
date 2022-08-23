@@ -24,7 +24,18 @@ The table contains one u32 for each texture ID, which is a bitfield:
 
 `Count` is the number of animation frames this texture has.
 
-An entry of 0xFFFFFFFF marks the end of the list. This is followed by a checksum (which is ignored by the final version of the game) and padding (to bring the file's size up to a multiple of 32 bytes). The checksum is simply the sum of every byte before (not including) the 0xFFFFFFFF entry.
+An entry of 0xFFFFFFFF marks the end of the list. This is followed by some padding, a checksum (which is ignored by the final version of the game), and more padding (to bring the file's size up to a multiple of 32 bytes). The checksum is simply the sum of every byte before (not including) the 0xFFFFFFFF entry.
+
+The process by which the file is written appears to be:
+
+1. Write out all offsets
+2. Sum up all bytes written so far
+3. Write 0xFFFFFFFF to mark the end of the file
+4. If the file's length isn't a multiple of 32 bytes, add 0x00s until it is
+5. Write the checksum
+6. Repeat step 4
+
+The old version `default.dol` validates checksums by starting at the first word after the 0xFFFFFFFF and reading until it finds a nonzero word.
 
 * TODO: Does every frame need to use the same image format, size, min/mag, etc?
 * TODO: the end-of-file entry and checksum apply to most table files, should be described elsewhere
@@ -52,43 +63,43 @@ Offs|F|Type        |Name                 |Description
 000A| |u16         |width                |
 000C| |u16         |height               |
 000E| |s16         |usage                |reference count (1 in file)
-0010| |s16         |                     |Low byte always 0 in file; overridden(?) on load; relates to number of frames
-0012|X|s16         |unk12                |
+0010| |s16         |frameVal10           |Low byte always 0 in file; overridden(?) on load; relates to number of frames
+0012|X|s16         |-                    |always 0, never accessed
 0014| |u16         |framesPerTick        |how many frames to advance each tick
 0016| |u8          |format               |GXTexFmt
 0017| |u8          |wrapS                |
 0018| |u8          |wrapT                |
 0019| |u8          |minFilter            |
 001A| |u8          |magFilter            |Always 1, but doesn't necessarily have to be
-001B|X|u8          |unk1B                |
-001C| |u8          |mipmapVar1C          |Always 0 or 1
-001D| |u8          |mipmapVar1D          |Always less than 8
-001E| |u8          |unk1E                |Always 0 or 255
-001F|X|u8          |unk1F                |
+001B|X|u8          |-                    |always 0, never accessed
+001C| |u8          |minLod               |Minimum LOD value; bias is fixed at -2
+001D| |u8          |maxLod               |Maximum LOD value; LOD is not used if maxLod <= minLod
+001E| |u8          |unk1E                |Padding? Always 0 or 255, never accessed
+001F|X|u8          |-                    |padding
 0020|X|GXTexObj    |texObj               |All fields zero in file
 0040|X|GXTexRegion*|texRegion            |
 0044|X|s32         |bufSize              |raw image data size
 0048|X|bool        |bNoTexRegionCallback |use gxSetTexImage0 instead of gxCallTexRegionCallback
 0049|X|bool        |bDoNotFree           |maybe u8 memory region (N64 had multiple regions)
-004A|X|s8          |unk4A                |
-004B|X|s8          |unk4B                |
-004C|X|u32         |size                 |XXX what is this?
+004A|X|s8          |unk4A                |never accessed
+004B|X|s8          |unk4B                |set to 10 when freeing, otherwise never accessed (memory region?)
+004C|X|u32         |bufSize2             |same as bufSize; seems to be "allocated size"; set but never read?
 0050| |u32         |tevVal50             |0:use 1 TEV stage, not 2 (maybe bHasTwoTevStages?)
-0054|X|u32         |unk54                |
-0058|X|u32         |unk58                |
-005C|X|u32         |unk5C                |
+0054|X|u32[3]      |unk54                |most likely padding
 
 Fields having an X in the 'F' column are always zero in the texture files, but could have other values for textures generated at runtime, or could be changed when used.
+
+TODO: check some N64 games using this engine for possible explanations of unknowns.
 
 GXTexObj is defined in the GameCube SDK:
 
 Offs|Type        |Name                 |Description
 ----|------------|---------------------|-----------
-0000|u32         |mode0                |
-0004|u32         |mode1                |
-0008|u32         |image0               |
-000C|u32         |image3               |
-0010|void*       |userData             |
+0000|u32         |mode0                |written to TX_SETMODE0
+0004|u32         |mode1                |written to TX_SETMODE1
+0008|u32         |image0               |written to TX_SETIMAGE0
+000C|u32         |image3               |written to TX_SETIMAGE1
+0010|void*       |userData             |game stores the Texture* here
 0014|GXTexFmt    |format               |
 0018|u32         |tlutName             |
 001C|u16         |loadCnt              |
@@ -97,21 +108,23 @@ Offs|Type        |Name                 |Description
 
 GXTexFmt is also defined in the SDK:
 
-##|Name  |Note
---|------|-----------
-00|I4    |
-01|I8    |
-02|IA4   |
-03|IA8   |
-04|RGB565|
-05|RGB5A3|
-06|RGBA8 |aka RGBA32
-08|C4    |
-09|C8    |
-0A|C14X2 |
-0E|CMPR  |aka BC1
+##|Name  |Description                                     |Note
+--|------|------------------------------------------------|-----------
+00|I4    |4-bit intensity (monochrome)                    |
+01|I8    |8-bit intensity                                 |
+02|IA4   |4-bit intensity, 4-bit alpha                    |
+03|IA8   |8-bit intensity, 8-bit alpha                    |
+04|RGB565|16-bit RGB                                      |
+05|RGB5A3|0AAARRRRGGGGBBBB or 1RRRRRGGGGGBBBBB (alpha=max)|
+06|RGBA8 |32-bit RGBA                                     |aka RGBA32
+08|C4    |4-bit palette index                             |aka CI4
+09|C8    |8-bit palette index                             |aka CI8
+0A|C14X2 |14-bit palette index, 2 bits unused             |aka CI14X2
+0E|CMPR  |DXT1 compression                                |aka BC1
 
 (Other formats are defined but aren't valid for texture assets)
+
+Many textures are stored "upside down" for no apparent reason. They appear this way in-game as well and are flipped by the geometry.
 
 ## Texture IDs
 
@@ -125,6 +138,13 @@ Most texture IDs are stored as `u32` and converted to pointers at runtime. The I
 - else, `if(id >= 3000)` then `id` (not `id - 3000`) is an index into `TEXPRE.tab`
 - else, `id` is an index into `TEX0.tab`
 
+## TEXPRE
+
+This pair of files is similar to the other texture files, and contains many textures that also appear in those files.
+
+The first entry is strange; the table lists an offset of 0. At this offset in the bin file is a `DIRn` header giving a length of 128 bytes. However, unpacking this entry produces a ZLB archive containing the texture (a copy of the placeholder texture found at the beginning of other files) rather than the texture itself. This is the only instance of such doubly-packed textures.
+
+TODO: when are these textures used?
 
 # Shaders
 models refer to shader IDs which refer to texture IDs
