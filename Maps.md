@@ -60,7 +60,7 @@ Several map directories also have unused `tab` files. There are also several `mo
 # MAPS.bin
 This file (and `MAPS.tab`) contain information about each map's layout.
 
-`MAPS.tab` contains one entry for each map:
+`MAPS.tab` contains one entry for each map, indexed by map ID (not directory ID): (TODO: verify)
 
 Offset|Type  |Name      |Description
 ------|------|----------|-----------
@@ -83,11 +83,14 @@ Location of a structure defining the basic map geometry:
 
 Offset|Type  |Name     |Description
 ------|------|---------|-----------
-000000|u16   |width    |Number of columns
-000002|u16   |height   |Number of rows
+000000|u16   |sizeX    |Number of columns
+000002|u16   |sizeZ    |Number of rows
 000004|u16   |originX  |Which column is the origin
-000006|u16   |originY  |Which row is the origin
-000008|?     |?        |Some (all?) maps have additional data here
+000006|u16   |originZ  |Which row is the origin
+000008|u32   |?        |
+00000C|u32[4]|?        |possibly related to rects
+00001C|s16   |nBlocks  |XXX more info
+00001E|u16   |?        |possibly flags or padding
 
 The origin is used when placing this map on the [global grid](Maps#grids). For example if a map is at global coordinates (100,100), and its origin is (2,3), then its first block will be placed at global coordinates (98,97). There does not necessarily need to be a block at the origin, and the origin does not need to be within the specified rectangle.
 
@@ -95,20 +98,7 @@ The origin is used when placing this map on the [global grid](Maps#grids). For e
 ## Block List
 Each map is made up of one or more blocks, each of which has its own model. Each block is 640x640 units on the X and Z axes, and variable in height.
 
-The file `MAPS.bin` contains a list of blocks for each map, which begins with a header:
-
-Of|Type  |Name   |Description
---|------|-------|-----------
-00|s16   |sizeX  |Number of blocks on X axis
-02|s16   |sizeZ  |Number of blocks on Z axis
-04|s16   |originX|X coord of origin block
-06|s16   |originZ|Z coord of origin block
-08|u32   |unk08  |
-0C|u32[4]|unk0C  |rect related? 4 of these, 4 of those...
-1C|s16   |nBlocks|Possibly tells amount of memory needed
-1E|u16   |unk1E  |possibly flags
-
-Following this header is `sizeX * sizeZ` `u32` values, each specifying one block:
+MAPS.bin contains a list of blocks, which is `sizeX * sizeZ` `u32` values, each specifying one block:
 
 ```
 unk1 =  val >> 31; //probably unused
@@ -200,11 +190,12 @@ Opcodes:
     * 1 bit: TEX size (0:INDEX8, 1:INDEX16); applies to all enabled texture slots
         * If no shader, only TEX0 is used; otherwise, number of slots = `curShader.nLayers`
         * disabled slots are set to format 0 (NONE)
+        * Character models always have shaders
 * 4: Read matrix data
     * 4 bits: number of matrices
     * 8 bits per matrix: index into matrix data
     * Unsure where the matrix data is, or where this data is written to (presumably somewhere in XF memory)
-    * This opcode doesn't appear to be used for blocks, but is valid
+    * For map blocks, the matrix indices are read, but not used
 * 5: End of stream
 * Else: unused, probably behaves the same as others above
 
