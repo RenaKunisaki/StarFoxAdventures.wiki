@@ -687,3 +687,16 @@ E2000002 80000000
 0405F6C0 38000001
 ```
 (applies the "water surface" effect to everything)
+
+### Silhouette Mode
+(by Rena)
+```
+04053544 38600040
+```
+
+### Metal Eyes
+(by Rena)
+```
+0403F180 38600001
+```
+
