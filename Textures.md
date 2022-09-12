@@ -149,62 +149,101 @@ TODO: when are these textures used?
 # Shaders
 models refer to shader IDs which refer to texture IDs
 
-* previously I called them materials
+* previously I called them materials, which might even be a better name since Shader has other meanings in 3D graphics...
 
-Offs|Type            |Name     |Description
-----|----------------|---------|-----------
-0000|ShaderColor[3]  |colors   |array, size defined by field 0x41
-0018|pointer         |texture18|
-001c|int		     |?        |-1 -> 0, -2 -> 0, else -> 1
-0020|pointer         |?        |
-0024|pointer[3]      |textures |one per color
-0030|pointer         |?        |
-0034|pointer         |texture34|
-0038|pointer         |texture38|
-003c|ShaderFlags     |flags    |
-0040|ShaderFlags40   |flags_40 |01, FF = crash
-0041|u8              |nTextures|
-0042|u8              |?        |padding?
-0043|u8		         |?        |
+Offs|Type            |Name      |Description
+----|----------------|----------|-----------
+0000|s8              |?         |
+0001|s8              |?         |
+0002|s8              |?         |
+0003|s8              |?         |
+0004|u8              |r         |Color used somewhere
+0005|u8              |g         |
+0006|u8              |b         |
+0007|u8              |?         |
+0008|s32             |auxTex0   |Texture index, unsure of use
+000C|u8              |alpha     |Related to color above, unsure of use
+000D|?               |?         |
+000E|?               |?         |
+000F|?               |?         |
+0010|?               |?         |
+0011|?               |?         |
+0012|?               |?         |
+0013|?               |?         |
+0014|s32             |auxTex1   |
+0018|s32             |texture18 |
+001C|s32             |?         |-1 -> 0, -2 -> 0, else -> 1; relates to alpha22
+0020|s8              |colorIdx  |index into a global shader texture array
+0021|?               |?         |
+0022|u8              |alpha22   |
+0023|?               |?         |
+0024|ShaderLayer[2]  |layer     |
+0034|s32             |auxTex2   |
+0038|s32             |furTexture|
+003C|u32             |flags     |Controls various effects (ShaderFlags)
+0040|u8              |attrFlags |Presence of various attributes in display lists
+0041|u8              |nLayers   |Max of 2
+0042|u16             |-         |Padding
 
-Textures here are not IDs; they're indices into the model's list of textures (or -1 for none). They're replaced with pointers to the texture when the shader is loaded.
+Textures here are not IDs; they're indices into the model's list of textures (or -1 for none). They're replaced with pointers to the texture when the shader is loaded. This also applies to ShaderLayer.
 
-## ShaderColor
+## ShaderLayer
 
-Offs|Type            |Name            |Description
-----|----------------|----------------|-----------
-0000|u8              |flags	        |40=no depth test, FF=don't use?
-0001|u8              |maybeNumTextures|
-0002|u8              |?               |
-0003|u8              |textureId       |
-0004|int             |color           |unknown weird fmt
+Offs|Type|Name            |Description
+----|----|----------------|-----------
+0000|s32 |texture         |Index into model's texture list
+0004|u8  |tevMode         |Directly? written to TEV control
+0005|u8  |polyGroupId     |"enableTexChainStuff" - unknown
+0006|u8  |scrollingTexMtx |idx into trk_texscroll
+0007|?   |                |Probably padding
 
 ## ShaderFlags
-- these may be incorrect (taken from demo version)
+Value    |Name              |Note
+---------|------------------|-----
+0000 0001|?                 |Related to 0x1000
+0000 0002|Hidden            |Used for normally-invisible geometry, exploded walls, etc.
+0000 0004|Fog               |Fog can appear in front of it
+0000 0008|CullBackface      |
+0000 0010|?                 |
+0000 0020|ReflectSkyscape   |
+0000 0040|Caustic           |Overlays a water-reflection texture
+0000 0080|Lava              |Glows red
+0000 0100|Reflective        |Overlays screen reflection texture
+0000 0200|?                 |
+0000 0400|AlphaCompare      |
+0000 0800|?                 |Becomes black; lights have little effect
+0000 1000|?                 |Same effect as above
+0000 2000|?                 |Only visible at certain angles
+0000 4000|ShortFur          |4 layers (fur/grass effect)
+0000 8000|MediumFur         |8 layers
+0001 0000|LongFur           |16 layers
+0002 0000|StreamingVideo    |Used for displays in Great Fox
+0004 0000|IndoorOutdoorBlend|Occurs near cave entrances and windows. Requires special handling for lighting.
+0008 0000|Unlit             |Not affected by lights
+0010 0000|GlowingPink       |Player's eyes when they have a spirit
+0020 0000|?                 |
+0040 0000|?                 |
+0080 0000|?                 |
+0100 0000|?                 |
+0200 0000|?                 |
+0400 0000|?                 |
+0800 0000|?                 |
+1000 0000|?                 |
+2000 0000|NoDepthTest       |Further objects can appear in front
+4000 0000|?                 |
+8000 0000|Water             |Invisible; reflects lightning strangely
 
-Value   |Name              |Note
---------|------------------|-----
-00000002|Hidden            |used for normally-invisible geometry, exploded walls, etc.
-00000004|Fog               |
-00000008|CullBackface      |
-00000020|ReflectSkyscape   |
-00000040|Caustic           |
-00000080|Lava              |
-00000100|Reflective        |Occurs on Krazoa Palace reflective floors
-00000400|AlphaCompare      |
-00004000|ShortFur          |4 layers
-00008000|MediumFur         |8 layers
-00010000|LongFur           |16 layers
-00020000|StreamingVideo    |Used for displays in Great Fox
-00040000|IndoorOutdoorBlend|Occurs near cave entrances and windows. Requires special handling for lighting.
-80000000|Water             |
-
-## ShaderFlags40
+## Attr Flags
 Bit flags (u8):
 Val|Description
 ---|-----------
  01|Use Normals
  02|Use Colors
+ 04|? used by some map blocks
+
+These tell whether normal vectors and vertex colors are present in the display lists. When parsing the render stream, these flags tell if the size bits for each attribute are present, which means these flags must be correct to parse the stream correctly.
+
+Note: map blocks ignore the Normals flag; they never use normals.
 
 
 # Animation
@@ -215,3 +254,10 @@ There's a "frames per tick" setting in the frame header; however, simply adding 
 Animation is used to change the characters' eye expressions. The frames do not need to play in order.
 
 TODO: actual useful info about animation.
+
+## Scrolling
+Texture scrolling is controlled by `texscroll2` objects and the files `TABLES.bin` and `TABLES.tab`.
+
+The `scrollingTexMtx` field of a shader layer tells which scrolling texture matrix slot to use. Each slot has a speed set for the X and Y axes and advances its offset by this amount every tick.
+
+TODO: find out how this works.
