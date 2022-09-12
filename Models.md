@@ -30,14 +30,14 @@ Offset|Type              |Name              |Note
 000006|?                 |?                 |
 000008|dword		     |?                 |
 00000c|u32               |fileSize          |size of this file
-000010|?                 |?                 |		
+000010|?                 |?                 |
 000018|u16               |flags18           |
 00001a|u16               |?                 |
 00001c|u32               |extraAmapSize     |
 000020|u32*              |textures          |-> texture IDs that get turned into pointers on load
 000024|ModelDataFlags24  |flags_0x24        |
 000025|byte		         |?                 |relates to lighting
-000026|?                 |?                 |		
+000026|?                 |?                 |
 000028|vec3s*            |vtxs              |used by models whose flag_60 is set
 00002c|vec3s*            |normals           |
 000030|u16*              |colors            |presumably 16bpp
@@ -92,6 +92,8 @@ Offset|Type              |Name              |Note
 0000f9|u8                |nPtrsDC           |related to fuzz?
 0000fa|u8                |nTexMtxs          |
 0000fb|u8                |?                 |
+
+The texture IDs are not translated by TEXTABLE.bin, and are always treated as indices into TEX1. A moodel can have a maximum of 64 textures.
 
 ## ModelDataFlags2
 Bit flags (u16):
@@ -170,10 +172,11 @@ The first 4 bits are an opcode:
     * Next 8 bits are the index
 * 3: Set vertex descriptors
     * 1 bit: Vertex position size (8/16 bits)
-    * 1 bit: Normal size (8/16 bits)
+    * 1 bit (ONLY PRESENT IF NORMALS ARE USED): Normal size (8/16 bits)
     * 1 bit (ONLY PRESENT IF COLORS ARE USED): COL0 size (8/16 bits)
     * 1 bit: TEXn size (8/16 bits; single bit for all n=0 to 7)
         * This is not necessarily related to TEX0.bin/TEX1.bin. The GameCube allows up to 8 textures to be loaded in cache at once; eg one for color, one for bump map, one for lighting...
+    * Character models use VAT 5; map blocks use VAT 6.
 * 4: renderOpMatrix (name extracted from debug messages)
     * Next 4 bits are the number of matrices
         * The game raises an error if this is > 20, but being only 4 bits, this is impossible.
