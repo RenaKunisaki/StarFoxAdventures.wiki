@@ -167,6 +167,8 @@ Offs|Type            |Name     |Description
 0042|u8              |?        |padding?
 0043|u8		         |?        |
 
+Textures here are not IDs; they're indices into the model's list of textures (or -1 for none). They're replaced with pointers to the texture when the shader is loaded.
+
 ## ShaderColor
 
 Offs|Type            |Name            |Description
@@ -203,3 +205,13 @@ Val|Description
 ---|-----------
  01|Use Normals
  02|Use Colors
+
+
+# Animation
+Any texture can have up to 64 animation frames, each of which is a separate image. The images are all bundled under the same ID.
+
+There's a "frames per tick" setting in the frame header; however, simply adding more frames to a non-animated texture and setting this value is not enough to make it animated. Probably, the object that has the texture is responsible for manually changing the animation frame.
+
+Animation is used to change the characters' eye expressions. The frames do not need to play in order.
+
+TODO: actual useful info about animation.
