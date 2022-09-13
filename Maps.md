@@ -60,7 +60,7 @@ Several map directories also have unused `tab` files. There are also several `mo
 # MAPS.bin
 This file (and `MAPS.tab`) contain information about each map's layout.
 
-`MAPS.tab` contains one entry for each map, indexed by map ID (not directory ID): (TODO: verify)
+`MAPS.tab` contains one entry for each map, indexed by map ID (not directory ID):
 
 Offset|Type  |Name      |Description
 ------|------|----------|-----------
