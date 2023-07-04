@@ -181,7 +181,7 @@ Opcodes:
 * 2: Call a display list
     * Read index (8 bits)
     * If the current shader doesn't have the "hidden" flag set (or there is no current shader), call `block->displayLists[index]`
-* 3: Change the vertex format for VAT 5
+* 3: Change the vertex format for VAT 5 (map blocks) or 6 (character models)
     * 1 bit: POS format (0:INDEX8, 1:INDEX16)
     * Character models have 1 bit for NRM format here; blocks do not.
     * if `(curShader.attrFlags & 2) != 0`:

@@ -122,14 +122,22 @@ Commands:
 * 0x00 "SETTIME": Wait until curve time >= `param`.
     * If less than current time, wait until next frame.
     * Most scripts begin with this command with param 0, presumably just to set the start time.
-* 0x01 "MOVEMODE": Relates to camera animation.
+* 0x01 "MOVEMODE": Toggles a flag related to camera animation.
 * 0x02 "ANIM": Play animation. (Affects object currently running the sequence.)
     * `param & 0xFFF`: anim ID.
     * `(param >> 12) * 16`: anim duration (or start frame?).
     * If object is a player character, and anim ID is < 4, add 0x531 to anim ID.
 * 0x03 "OVERRIDE": Toggle whether the target object is attached to this one.
     * When attached, it will copy this object's transformation matrix every frame.
-    * Param 0x1C (s16) of this object's ObjDef specifies the target object: 0=None, 1=Player, 2=Tricky, else=?
+    * Param 0x1C (s16) of this object's ObjDef specifies the target object:
+        * 0: Nothing
+        * 1: Player
+        * 2: Tricky
+        * 3: ?
+        * 4: Player
+            * Also checks for the target being Krystal (not Fox) so maybe was intended to refer to her specifically.
+        * Else: an object specified by its unique ID (XXX where is the ID specified?)
+            * If the ID is zero, the target is an object specified somewhere in the table 80396918, indexed by sequence number.
     * This also activates the letterbox mode.
 * 0x04 "VTXANIM": Relates to models.
     * Only low byte of param is used.
@@ -144,12 +152,14 @@ Commands:
 * 0x08 "TUNE": ?
 * 0x09 "ANGLE_MODE": Set the curve time position to `param` after this script finishes. (Possibly outdated name)
 * 0x0A "LOOK_AT": ?
-* 0x0B: Enqueue some [background commands](Scripting#background-commands-subcommand-0x0b) (param+1=number of commands).
+* 0x0B: "CONDITION": Run a [condition script](Scripting#condition-scripts-subcommand-0x0b), pausing this sequence until it completes.
+    * param + 1 = number of commands.
     * These commands are run in the background from the game's main loop.
 * 0x0C "SPEECH": ?
 * 0x0D "ENVFX": Enqueue a different [background command](Scripting#subcommand-0x0d). High 4 bits of `param` are command, low 12 are parameter.
 * 0x0E "STORYBOARD": Show NPC dialogue (GameText `param`) and wait for the player to advance through it.
     * Each 'phrase' of the GameText is one line, which stays visible until the player presses A. Long lines will wrap around, but only one line fits on the screen, so this isn't useful.
+    * Passes params 0x14, 0x8C to `gameTextShowNpcDialogue` which ignores them.
 * 0x0F "SFX_WITH_DURATION": Do some weird shit with sounds.
     * This command's `time` field is ignored.
     * `param >> 12` has some meaning, including where to copy the param to
@@ -193,13 +203,16 @@ State|Fox        |Krystal
 
 (Amethyst mod adds the missing eye states for Krystal)
 
-### Background Commands (Subcommand 0x0B)
+### Condition Scripts (Subcommand 0x0B)
 interpreter: 0x80083710 seqDoSubCmd0B
+
+A sequence can define up to 20 condition commands and wait for them to complete. These run in the background and are used for things like prompting "press A to accept or B to cancel".
+
+The sequence specifies a time-index to resume from once the script finishes, but the script can also jump to arbitrary times.
 
 * s16 param
 * s16 index (high 10 bits) and op (low 6 bits)
 * param is signed for ops 2 and 3, else unsigned
-* max 20 commands
 * names extracted from default.dol
 
 * 0x01 "JUMPTOTIME": set curve time to `param` and end script
@@ -228,7 +241,7 @@ interpreter: 0x80083710 seqDoSubCmd0B
     * Function `80084ce4` scans for this command, uses its param as a condition,
       and returns `max(0, time-10)` of the command
     * executes even if we previously encountered a jump command
-* 0x05 "CONTINUE": end script
+* 0x05 "CONTINUE": end the condition script and resume the sequence.
 * 0x06 (no name): Subcommand 6 (see below)
     * index = opcode, param = param (truncated to u8)
 * 0x07 "MESSAGE": send a [message](Objects#message-queue) to an object
@@ -241,6 +254,7 @@ interpreter: 0x80083710 seqDoSubCmd0B
     * else: `state->testEvent(target, this) != 0`
         * or only 0x1B?
     * executing an event will jump to the label assigned to it and clear all event labels.
+    * These values are curious... perhaps they relate to the sequence indices?
 * 0x09 "JUMPTARGET": define label `param`
 * 0x0A "JUMPTOLABEL": evaluate condition `index`; if true, goto label `param`
     * only executes if we haven't already encountered a jump command
@@ -655,11 +669,13 @@ default.dol has debug messages explaining a lot of these.
     * 0x09: "Dangerous water"
     * 0x0A: "Safe water"
     * else: do nothing
+* 0x02: ?
 * 0x03: "Music Action"; xx=action number. Does nothing (calls a deleted function, removed entirely from final version)
 * 0x04: Play or stop sound effect `xxyy`
     * When entering trigger, play; when leaving, stop.
 * 0x05: Do nothing
 * 0x06: Trigger camera action `xx` param `yy` (`0x80102aa0 Camera_triggerAction(xx, yy, 0)`)
+* 0x07: ?
 * 0x08: Subcommand `xx` (set environment params)
     * Most use `yy` as a boolean
     * 0x00: "Track Sky On/Off"
@@ -679,6 +695,7 @@ default.dol has debug messages explaining a lot of these.
         * `yy` is an unknown scalar parameter
     * 0x0A: Disable the thing toggled by 0x09
     * 0x0B: Enable the thing toggled by 0x09
+* 0x09: ?
 * 0x0A: Trigger environmental effect #`xxxx` (ENVFXACT.BIN)
     * 0x0000, 0x0005, 0x0008: Remove fog
     * 0x0001: Snow
@@ -721,6 +738,7 @@ default.dol has debug messages explaining a lot of these.
     * Appears to just crash deliberately if the texture isn't already loaded - `crash(0x32, 3, 0, texId, 0, 0, 0, 0)`
     * default.dol does say "Tex Load"
 * 0x16: Free texture ID given by entry `xxyy` of `TABLES.BIN`
+* 0x17: ?
 * 0x18: Set the act number of map `curObj.mapId` to `yy`
 * 0x19: Does nothing
     * Originally "subscript", called a method of a DLL specified somewhere else
@@ -763,6 +781,7 @@ default.dol has debug messages explaining a lot of these.
             * Re-adds 1 HP
             * Triggers a "climbing up from ground" animation when they respawn here
         * Called "Restart Set Dazed"
+* 0x24, 0x25: ?
 * 0x26: Do something with Tricky (subcommand xx)
     * 0x00: "Auto Heel"
     * 0x01: delete Tricky (he respawns immediately if TrickyWarp object is nearby)
