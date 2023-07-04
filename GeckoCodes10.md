@@ -700,3 +700,26 @@ E2000002 80000000
 0403F180 38600001
 ```
 
+### Helicopter Tail
+(by Rena)
+```
+043E7E84 412CCCCD
+```
+
+### Weird Sounds
+(by Rena)
+```
+04274FB0 8063000C
+```
+
+### Sounds are Out of Tune
+(by Rena)
+```
+04274FA4 60000000
+```
+
+### Creepy Sounds
+(by Rena)
+```
+80274FA4 38604000
+```
