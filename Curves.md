@@ -55,7 +55,11 @@ This allows multiple paths to exist, which share some segments, without having t
 Usually, following each point's "next2" defines the "forward" path, and "next1" defines the "reverse" path (ie both are the same path in opposite directions), but there is no technical requirement for this convention, and it is not always followed.
 
 Known types:
+* 0x01: Everything in Dragon Rock Bottom
 * 0x15: DIM2PathGenerator
+* 0x16: something important, as the DLL has a method that looks specifically for this type
+* 0x19: Barrel grabbers in DarkIce Mines
+* 0x23: CurveFish
 * 0x2A: DrakorHoverPad
 
 Objects can be quite fussy about following curves (and may not correctly account for lag) and wind up going backward, stopping, or getting completely lost if the curve isn't perfect. Some barrel grabbers have been observed getting lost even in an unmodified game.
