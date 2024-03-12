@@ -31,6 +31,7 @@ Most of this research is being done on v1.00.
 
 ## Objects and Models
 * [Animation](Animation) - Animation data format.
+* [Curves](Curves) - Paths that objects can follow.
 * [Models](Models) - Model file format.
 * [Objects](Objects) - List of all object IDs.
 * [ObjectFileStruct](ObjectFileStruct) - `OBJECTS.bin` file format.
