@@ -179,8 +179,9 @@ These don't seem to always be used; eg collecting a Scarab doesn't generate a me
 * 000F 000F: ?
 * 000F 0010: ?
 
-### Category 0x0010
+### Category 0x0010: Carryables
 * 0010 0008: related to player collecting item
+    * sent from carryable object to player sometimes
 * 0010 0010: related to player, staff?
     * sent from carryable object to player every frame while carrying
 
