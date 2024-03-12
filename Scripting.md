@@ -47,8 +47,8 @@ The sequence ID from the `ObjectFileStruct` is used to look up a curve:
 The curve ID is then used as an index into `ANIMCURV.tab` to obtain the offset of an entry in `ANIMCURV.bin`. These entries begin with a header:
 
 * char[4] signature; //always "SEQA" or "SEQB" - difference unknown
-* s16 size; //in bytes
-* s16 nActions;
+* s16 size; //total size of this sequence, excluding this header
+* s16 nActions; //total size (in 32-bit words) of the actions block
 
 Following this header is the sequence actions, each of which are:
 * u8 command;
@@ -56,16 +56,25 @@ Following this header is the sequence actions, each of which are:
 * s16 param;
 
 After the actions is an array of control points in the format:
-* float point;  //Y coordinate
+* float point;  //Y coordinate (ie value)
 * u8 typeAndScale;
 * u8 field;
-* s16 position; //X coordinate
+* s16 position; //X coordinate (ie time)
 
 The low two bits of the `typeAndScale` field define the point type, which tells how it's interpolated. (Type 3 is invalid, but behaves the same as type 2.) Refer to [AnimCurve.js](https://github.com/RenaKunisaki/StarFoxAdventures/blob/master/data/r/js/AnimCurve.js) for the interpolation algorithm.
 
 The high 6 bits, divided by 16 (ie `(typeAndScale >> 2) / 16`), are used as a scale for type 0, and ignored for other types.
 
 The game outputs the message `<objLoadAnimdata>  Warning ACRomTab is NULL` if nActions = 0 or if the sequence doesn't begin with `SEQA` or `SEQB`; ACRomTab is presumed to stand for Animation Curve ROM Table.
+
+## ANIMCURV.tab
+This file is a simple list of offsets at which each sequence begins in ANIMCURV.bin. (Note that indices are not the same as curve IDs; see OBJSEQ2C above.)
+
+The highest bit of the offset tells whether the sequence is actually present in the file. It's probably safe to assume that the next-three-highest bits are reserved, as in other table files.
+
+The length of an entry is determined by subtracting its offset from the next offset.
+
+The file ends with two entries of 0xFFFFFFFF and is then padded with zeros to a multiple of 32 bytes. This padding is necessary since 32 bytes is the minimum size that can be read from a file on disc, and the game reads entries individually. Unlike other table files, this file doesn't contain a checksum.
 
 ## Curves
 Each curve controls one attribute of an object.
@@ -101,7 +110,7 @@ This means the attributes' points must be ordered - first the points for attribu
 * 0x08: Object's rotation, Y axis
 * 0x09: Object's animation timer (how far along in its current animation)
 * 0x0A: pointSound (XXX what?)
-* 0x0B: Object's position, Z axis
+* 0x0B: Object's position, Z axis, relative to where it is when the sequence starts
 * 0x0C: Object's position, Y axis (XXX X/Y swapped?)
 * 0x0D: Object's position, X axis
 * 0x0E: Camera FOV
@@ -497,6 +506,37 @@ Offs|Time|Len|Raw Data            |Cmd         |Params                          
 0038| 237|  2|0B 02 0001 0001 0009|QueueBgCmds |DefineLabel L_0001                |
 0040| 239|  0|0B 00 0001 0000 0006|QueueBgCmds |End 0x00                          |Stop here
 
+## Unknown Data
+The first 32 entries of all (XXX verify) ANIMCURV.bin files appear to be old, unused data in a different format. The format is the same as SEQA/SEQB, but lacking the header.
+
+The first 31 are all the same sequence:
+
+Hex     |Time|Command|Param
+--------|----|-------|-----
+00000000|   0|SETTIME|0
+FF00FFC4|   0|ENDTIME|-60
+
+This is consistent with most (all?) sequences beginning with SETTIME and ENDTIME, though negative end time is strange.
+
+The last is a different sequence:
+
+Hex     |Time|Command|Param
+--------|----|-------|-----
+00000119|   0|SETTIME|281
+FF00011A|   0|ENDTIME|282
+0B000001|   0|BGCMD  |1 (1 background command follows)
+00000001|   0|-      |BGCMD: JUMPTOTIME 0 (index 0)
+
+Followed by three points:
+Hex              |X coord|Y coord|Type|Scale|Field
+-----------------|-------|-------|----|-----|-----
+00000000 00070000|      0|  0.000|   0|    0|7: Obj X rotation
+429B3AFC 0007009C|    156| 77.615|   0|    0|7: Obj X rotation
+43B4E44E 0007011A|    282|361.783|   0|    0|7: Obj X rotation
+
+It's not clear how the game would know where the commands end and the points begin, in the absence of a header. In any case, replacing these 32 entries with zero-length entries doesn't seem to have any effect.
+
+Further supporting the theory that this data is unused, is the fact that their entries in the .tab file do not have the high bit set.
 
 # OBJSEQ
 This system defines which objects each sequence will act on.
