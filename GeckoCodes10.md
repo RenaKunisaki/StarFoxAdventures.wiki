@@ -35,10 +35,18 @@ E2000002 80000000
 (makes the meter much bigger; also affects LightFoot Village tied-up event)
 
 ### Enemies Always Frozen
+(by Rena)
 ```
 0402B048 38600001
 ```
 (applies to mushrooms, bomb plants, etc as well; you will not be able to detonate bomb plants)
+
+### Floor Immunity
+(by Rena)
+```
+042B1F54 38600001
+```
+(disables effects of walking on lava, ice, conveyors, etc; may interfere with bike races; also disables some toxic gas)
 
 ### Arwing Levels
 #### Always Have 10 Gold Rings
@@ -457,6 +465,13 @@ This will also let you aim straight up/down, but going past that makes aiming st
 0429B0C4 60000000
 ```
 Disables interpolation so that the cursor follows the analog stick's position exactly.
+
+### Large Crate Health
+(by Rena)
+```
+00184397 000000xx
+```
+How many hits it takes to destroy a crate. (Always at least 1, even when set to 0.)
 
 ## Misc
 ### Bypass "Not Same Memory Card"
