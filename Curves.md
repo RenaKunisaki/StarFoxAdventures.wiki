@@ -56,10 +56,14 @@ Usually, following each point's "next2" defines the "forward" path, and "next1" 
 
 Known types:
 * 0x01: Everything in Dragon Rock Bottom
+* 0x02: WB (flying enemy)
+* 0x03: HagabonMK2
 * 0x15: DIM2PathGenerator
 * 0x16: something important, as the DLL has a method that looks specifically for this type
 * 0x19: Barrel grabbers in DarkIce Mines
+* 0x1F: Tunnels you can crawl through
 * 0x23: CurveFish
+* 0x24: maybe Tricky
 * 0x2A: DrakorHoverPad
 
 Objects can be quite fussy about following curves (and may not correctly account for lag) and wind up going backward, stopping, or getting completely lost if the curve isn't perfect. Some barrel grabbers have been observed getting lost even in an unmodified game.

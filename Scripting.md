@@ -359,8 +359,7 @@ targets:
 
 
 ### Player Commands
-* interpreter: playerObjScriptFn_802b2da4
-    - set as field_0xBC of the player object when it's created. called when talking to NPCs, beginning of ship battle
+* interpreter: 0x802b2da4 Player::SeqFn (player->state field 0xBC)
 * these commands are set by Subcommand 0x0B of a curve action
 * maximum 10 commands enqueued per object
 
@@ -370,53 +369,54 @@ targets:
 * 0x02: If riding an object, dismount it and enable AnimTimer curve
 * 0x03: Start riding an object
 * 0x04: Climb onto the ridden object
-* 0x05: ?
-* 0x06: set player state to 0x17 (unknown, probably related to riding)
+* 0x05: nothing?
+* 0x06: set player state to 0x17 (tied up)
 * 0x07: set player state to 0x3E (does nothing)
 * 0x08: set player state to 0x01 (idle)
-* 0x09: ?
+* 0x09: nothing?
 * 0x0A: pull out staff
 * 0x0B: related to riding objects, trigger a camera action
-* 0x0C: ?
+* 0x0C: nothing?
 * 0x0D: start a sequence
     * sets player's parent object as VariableObj and Override (no idea when the player would have a parent object - maybe when riding?)
     * sets a vector relating to the parent
     * executes sequence (current seq + 1?) on player
-* 0x0E: ?
-* 0x0F: something with hit detection
-* 0x10: do hit detection with an object within 400 units of the player
-* 0x11: ?
+* 0x0E: nothing?
+* 0x0F: stop being "held by" whatever object is holding the player (eg moving platforms)
+* 0x10: become held by an object within 400 units of the player of type 6 ("Parent")
+* 0x11: nothing?
 * 0x12: set player state flags_360 | 0x00008000
-* 0x13: load UI DLL 0x16
-* 0x14: set player state flags_360 | 0x00040000
-* 0x15: clear player state flags_360 | 0x00040000
-* 0x16: set player state flags_360 | 0x00020000
+* 0x13: load UI DLL 0x16 (main gameplay)
+* 0x14: make gold sparkles start appearing from below the player
+* 0x15: stop making gold sparkles appear
+* 0x16: do a splash effect
 * 0x17: throw away currently held object
 * 0x18: put away staff
 * 0x19: gplayGotoRestartPoint
 * 0x1A: show some NPC dialogue
 * 0x1B: ?
 * 0x1C: toggle staff (put away/take out)
-* 0x1D: set player state to 0x01 (idle) and throw held object
-* 0x1E: set player state to 0x1A (unknown)
-* 0x1F: something with player
-* 0x20: something with player (opposite of 0x1F)
+* 0x1D: set player state to 0x1A (on cloudrunner)
+* 0x1E: set player state to 0x01 (idle) and throw held object
+* 0x1F: set field 0x1A of player's tail
+* 0x20: clear field 0x1A of player's tail
 * 0x21: make player's tail start flicking
 * 0x22: reset player's tail to normal behaviour
-* 0x23: ?
-* 0x24: ?
-* 0x25: toggle bit player state_8D8 | 1
-* 0x26: toggle bit player state_8D8 | 2
+* 0x23: nothing?
+* 0x24: nothing?
+* 0x25: toggle bit player state_8D8 | 1 (related to particle FX)
+* 0x26: toggle bit player state_8D8 | 2 (related to particle FX)
 * 0x27: do something to the HUD
-* 0x28: do something with the map cell of an object
+* 0x28: set player's current and max health depending on the current map
+    * used when receiving an extra heart after finishing a mission
 * 0x29: do something to the HUD (opposite of 0x27)
 * 0x2A: do something with envfxact depending if warlock act number is 7 or not
 * 0x2B: clear flag 4 of object's shadow
 * 0x2C: set flag 4 of object's shadow
 * 0x2D: enable spirit vision filter
 * 0x2E: disable spirit vision filter
-* 0x2F: ?
-* 0x30: ?
+* 0x2F: nothing?
+* 0x30: nothing?
 * 0x31: set viewfinder zoom to 50
 * 0x32: reset viewfinder zoom
 
