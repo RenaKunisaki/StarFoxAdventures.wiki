@@ -26,8 +26,8 @@ Offs|Type     |Description
 0x2D|s8       |rotY
 0x2E|s8       |rotX
 0x2F|?        |Probably padding
-0x30|GameBit16|?
-0x32|GameBit16|?
+0x30|GameBit16|Enable
+0x32|GameBit16|Disable
 
 * Action: tells the object what to do when it reaches this point. Values depend on the object.
 * Type: used to find the correct curve. Has no effect on the curve itself; objects will look for a nearby curve of a specific type.
@@ -38,6 +38,8 @@ Offs|Type     |Description
     * 0x08: disable next4
 * nextN: defines the actual path by specifying what Object Unique ID is the next curve to move toward from this one.
 * rot: defines rotation, which can influence how some objects will follow the path.
+* Enable: If not -1, specifies a GameBit which must be nonzero for the curve to be returned by certain "find nearby curve" functions.
+* Disable: As above, but the GameBit must be zero.
 
 Each point can have up to 4 "next" points, with unused entries set to -1. This allows for branching paths. An object chooses its next point like so:
 
@@ -54,6 +56,8 @@ This allows multiple paths to exist, which share some segments, without having t
 
 Usually, following each point's "next2" defines the "forward" path, and "next1" defines the "reverse" path (ie both are the same path in opposite directions), but there is no technical requirement for this convention, and it is not always followed.
 
+A curve can have no "next" point (all "next" IDs set to -1); this is sometimes used to define a single target point for an object.
+
 Known types:
 * 0x01: Everything in Dragon Rock Bottom
 * 0x02: WB (flying enemy)
@@ -62,8 +66,10 @@ Known types:
 * 0x16: something important, as the DLL has a method that looks specifically for this type
 * 0x19: Barrel grabbers in DarkIce Mines
 * 0x1F: Tunnels you can crawl through
+    * while crawling you will follow the path exactly, even through the air
+    * action seems to be ignored
 * 0x23: CurveFish
-* 0x24: maybe Tricky
+* 0x24: used by Tricky
 * 0x2A: DrakorHoverPad
 
 Objects can be quite fussy about following curves (and may not correctly account for lag) and wind up going backward, stopping, or getting completely lost if the curve isn't perfect. Some barrel grabbers have been observed getting lost even in an unmodified game.
