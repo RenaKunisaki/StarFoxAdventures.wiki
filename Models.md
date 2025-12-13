@@ -1,4 +1,4 @@
-Models are comprised of several structures.
+Models are comprised of several structures. The game also calls them characters.
 
 # Wrapper
 The first 4 bytes of the model data tell what format it's wrapped in:
@@ -152,7 +152,7 @@ Offset|Type    |Name          |Description
 000012|u16     |shader        |shader index
 000014|u16     |?             |offset relating to shader
 000016|u16     |?             |offset
-000018|u32     |?             |always 07 00 00 00
+000018|u32     |?             |always 07 00 00 00 (N64 RSP segment leftover?)
 
 * only `offset` and `size` seem to be actually used
 * shader index is redundant, since render instructions select a shader
@@ -239,4 +239,4 @@ nr      |pt|01|02|03|head                      |tail                      |Note
 ├22     |00|A2|22|22| +0.0000  +0.1969  -2.1053| +0.0000 +19.8375  -2.1902|loincloth front
 └23     |00|A3|23|23| +0.0000  -0.8256  +3.1312| +0.0000 +18.8150  +3.0463|loincloth rear
 
-Fox's model is the same, but slightly shorter, and lacks the last two bones.
+Fox's model has the same structure, with the loincloth bones either unused or fine-tuning the torso animation, and the breast bone fine-tuning chest motion. (TODO: investigate)
