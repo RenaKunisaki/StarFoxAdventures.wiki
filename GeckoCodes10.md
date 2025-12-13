@@ -48,6 +48,13 @@ E2000002 80000000
 ```
 (disables effects of walking on lava, ice, conveyors, etc; may interfere with bike races; also disables some toxic gas)
 
+### Instantly Collect Fuel Cells
+(by Rena)
+```
+043E3D10 7F800000
+```
+(all fuel cells will be collected as soon as they load)
+
 ### Arwing Levels
 #### Always Have 10 Gold Rings
 (by Rena)
@@ -173,6 +180,13 @@ Change the last 2 digits to 41 if you want to always have letterboxing.
 042B5300 36800001
 ```
 Krazoa Spirit effect; change last digit to 0 to make eyes never glow.
+
+### Fuel Cells Don't Link
+(by Rena)
+```
+043E3CDC 00000000
+```
+Disables the lightning effect between fuel cells that are next to eachother.
 
 ## Debug
 ### Debug Print
