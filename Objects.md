@@ -2,86 +2,92 @@ Objects are anything that moves around. (Sometimes called "actors" in other game
 
 There are many components to an object: (most names made up by me)
 
-# ObjectFileStruct
-The object's basic definition, found in `OBJECTS.bin`.
-
-Offset|Type                |Name              |Description
-------|--------------------|------------------|----------
-00|float                   |                  |copied to shadow field 0
-04|float                   |scale             |
-08|u32*                    |pModelList        |-> list of model IDs
-0C|pointer                 |textures          |
-10|pointer                 |                  |
-14|pointer                 |                  |
-18|ObjSeqCmd*              |offset_0x18       |[OPTIONAL] a file containing functions
-1C|u16*                    |pSeq	          |[OPTIONAL] -> seq IDs
-20|undefined*              |pEvent	          |[OPTIONAL] offset into the file. changed to pointer on load
-24|undefined*              |pHits	          |[OPTIONAL]
-28|undefined*              |pWeaponDa         |[OPTIONAL]
-2C|AttachPoint*            |pAttachPoints     |
-30|short*                  |pModLines         |ignored in file (zeroed on load)
-34|pointer                 |pIntersectPoints  |ignored in file (zeroed on load)
-38|pointer                 |nextIntersectPoint|
-3C|pointer                 |nextIntersectLine |
-40|AButtonInteraction*     |aButtonInteraction|[OPTIONAL] count in field 0x72 -> something 0x12 or 0x18 bytes per model
-44|ObjFileStructFlags44    |flags             |
-48|ObjFileStruct_ShadowType|shadowType        |
-4A|s16                     |shadowTexture     |
-4C|undefined               |                  |
-4D|undefined               |                  |
-4E|HitboxFlags60           |hitbox_flags60    |
-50|DLL_ID16                |dll_id            |if not -1, load this DLL; func 0 is a model callback
-52|ObjCategory             |catId             |object category, used for scripting
-53|undefined               |                  |
-54|undefined               |                  |
-55|byte                    |nModels           |
-56|byte                    |numPlayerObjs     |if > 0, objAddObjectType(obj, 8)
-57|u8                      |                  |never read?
-58|u8                      |nAttachPoints     |
-59|byte                    |nTextures         |-> 0x10 bytes
-5A|u8                      |numVecs           |count of something 0x12 bytes; crashes if reduced
-5B|undefined               |                  |
-5C|byte                    |modLinesSize      |ignored in file
-5D|s8                      |modLinesIdx       |
-5E|u8                      |numSeqs           |
-5F|ObjFileStructFlags5F    |flags_0x5f        |
-60|byte                    |hitbox_fieldB0    |
-61|byte                    |hasHitbox         |or # hitboxes, but should only be 1
-62|byte                    |hitboxSizeXY      |
-63|byte                    |hitbox_field6A    |
-64|undefined1              |hitbox_field6B    |
-65|HitboxFlags62           |hitbox_flags62    |8=has something 0x1C8 bytes
-66|byte                    |                  |
-67|byte                    |hitbox_fieldB5    |
-68|short                   |hitboxSizeX1      |
-6A|word                    |hitboxSizeY1      |> 0x169 = no shadow; also hitbox related
-6C|short                   |hitboxSizeZ1      |
-6E|short                   |hitboxSizeZ2      |
-70|byte                    |hitbox_fieldB4    |related to hitbox (height?)
-71|u8                      |flags_0x71        |related to hitbox
-72|byte                    |numFocusPoints    |
-73|byte                    |stateVar73        |1=translucent; 3=invincible - not flags
-74|undefined               |                  |
-75|undefined               |                  |
-76|ObjectFileStructFlags76 |flags76           |
-77|byte                    |hitboxSizeZ       |
-78|MapDirIdx16             |map               |crashes loudly if invalid
-7A|undefined               |                  |
-7B|undefined               |                  |
-7C|GameTextId16[4]         |helpTexts         |one per model
-84|undefined2              |                  |
-86|undefined2              |                  |
-88|float                   |lagVar88          |causes lag at ~65536.0; GPU hang at much more; related to shadow; maybe causing excessive map loads?
-8C|byte                    |nLights           |
-8D|byte                    |lightIdx          |
-8E|byte                    |                  |related to textures; 1=dark, 2=default, 3+=corrupt, 77=crash, 0=normal
-8F|byte                    |                  |related to hitbox
-90|HitboxFlags62           |hitbox_flagsB6    |< 0xE = invincible
-91|char[11]	               |name              |null-padded but not terminated (but game acts as if it is...); only used for debug messages
+Objects are defined in `OBJECTS.bin` in a struct called [[ObjectFileStruct]].
 
 
 # ObjInstance
-An instance of an object, such as the player character.
+An instance of an object in memory, such as the player character.
+
+Offset|Type                    |Name              |Description
+------|------------------------|------------------|-----------
+000000|ObjTransform            |xf                |location, rotation, scale
+000018|Vec                     |prevPos           |
+000024|Vec                     |vel               |velocity
+000030|ObjInstance*            |heldBy            |eg for platform you're standing on; position is relative to this
+000034|MapId8                  |map               |related to children and/or player objects
+000035|u8                      |mtxIdx            |
+000036|u8                      |newOpacity        |
+000037|u8                      |opacity           |is set to newOpacity each frame
+000038|ObjInstance*            |next              |list is not necessarily in order
+00003C|float                   |loadDistance      |same value as 0x40
+000040|float                   |cullDistance2     |2040=100% opacity, 128=~50% - camera distance?
+000044|ObjCategory             |catId             |same for multiple objs; related to seq
+000046|ObjDefEnum              |defNo             |behaviour? changing to others from Krystal (except 0=Fox) prevents moving/animating
+000048|ObjDefEnum              |defNo48           |returned from some seq funcs
+00004A|s16                     |                  |
+00004C|ObjDef*                 |objDef            |The romlist entry that created this object
+000050|ObjectFileStruct*       |file              |The object definition
+000054|HitState*               |hitstate          |
+000058|HitboxMatrix*           |hitboxMtx         |
+00005C|int*                    |                  |
+000060|int*                    |pEventName        |unused?
+000064|Shadow*                 |shadow            |
+000068|ObjDll*                 |dll               |-> DLL func ptrs, or NULL
+00006C|S16Vec*                 |pVecs             |
+000070|astruct_53**            |pTextures         |count = file->nTextures
+000074|Vec[2]*                 |focusPoints       |points for camera to look at
+000078|ObjTargetField78*       |targetVal_78      |related to camera targeting; one per focus point?
+00007C|ModelInstance**         |models            |one per model
+000080|Vec                     |oldPos            |unsure how this differs from prevPos
+00008C|Vec                     |pos_0x8c          |
+000098|float                   |animTimer         |
+00009C|float                   |animVal_9c        |
+0000A0|s16                     |animId            |which animation is playing
+0000A2|s16                     |animId_a2         |
+0000A4|float                   |cullOffset        |
+0000A8|float                   |cullDistance      |affects brightness and opacity; multiplied by scale; fuzz?
+0000AC|MapId8                  |mapId             |crashes if < 0x80; passed to loadCharacter but not used?
+0000AD|u8                      |curModel          |which model index to use
+0000AE|u8                      |priority          |0x50 for most; determines order added to global obj list
+0000AF|ObjInstance_FlagsAF     |flags_0xaf        |28=don't render something (no models?)
+0000B0|ObjInstance_FlagsB0     |flags_0xb0        |
+0000B2|s16                     |objNo             |
+0000B4|s16                     |curSeq            |
+0000B6|??                      |                  |
+0000B7|??                      |                  |
+0000B8|pointer                 |state             |type depends on object
+0000BC|pointer                 |seqFn             |int objSeqFn(ObjInstance *this, ObjInstance *that, ObjSeqState *seqState)
+0000C0|ObjInstance*            |override          |for sequences
+0000C4|ObjInstance*            |parent            |
+0000C8|ObjInstance*[3]         |child             |
+0000D4|byte*                   |                  |
+0000D8|s16                     |                  |
+0000DA|??                      |                  |
+0000DB|??                      |                  |
+0000DC|ObjMsgQueue*            |msgQueue          |
+0000E0|??                      |                  |
+0000E1|??                      |                  |
+0000E2|??                      |                  |
+0000E3|u8                      |flag_altMtrlColor |
+0000E4|u8                      |targetVal_78_count|
+0000E5|u8                      |iceFlags          |1:frozen
+0000E6|s16                     |shatterTimer      |used when frozen
+0000E8|u8                      |hintTextIdx       |
+0000E9|u8                      |seqCountE9        |
+0000EA|u8                      |                  |relates to freeing
+0000EB|u8                      |nChildren         |
+0000EC|GXColor                 |colorEC           |
+0000F0|u8                      |                  |
+0000F1|u8                      |brightness	      |
+0000F2|u8                      |colorIdx	      |
+0000F3|??                      |         		  |
+0000F4|ObjInstanceFieldF4      |                  |union? SPitembeam stores LevelControl here
+0000F8|ObjInstanceFieldF8      |                  |union?
+0000FC|Vec                     |oldVel            |
+000108|polnter                 |cbAfterUpdateBones|undefined objField108_func(ObjInstance *this, ModelInstance *model, Mtx44 *mtx)
+
+(0xF4+ might be an object-specific struct? not sure why use that instead of state)
+
 
 ## Message Queue
 An object instance can have a message queue, whose size is hard-coded in the object's setup method. This is used by scripts or code to signal objects to do something. This system seems to not be very widely used.
@@ -138,25 +144,25 @@ While message IDs are always treated as an opaque u32, they appear to be compose
 * 0005 0002: related to player item get anim?
 * 0005 0003: related to player item get anim?
 
-### Category 0x0006
-* 0006 0001: ?
+### Category 0x0006: Player Damage
+* 0006 0001: get knocked to butt, take `param` damage, and make "hurt" sound
 * 0006 0002: ?
-* 0006 0003: related to player throwing obj and/or dying
+* 0006 0003: get knocked to butt and take `param` damage
 * 0006 0004: related to player being hurt
-* 0006 0005: ?
+* 0006 0005: same as 0006 0003?
 
 ### Category 0x0007: Collectibles
 * 0007 000A: related to collectibles; triggers "got new item" anim on player
     * sent from fuel cell to player
     * sent from magic gem to player if they've never picked one up before
-    * param: unknown pointer
+    * param: unknown pointer, or sequence ID?
 * 0007 000B: sent to a collectible when it's picked up; no parameter.
     * Triggers the actual collectible action. eg when sent to a Scarab, plays the sound effect and adds to the player's money.
 These don't seem to always be used; eg collecting a Scarab doesn't generate a message, though the code is there to handle it.
 
 ### Category 0x0008: Items
 * 0008 0001: sent to player when using an item. param is the item's GameBit.
-* 0008 0002: sent to player to set the pending spell ID. param is the "have this spell" GameBit.
+* 0008 0002: sent to player to set the pending spell ID. param is the "have this spell" GameBit. Used for staff booster pads.
 
 ### Category 0x000A
 * 000A 0001: used by DLL 0x19
@@ -181,9 +187,10 @@ These don't seem to always be used; eg collecting a Scarab doesn't generate a me
 
 ### Category 0x0010: Carryables
 * 0010 0008: related to player collecting item
-    * sent from carryable object to player sometimes
+    * sent from barrel to player every frame while carrying
 * 0010 0010: related to player, staff?
-    * sent from carryable object to player every frame while carrying
+    * sent from basket to player every frame while carrying
+    * doesn't appear to make any difference which message is used
 
 ### Category 0x0011: CloudRunner Power Generator
 * 0011 0001: related to CloudRunner power crystals
