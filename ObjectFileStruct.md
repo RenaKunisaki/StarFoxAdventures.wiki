@@ -2,66 +2,67 @@ This is the structure of entries in `OBJECTS.bin`.
 `OBJECTS.tab` gives the offset of the beginning of each entry.
 Many fields are guessed/unknown.
 
+The official name of this type appears to be 'objdata'.
+
 Offset|Type                    |Name              |Description
 ------|------------------------|------------------|-----------
 000000|float                   |                  |copied to shadow field 0
 000004|float                   |scale             |
 000008|u32*                    |pModelList        |-> list of model IDs
-00000c|pointer                 |                  |
-000010|pointer                 |                  |
+00000c|pointer                 |textures          |
+000010|pointer                 |                  |indexed by model idx
 000014|pointer                 |                  |
-000018|ObjSeq*                 |offset_0x18       |[OPTIONAL] a file containing functions
+000018|ObjSeq*                 |offset_0x18       |[OPTIONAL] [[Scripting#Triggers]]
 00001c|u16*                    |pSeq              |[OPTIONAL] -> seq IDs
 000020|pointer                 |pEvent            |[OPTIONAL] offset into the file. changed to pointer on load
 000024|pointer                 |pHits             |[OPTIONAL]
-000028|pointer                 |pWeaponDa         |[OPTIONAL]
+000028|ObjectFileStructWeaponData*|pWeaponDa      |[OPTIONAL]
 00002c|AttachPoint*            |attachPoints      |
 000030|short*                  |pModLines         |ignored in file (zeroed on load)
-000034|int                     |                  |ignored in file (zeroed on load)
-000038|int                     |                  |
-00003c|void*                   |                  |
+000034|pointer                 |pIntersectPoints  |ignored in file (zeroed on load)
+000038|pointer                 |nextIntersectPoint|
+00003c|pointer                 |nextIntersectLine |
 000040|AButtonInteraction*     |aButtonInteraction|[OPTIONAL] count in field 0x72 -> something 0x12 or 0x18 bytes per model
 000044|ObjFileStructFlags44    |flags             |
 000048|ObjFileStruct_ShadowType|shadowType        |
 00004a|s16                     |shadowTexture     |
 00004c|?                       |                  |
 00004d|?                       |                  |
-00004e|short                   |                  |
+00004e|HitboxFlags60           |hitbox_flags60    |
 000050|s16                     |dll_id            |if not -1, load this DLL; func 0 is a model callback
-000052|?                       |                  |
-000053|?                       |                  |
+000052|ObjCategory             |category          |
 000054|?                       |                  |
 000055|byte                    |nModels           |
 000056|byte                    |numPlayerObjs     |if > 0, objAddObjectType(obj, 8)
 000057|u8                      |                  |never read?
-000058|u8                      |nAttachPoints     |
-000059|byte                    |count59           |count of sth 0x10 bytes
-00005a|u8                      |numVecs           |count of something 0x12 bytes; crashes if reduced
+000058|u8                      |nAttachPoints     |official name: noplacements
+000059|byte                    |nTextures         |count of sth 0x10 bytes
+00005a|u8                      |numVecs           |count of sth 0x12 bytes; crashes if reduced
 00005b|?                       |                  |
 00005c|byte                    |modLinesSize      |ignored in file
 00005d|s8                      |modLinesIdx       |
 00005e|u8                      |numSeqs           |
 00005f|ObjFileStructFlags5F    |flags_0x5f        |
-000060|byte                    |                  |
-000061|byte                    |                  |crash if 0; hitbox related
-000062|byte                    |hitboxSize        |
-000063|byte                    |                  |
-000064|?                       |hitboxField6B     |
-000065|byte                    |hitboxFlags_0x65  |8=has something 0x1C8 bytes
+000060|byte                    |hitbox_fieldB0    |
+000061|byte                    |hasHitbox         |or # hitboxes, but should only be 1
+000062|byte                    |hitboxSizeXY      |
+000063|byte                    |hitbox_field6A    |
+000064|?                       |hitbox_field6B    |
+000065|byte                    |hitboxFlags_0x65  |8=has sth 0x1C8 bytes
 000066|byte                    |                  |
-000067|byte                    |hasHitbox         |
-000068|short                   |hitboxField5C     |Created by retype action
-00006a|word                    |shadowVar6A       |> 0x169 = no shadow; also hitbox related
-00006c|short                   |                  |
-00006e|short                   |                  |
-000070|byte                    |hitboxVar70       |related to hitbox (height?)
+000067|byte                    |hitbox_fieldB5    |
+000068|short                   |hitboxSizeX1      |
+00006a|word                    |hitboxSizeY1      |> 0x169 = no shadow; also hitbox related
+00006c|short                   |hitboxSizeZ1      |or damage type?
+00006e|short                   |hitboxSizeZ2      |
+000070|byte                    |hitbox_fieldB4    |related to hitbox (height?)
 000071|u8                      |flags_0x71        |related to hitbox
-000072|byte                    |count72           |count of something 0x18 bytes; changing crashes
+000072|byte                    |nFocusPoints      |
 000073|byte                    |stateVar73        |1=translucent; 3=invincible - not flags
 000074|?                       |                  |
 000075|?                       |                  |
 000076|ObjectFileStructFlags76 |flags76           |1=animated
-000077|byte                    |                  |
+000077|byte                    |hitboxSizeZ       |
 000078|s16                     |map               |crashes loudly if invalid
 00007a|?                       |                  |
 00007b|?                       |                  |
@@ -71,9 +72,9 @@ Offset|Type                    |Name              |Description
 000088|float                   |lagVar88          |causes lag at ~65536.0; GPU hang at much more; related to shadow; maybe causing excessive map loads?
 00008c|byte                    |nLights           |
 00008d|byte                    |lightIdx          |
-00008e|byte                    |                  |related to textures; 1=dark, 2=default, 3+=corrupt, 77=crash, 0=normal
+00008e|byte                    |colorIdx          |related to textures; 1=dark, 2=default, 3+=corrupt, 77=crash, 0=normal
 00008f|?                       |                  |
-000090|byte                    |hitboxVar90       |< 0xE = invincible
+000090|byte                    |hitbox_flagsB6    |< 0xE = invincible
 000091|char[11]                |name              |only used for debug print
 00009c|varies                  |-                 |additional data depending on object
 
@@ -98,10 +99,12 @@ Value   |Description
 00000040|Has children
 00000400|Enable culling
 00000800|Use different model loading
+00008000|Maybe "can hold player"?
 00080000|Different culling
 00200000|Keep hitbox when invisible
 00400000|Has event
 00800000|Did load models (set at runtime)
+01000000|Related to hit detection
 
 ## ObjFileStructFlags5F
 Val |Description
@@ -118,6 +121,13 @@ Val |Description
 Four text IDs, one for each of the object's model. If the ID for the current
 model is not `0xFFFF`, standing next to the object will display that text
 on the PDA.
+
+## ObjectFileStructWeaponData
+Offset|Type|Name  |Description
+------|----|------|-----------
+000000|s16 |id    |-1 = end
+000002|s16 |offset|WEAPONDA.bin offset
+000004|s16 |size  |max 0x800
 
 ## AttachPoint
 Offset|Type  |Name  |Description
