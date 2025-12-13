@@ -703,21 +703,32 @@ xx=param1, yy=param2
 default.dol has debug messages explaining a lot of these.
 
 * 0x00: End of script
-* 0x01: Something with player and xx
-    * Function 0x80295918
+* 0x01: Player respawn command `xx`: (Function 0x80295918)
     * 0x08: Fade out and respawn (death plane)
     * 0x09: "Dangerous water"
-    * 0x0A: "Safe water"
+    * 0x0A: ?
+    * 0x0B: "Safe water"
     * else: do nothing
-* 0x02: ?
-* 0x03: "Music Action"; xx=action number. Does nothing (calls a deleted function, removed entirely from final version)
+* 0x02: Does nothing
+* 0x03: Music Action `xx`
+    * Does nothing (calls a deleted function, removed entirely from final version)
 * 0x04: Play or stop sound effect `xxyy`
     * When entering trigger, play; when leaving, stop.
-* 0x05: Do nothing
-* 0x06: Trigger camera action `xx` param `yy` (`0x80102aa0 Camera_triggerAction(xx, yy, 0)`)
-* 0x07: ?
-* 0x08: Subcommand `xx` (set environment params)
-    * Most use `yy` as a boolean
+    * Sound's origin is the object executing the sequence.
+* 0x05: Do nothing (explicitly checked for)
+    * Probably was a debug command at one time
+* 0x06: Trigger camera action (`0x80102aa0 Camera_triggerAction(xx, yy, 0)`)
+    * `xx`: mode, `yy`: action
+    * modes are:
+        * 0: use entry `action-1` from `CAMACTIO.bin`
+            * if `action == 0`, prints an error about failing to load the action, and falls back to `action=1`
+        * 1: Static camera, interp mode 1, params 1, 0, 8, `action & 0x7F`, `(action & 0x80) ? 0 : 200`
+        * 2: Test of Strength camera, params 1, 0, 8, `action & 0x7F`, `(action & 0x80) ? 0 : 200`
+        * 3: Normal camera, params 0, 1, 0, NULL, 200, 0xFF
+        * 4: Camera mode `yy`, params 1, 0, 0, NULL, 200, 0xFF
+* 0x07: Does nothing
+* 0x08: Toggle environment effect `xx`
+    * `yy`: 0=off, 1=on (except `xx` == 0x09, 0x0A, 0x0B)
     * 0x00: "Track Sky On/Off"
     * 0x01: "Track AntiAlias On/Off"
     * 0x02: "Track SkyObjects On/Off"
@@ -732,20 +743,21 @@ default.dol has debug messages explaining a lot of these.
         * This command and onward aren't in default.dol
     * 0x09: Toggle something relating to the sky
         * Includes whether the moon is visible
-        * `yy` is an unknown scalar parameter
     * 0x0A: Disable the thing toggled by 0x09
     * 0x0B: Enable the thing toggled by 0x09
-* 0x09: ?
-* 0x0A: Trigger environmental effect #`xxxx` (ENVFXACT.BIN)
+        * `yy` is an unknown scalar parameter for 0x09, 0x0A, 0x0B
+* 0x09: Does nothing
+* 0x0A: Trigger environmental effect #`xxyy` (ENVFXACT.BIN)
     * 0x0000, 0x0005, 0x0008: Remove fog
     * 0x0001: Snow
     * 0x0004: Fade everything to red
     * 0x0007: Rain
     * ...
-* 0x0B: Subcommand `xx`:
+* 0x0B: Control sequence #`yy`
+    * `xx` is what to do:
     * 0x00: Start sequence `yy` on some nearby object (flags=0xFFFFFFFF)
-    * 0x01: `ObjSeq::flags[yy] = 1` (0 <= xx <= 0x54) - "Sequence set flag"
-    * 0x02: `ObjSeq::flags[yy] = 0` (0 <= xx <= 0x54)
+    * 0x01: `ObjSeq::flags[yy] = 1` (0 <= `xx` <= 0x54) - "Sequence set flag"
+    * 0x02: `ObjSeq::flags[yy] = 0` (0 <= `xx` <= 0x54)
     * Seems to trigger the execution of other scripts. (maybe these are "sequence is running"?)
 * 0x0C: Recurse (activate other triggers)
     * Looks for other triggers where `localId == xxyy`
@@ -757,17 +769,17 @@ default.dol has debug messages explaining a lot of these.
     * default.dol: Prints "Storyboard disabled, please remove trigger"
     * Refers to a deleted function that would display storyboard images as bonus content
 * 0x0F: Does nothing
-    * "Setup Point"; xx=level, yy=setupPoint
+    * "Setup Point"; `xx`=level, `yy`=setupPoint
     * SetupPoint objects still exist but do nothing; originally they worked as player spawn points
 * 0x10: Set player model index to `xx` (0=Krystal 1=Fox 2=SharpClaw)
     * Does not apply an animation; the character may not animate correctly afterward.
     * default.dol calls this "LOD model", so this was probably meant to switch between high-detail and low-detail models rather than different characters. In the final version, there are no low-detail models.
-* 0x11: Related to Tricky
+* 0x11: Set Tricky talk sequence
     * Sets [GameBit](GameBits) 0x4E3 to `xxyy`. When this bit is less than 0xFF, Tricky will want to talk to you.
     * "Tricky talk sequence set to %d"
 * 0x12: Change a GameBit:
-    * xxyy & 0x3FFF: which bit
-    * xxyy >> 14: what to do:
+    * `xxyy & 0x3FFF`: which bit
+    * `xxyy >> 14`: what to do:
         * 0: Set to 0
         * 1: Set to maximum value
         * 2: Invert
@@ -776,9 +788,10 @@ default.dol has debug messages explaining a lot of these.
 * 0x14: Hide object group (map `curObj.mapId` group `xx`)
 * 0x15: Load(?) the texture ID given by entry `xxyy` of `TABLES.BIN`
     * Appears to just crash deliberately if the texture isn't already loaded - `crash(0x32, 3, 0, texId, 0, 0, 0, 0)`
+        * `crash()` is just `*(NULL) = 0`
     * default.dol does say "Tex Load"
 * 0x16: Free texture ID given by entry `xxyy` of `TABLES.BIN`
-* 0x17: ?
+* 0x17: Does nothing
 * 0x18: Set the act number of map `curObj.mapId` to `yy`
 * 0x19: Does nothing
     * Originally "subscript", called a method of a DLL specified somewhere else
@@ -799,18 +812,18 @@ default.dol has debug messages explaining a lot of these.
     * In default.dol this sets a GameBit and prints "kyte flight talk sequence set, please remove"
 * 0x1E: Set map `yy` act number to `xx`
 * 0x1F: Save or restore current character position:
-    * xx: unused
-    * yy: flags for `gplaySavePoint`
-        * 0x01: backup/restore
-        * 0x02: set flag 0x22 after save
-        * 0x04: set flag 0x22 before save
-* 0x20: Change map layer (xx: 0=next (ie +1), else=prev (ie -1))
+    * `xx`: unused
+    * `yy`: flags for `gplaySavePoint`
+        * 0x01: 0=goto restart point, 1=set restart point
+        * 0x02: set flag bDontReplaceCurrent after save
+        * 0x04: clear flag bDontReplaceCurrent before save
+* 0x20: Change map layer (`xx`: 0=next (ie +1), else=prev (ie -1))
 * 0x21: Toggle a GameBit flag
-    * xxyy & 0x1FFF: which GameBit
-    * xxyy >> 13: bitIdx
+    * `xxyy` & 0x1FFF: which GameBit
+    * `xxyy` >> 13: bitIdx
     * `GameBit[which] ^= (1 << bitIdx)`
 * 0x22: Toggle objgroup `xx` on `curObj.mapId`
-* 0x23: Subcommand xx:
+* 0x23: Subcommand `xx`:
     * 0x00: gplayRestartPoint (Save player position)
     * 0x01: gplayClearRestartPoint (Clear saved position)
     * 0x02: gplayGotoRestartPoint (Reset to spawn point)
@@ -821,8 +834,9 @@ default.dol has debug messages explaining a lot of these.
             * Re-adds 1 HP
             * Triggers a "climbing up from ground" animation when they respawn here
         * Called "Restart Set Dazed"
-* 0x24, 0x25: ?
-* 0x26: Do something with Tricky (subcommand xx)
+* 0x24: Does nothing
+* 0x25: Does nothing
+* 0x26: Tricky command `xx`:
     * 0x00: "Auto Heel"
     * 0x01: delete Tricky (he respawns immediately if TrickyWarp object is nearby)
     * 0x02: "find command on object"
@@ -830,11 +844,12 @@ default.dol has debug messages explaining a lot of these.
     * 0x04: enable playing with the ball
 * 0x27: Load assets for map `xxyy`
 * 0x28: Unload assets for map `xxyy`
+* 0x29: Does nothing
 * 0x2A: Lock level `xx` bucket `yy` (XXX what does this mean?)
     * This and following commands aren't in default.dol
 * 0x2B: Unlock level `xx` bucket `yy`
 * 0x2C: `target->state->field_0x00 = 0.1 * xxyy`
 * 0x2D: Show NPC dialogue (GameText `xxyy`)
 * 0x2E: Defrag textures (`restructForMovie(0)`)
-* 0x2F: Do something with game timer (xx:unused, yy:seconds) if a certain object is nearby
-    *  Starts a timer in some unknown condition involving the same variable used by 0x2D
+* 0x2F: Find a Timer object nearby and add `yy` seconds to it
+* 0x30 and onward do nothing
