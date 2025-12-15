@@ -4,13 +4,14 @@ Most of this research is being done on v1.00.
 # Game Data
 ## Audio
 * [Audio](Audio) - Music and sound effect data.
-* [AudioStreams](AudioStreams) - Cutscene dialogue.
+* [Audio Streams](AudioStreams) - Cutscene dialogue.
 
 ## Cheats
 * [Gecko Codes for v1.00](GeckoCodes10)
 * [AR Codes for v1.00](ARCodes10)
 * [AR Codes for v1.01](ARCodes11)
-* Most AR codes beginning with 00, 01, 02, 03, 04, or 05 will also work as Gecko codes and vice-versa.
+    * Most AR codes beginning with 00, 01, 02, 03, 04, or 05 will also work as Gecko codes and vice-versa.
+* [Cheat Tokens](CheatTokens)
 
 ## Code
 * [DLLs](DLLs) - Code submodules within the main executable.
@@ -21,6 +22,7 @@ Most of this research is being done on v1.00.
 
 ## Game Mechanics
 * [Baddie Loot Drops](BaddieLootDrops) - What determines the items dropped by enemies.
+* [Shop](Shop) - Prices of all shop items, including some unused ones.
 * [Tricky](Tricky) - Details of how he behaves.
 
 ## Maps
@@ -46,7 +48,6 @@ Most of this research is being done on v1.00.
 
 ## Misc
 * [Amethyst Edition](http://segment6.net/sfa/amethyst) - Makes many improvements, adds new features.
-* [Shop](Shop) - Prices of all shop items, including some unused ones.
 * [Unused Things](UnusedThings) - Leftover stuff in the game.
 * [Versions](Versions) - Table of ISO versions and hashes.
 
