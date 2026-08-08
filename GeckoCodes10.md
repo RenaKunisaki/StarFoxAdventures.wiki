@@ -55,6 +55,14 @@ E2000002 80000000
 ```
 (all fuel cells will be collected as soon as they load)
 
+### Ice Blast Freezes Instantly
+(by Rena)
+```
+0402B090 00000001
+0402B070 00000001
+```
+(baddies will freeze immediately when hit by Ice Blast. first line affects most baddies, second affects other entities.)
+
 ### Arwing Levels
 #### Always Have 10 Gold Rings
 (by Rena)
