@@ -26,10 +26,6 @@ The "Unlocked" bits seem to be unused, as there's a separate field in the save f
 - 0x02: Sepia Mode
 - 0x04: Music Test
 - 0x08: Dino Language
-- 0x10: Unused 1
-- 0x20: Unused 2
-
-The functions responsible for accessing this field mask the value with 0x3F, implying there were originally 6 cheats.
 
 Since the unlock flags are stored in the global settings (separate from individual save files), unlocking cheats on any file unlocks them for all files. Unlocking them a second time does nothing.
 
