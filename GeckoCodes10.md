@@ -21,18 +21,44 @@ E2000002 80000000
 ```
 (touching fire still hurts, but you don't get set on fire)
 
-### Stop Cursor in Test of Fear
+### Test of Fear
+#### Stop Cursor
 (by unknown, ported by Rena)
 ```
 041C4AB4 60000000
 ```
 
-### Easier Test of Fear
+#### Bigger Meter
 (by Rena)
 ```
 023DBA58 0000FFFF
 ```
-(makes the meter much bigger; also affects LightFoot Village tied-up event)
+(also affects LightFoot Village tied-up event)
+
+### Lightfoot Tied-up Event
+#### Never Miss
+(by Rena)
+```
+042b7eb4 60000000
+```
+
+#### Slower Meter
+(by Rena)
+```
+043e81ac 44960000
+```
+
+### Enemies Die in One Hit
+(by Rena)
+```
+0014d993 00000001
+```
+
+### Enemies Have No Weapons
+(by Rena)
+```
+0414a058 4e800020
+```
 
 ### Enemies Always Frozen
 (by Rena)
@@ -40,6 +66,19 @@ E2000002 80000000
 0402B048 38600001
 ```
 (applies to mushrooms, bomb plants, etc as well; you will not be able to detonate bomb plants)
+
+### Enemies Ignore You
+(by Rena)
+```
+0414b878 4e800020
+```
+
+### Enemies Can't Find You
+(by Rena)
+```
+0414bc98 4e800020
+```
+(They react to your presence, but look around confused, not knowing where you are. Doesn't affect all types of enemy.)
 
 ### Floor Immunity
 (by Rena)
@@ -62,6 +101,20 @@ E2000002 80000000
 0402B070 00000001
 ```
 (baddies will freeze immediately when hit by Ice Blast. first line affects most baddies, second affects other entities.)
+
+### Dragon Rock CloudRunner More HP
+(by Rena)
+```
+042c05d4 386000FF
+042c16d0 380000FF
+```
+
+### Rapid Fire When Riding
+(by Rena)
+```
+0429ed4c e01f06e0
+```
+(Applies to CloudRunner/Drakor)
 
 ### Arwing Levels
 #### Always Have 10 Gold Rings
@@ -375,6 +428,60 @@ other places that call streamPlay from pause menu:
 8012BD50
 8012BDCC
 ```
+
+### Make Tricky Less Talkative
+#### When running around
+(by Rena)
+```
+02139f42 000005dc
+02139f46 00001770
+```
+(Reduces how often he says Where are we going? / Wait up Fox! / Wait for me! / Let's play!; first line is minimum interval, second is maximum; original values are 0258, 04b0)
+
+#### When staying
+(by Rena)
+```
+02142656 000007d0
+02142656 00000bb8
+```
+(Reduces how often he says Dum de dum...; first line is minimum interval, second is maximum; original values are 01f4, 02ee)
+
+#### Disable breathing/panting sound
+(by Rena)
+```
+0414857c 60000000
+```
+
+#### Disable "Look at this/There's something near"
+(by Rena)
+```
+04145d2c 38600001
+```
+
+#### Disable "Food!"
+(by Rena)
+```
+04145f44 38600001
+```
+
+#### Disable "A bad guy!"
+(by Rena)
+```
+04145fac 38600001
+```
+
+#### Disable "Get'm Fox!"
+(by Rena)
+```
+0413ecec 38600001
+```
+
+#### Disable "Cooool!/Yeah!/etc"
+(by Rena)
+```
+04138ef8 4e800020
+```
+
 
 ### D-Pad Up to Change Game Speed
 (by Rena)
@@ -743,6 +850,28 @@ E2000002 80000000
 043E7E84 412CCCCD
 ```
 
+### Tail Sticks Up
+(by Rena)
+```
+043E7E88 4119999a
+```
+(Height that tail rests at. Normal is be19999a. 00000000 makes it stick out straight.)
+
+### Change Tail Movement Speed
+(by Rena)
+```
+043e7e8c xxxxxxxx
+```
+- 00000000: Motionless
+- 3cf5c28f: Normal
+- 3df5c28f: Slow wagging
+- 3ef5c28f: Exaggerated wagging
+- 3f35c28f: Moving 180 degrees
+- 3ff5c28f: Supersonic
+- 41000000: Flapping everywhere
+- 7f7f0000: Sticking straight out
+- bf000000: Weird sticking to body
+
 ### Weird Sounds
 (by Rena)
 ```
@@ -760,3 +889,22 @@ E2000002 80000000
 ```
 80274FA4 38604000
 ```
+
+### Replace Enemy Weapons
+(by Rena)
+```
+0414a0c8 3880xxxx
+```
+Affects every enemy that has a weapon. Replacements:
+- 0024: Tricky
+- 002C: N64 logo
+- 0069: Krystal's staff (they just club you with it, it actually hurts)
+- 006A: A mushroom
+- 02C0: A magic plant
+- 049F: A box
+- 066A: Fox's backpack
+- 0773: Fox's shield effect (looks like attacking you with a lampshade)
+- 0774: Krystal (nonmoving - will probably show up as a rainbow cube in most maps in unmodded game)
+- 0802: A big arrow
+
+Most replacements won't hurt you; of course they can still hurt you without using the weapon.
