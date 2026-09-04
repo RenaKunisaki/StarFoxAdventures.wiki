@@ -682,7 +682,7 @@ Does nothing; presumably responded to buttons in earlier versions.
 Does something involving a curve whose action matches the `action` parameter.
 
 ### TrigCyl (defNo 0x0230)
-Defines a cylindrical region, with diameter `size[0]` and height `size[2]`. `size[1]` is set but not read.
+Defines a cylindrical region, with radius `size[0]` and height `size[2]`. `size[1]` is set but not read.
 
 ### TriggSetp (defNo 0x0050)
 Considers the player to be "inside" the first tick it's loaded, then disappears. (In default.dol version, does not disappear.)
@@ -693,7 +693,7 @@ Defines a square plane (on the X/Y axes) with size `size[0] * 6.25 * obj.scale`,
 (XXX this isn't entirely correct; some are showing up vertical instead of horizontal...)
 
 ### TrigPnt (defNo 0x004B)
-Defines a sphere, with diameter `size[0]`. Sets `bits[2]` when player first enters it.
+Defines a sphere, with radius `size[0]`. Sets `bits[2]` when player first enters it.
 
 ### TrigTime (defNo 0x004E)
 Considers the player to be "inside" after `delay` ticks have passed. (Remains this way until unloaded.)
