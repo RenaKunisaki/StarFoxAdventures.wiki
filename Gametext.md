@@ -174,7 +174,7 @@ F8FF| EF A3 BF     |Set Color     |Red   |Green |Blue  |Alpha
 * Set Font: Select a font to use from here on. Parameter is a font ID.
 * Justify: Set the text justification mode.
 * Set Color: Set the font and shadow colors. Params are r, g, b, a, with the high byte of each being unused.
-    * There is another routine that interprets the params as two sets of rrgg, bbbaa, rrgg, bbaa, where the first two are text color and the next are shadow color. This might not actually be used?
+    * There is another routine that interprets the params as two sets of rrgg, bbaa, rrgg, bbaa, where the first two are text color and the next are shadow color. This might not actually be used?
 
 ## Icons
 Icons are used by selecting the font and printing the corresponding character:
